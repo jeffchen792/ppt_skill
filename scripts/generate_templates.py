@@ -50,6 +50,7 @@ FILE_NAMES = {
     "T03_Swiss_Academic": "T03_學術極簡純白風.pptx",
     "T04_Engineering_Slate": "T04_工程結構冷灰風.pptx",
     "T05_Glassmorphic_Teal": "T05_深海毛玻璃風.pptx",
+    "T06_Hardcore_Tech": "T06_硬核科技風.pptx",
 }
 
 _ORB_CACHE: dict[tuple[str, float, int], bytes] = {}
@@ -714,6 +715,315 @@ def build_slide_6_palette_guide(prs, t: dict):
              "Helvetica", 12.5, c["text_muted"], line_spacing=1.35)
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Dedicated T06 Builder: SpaceX Dark Focus Control × NVIDIA Bento Grid Keynote
+# ─────────────────────────────────────────────────────────────────────────────
+MONO = "Menlo"
+SANS = "Helvetica Neue"
+
+
+def _t06_hud_header(slide, t: dict, hud_tag: str, title: str, page_num: str):
+    c = t["colors"]
+    set_slide_bg(slide, c["bg"])
+    add_text(slide, MX, MY, Inches(8.0), Inches(0.26),
+             hud_tag, MONO, 10.5, c["primary"], True)
+    add_text(slide, MX, MY + Inches(0.30), CONTENT_W, Inches(0.82),
+             title, SANS, 27, c["text_primary"], True, line_spacing=1.12)
+    add_rule(slide, MX, MY + Inches(1.18), CONTENT_W, c["border"], Pt(0.75))
+    add_text(slide, Inches(11.8), Inches(7.08), Inches(0.88), Inches(0.26),
+             page_num, MONO, 10.5, c["text_muted"], False, PP_ALIGN.RIGHT)
+
+
+def build_t06_deck(prs, t: dict):
+    c = t["colors"]
+
+    # ── Slide 1: SpaceX Dark Mode Focus Cover ──
+    s1 = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_bg(s1, c["bg"])
+    add_feathered_orb(s1, Inches(7.6), Inches(1.6), Inches(6.6), c["primary"], peak_alpha=0.18)
+
+    add_rule(s1, MX, Inches(1.38), Inches(0.65), c["primary"], Pt(2.5))
+    add_text(s1, MX, Inches(1.56), Inches(9.0), Inches(0.30),
+             "TECHNICAL BRIEFING  //  ATOMISTIC STORAGE ARCHITECTURE",
+             MONO, 11, c["primary"], True)
+    add_text(s1, MX, Inches(2.02), Inches(11.0), Inches(1.90),
+             "Halogenated Nanographene\nAnode Mechanisms",
+             SANS, 48, c["text_primary"], True, line_spacing=1.08)
+    add_text(s1, MX, Inches(4.08), Inches(9.0), Inches(0.55),
+             "以機器學習勢能場與開放系統模擬解析高載量儲鈉機制",
+             SANS, 17, c["text_secondary"])
+
+    add_rule(s1, MX, Inches(5.96), CONTENT_W, c["border"], Pt(0.75))
+    add_text(s1, MX, Inches(6.14), Inches(5.5), Inches(0.45),
+             "JEFF CHEN  ·  NTU IAM / ACADEMIA SINICA",
+             MONO, 11, c["text_muted"])
+    add_text(s1, Inches(6.8), Inches(6.14), Inches(5.88), Inches(0.45),
+             "N = 1,920 ATOMS   |   T = 300 K   |   μ = -0.18 eV",
+             MONO, 11, c["text_secondary"], False, PP_ALIGN.RIGHT)
+
+    # ── Slide 2: NVIDIA Asymmetric Bento Grid (5 varied-size tiles) ──
+    s2 = prs.slides.add_slide(prs.slide_layouts[6])
+    _t06_hud_header(
+        s2, t,
+        "01 // PERFORMANCE TELEMETRY  ·  BENTO GRID",
+        "邊緣氟化帶來 2× 高潛勢容量，同時維持近乎完全的脫鈉復原",
+        "02",
+    )
+    g = Inches(0.22)
+    y0 = Inches(1.88)
+
+    # Hero large tile (left, 5.2 x 4.88 in) with subtle depth glow
+    hw, hh = Inches(5.25), Inches(4.88)
+    add_rounded_rect(s2, MX, y0, hw, hh, c["surface"], border_hex=c["primary"],
+                     border_width=Pt(1.0), radius_cm=R_CARD_CM)
+    add_feathered_orb(s2, MX + Inches(1.5), y0 + Inches(1.2), Inches(3.8), c["primary"], peak_alpha=0.16)
+    add_text(s2, MX + Inches(0.32), y0 + Inches(0.30), hw - Inches(0.64), Inches(0.28),
+             "PEAK CAPACITY  //  6F-HBC", MONO, 11, c["primary"], True)
+    add_text(s2, MX + Inches(0.32), y0 + Inches(1.15), hw - Inches(0.64), Inches(1.65),
+             "~230", SANS, 92, c["text_primary"], True, line_spacing=1.0)
+    add_text(s2, MX + Inches(0.32), y0 + Inches(2.90), hw - Inches(0.64), Inches(0.38),
+             "mAh g⁻¹   (2.1× vs. 6Cl-HBC)", MONO, 15, c["primary"], True)
+    add_rule(s2, MX + Inches(0.32), y0 + Inches(3.75), hw - Inches(0.64), c["border"], Pt(0.75))
+    add_text(s2, MX + Inches(0.32), y0 + Inches(3.96), hw - Inches(0.64), Inches(0.65),
+             "μ = -0.18 eV · 1,000 GCMC loops\n6Cl-HBC plateau = ~110 mAh g⁻¹",
+             MONO, 11.5, c["text_secondary"], line_spacing=1.35)
+
+    # Right Bento 2x2 asymmetric tiles
+    rx = MX + hw + g
+    rw_total = CONTENT_W - hw - g
+    top_h = Inches(2.33)
+    bot_h = hh - top_h - g
+    w_r1 = Inches(3.55)
+    w_r2 = rw_total - w_r1 - g
+    w_b1 = Inches(2.90)
+    w_b2 = rw_total - w_b1 - g
+
+    bento_tiles = [
+        (rx, y0, w_r1, top_h, "FORCE ACCURACY", "0.115", "eV/Å  (R² = 0.984)", c["text_primary"]),
+        (rx + w_r1 + g, y0, w_r2, top_h, "MAX EXPANSION", "+31.4%", "Lz axis · 6F-HBC", c["primary"]),
+        (rx, y0 + top_h + g, w_b1, bot_h, "DFT DATASET", "6,112", "frames trained", c["text_primary"]),
+        (rx + w_b1 + g, y0 + top_h + g, w_b2, bot_h, "AFTER NA REMOVAL", "+1.8%", "6F-HBC residual  (vs. +13.3% 6Cl)", c["text_primary"]),
+    ]
+    for tx, ty, tw, th, lbl, val, sub, val_col in bento_tiles:
+        add_rounded_rect(s2, tx, ty, tw, th, c["surface"], border_hex=c["border"],
+                         border_width=Pt(0.9), radius_cm=R_CARD_CM)
+        add_text(s2, tx + Inches(0.26), ty + Inches(0.24), tw - Inches(0.52), Inches(0.26),
+                 lbl, MONO, 10.5, c["text_muted"], True)
+        add_text(s2, tx + Inches(0.26), ty + Inches(0.68), tw - Inches(0.52), Inches(0.90),
+                 val, SANS, 44, val_col, True, line_spacing=1.0)
+        add_text(s2, tx + Inches(0.26), ty + th - Inches(0.52), tw - Inches(0.52), Inches(0.32),
+                 sub, MONO, 11.5, c["text_secondary"])
+
+    # ── Slide 3: SpaceX HUD Pipeline Architecture ──
+    s3 = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_bg(s3, c["bg"])
+    add_feathered_orb(s3, Inches(8.6), Inches(1.4), Inches(5.2), c["primary"], peak_alpha=0.14)
+    add_text(s3, Inches(11.8), Inches(7.08), Inches(0.88), Inches(0.26),
+             "03", MONO, 10.5, c["text_muted"], False, PP_ALIGN.RIGHT)
+
+    add_text(s3, MX, MY + Inches(0.20), Inches(4.5), Inches(0.28),
+             "02 // ARCHITECTURE PIPELINE", MONO, 11, c["primary"], True)
+    add_text(s3, MX, MY + Inches(0.60), Inches(4.6), Inches(2.05),
+             "補入短程排斥，\n確保高載量模擬\n零非物理重疊",
+             SANS, 34, c["text_primary"], True, line_spacing=1.16)
+    add_rule(s3, MX, Inches(4.30), Inches(4.2), c["border"], Pt(0.75))
+    add_text(s3, MX, Inches(4.52), Inches(4.4), Inches(0.68),
+             "1,200+", SANS, 42, c["primary"], True)
+    add_text(s3, MX, Inches(5.26), Inches(4.4), Inches(0.85),
+             "SHORT-RANGE REPULSION FRAMES ADDED\n消除 Na–Na 近距崩潰，達成千原子穩定 GCMC",
+             MONO, 11, c["text_secondary"], line_spacing=1.45)
+
+    rx3, rw3, ch3, gap3 = Inches(5.75), Inches(6.93), Inches(1.72), Inches(0.26)
+    stages = [
+        ("STAGE_01  //  VASP DFT", "第一原理能量與受力訓練集",
+         "6,112 configurations · lattice scaling 0.9–1.1 · close-contact scan", True),
+        ("STAGE_02  //  DEEPMD-KIT", "Se_e2_a 機器學習勢能場",
+         "rcut = 8.0 Å · 3M steps · Energy RMSE = 3.77 meV/atom", False),
+        ("STAGE_03  //  LAMMPS HYBRID", "開放系統 GCMC + NPT 弛豫",
+         "1,000 cycles @ 300 K · tracks capacity, energy & Lz strain", False),
+    ]
+    for idx, (tag, head, spec, is_hi) in enumerate(stages):
+        y = Inches(0.82) + idx * (ch3 + gap3)
+        add_rounded_rect(s3, rx3, y, rw3, ch3,
+                         c["surface_elevated"] if is_hi else c["surface"],
+                         border_hex=c["primary"] if is_hi else c["border"],
+                         border_width=Pt(1.0 if is_hi else 0.8), radius_cm=R_CARD_CM)
+        add_text(s3, rx3 + Inches(0.30), y + Inches(0.24), rw3 - Inches(0.60), Inches(0.26),
+                 tag, MONO, 10.5, c["primary"] if is_hi else c["text_muted"], True)
+        add_text(s3, rx3 + Inches(0.30), y + Inches(0.56), rw3 - Inches(0.60), Inches(0.42),
+                 head, SANS, 20, c["text_primary"], True)
+        add_text(s3, rx3 + Inches(0.30), y + Inches(1.12), rw3 - Inches(0.60), Inches(0.34),
+                 spec, MONO, 11.5, c["text_secondary"])
+
+    # ── Slide 4: Direct-Narrative Dark Chart (No box, no gray bg, hero lit) ──
+    s4 = prs.slides.add_slide(prs.slide_layouts[6])
+    _t06_hud_header(
+        s4, t,
+        "03 // CAPACITY EVOLUTION  ·  μ = -0.18 eV",
+        "6F-HBC 持續爬升至 ~230 mAh g⁻¹；6Cl-HBC 於 200 迴圈即鎖定",
+        "04",
+    )
+    lx, ly, lw, lh = MX, Inches(1.88), Inches(7.30), Inches(4.85)
+    chart_data = CategoryChartData()
+    chart_data.categories = ["0", "200", "400", "600", "800", "1000"]
+    chart_data.add_series("6F-HBC", (0, 88, 148, 212, 224, 232))
+    chart_data.add_series("6Cl-HBC", (0, 108, 114, 110, 113, 112))
+    chart_data.add_series("Pure HBC", (0, 26, 30, 31, 30, 32))
+
+    cf = s4.shapes.add_chart(XL_CHART_TYPE.LINE, lx, ly, lw, lh, chart_data)
+    ch = cf.chart
+    ch.has_legend = True
+    ch.legend.position = XL_LEGEND_POSITION.TOP
+    ch.legend.include_in_layout = False
+    ch.legend.font.name = MONO
+    ch.legend.font.size = Pt(11)
+    ch.legend.font.color.rgb = hex_to_rgb(c["text_primary"])
+
+    for s_idx, (col, w, dash) in enumerate([
+        (c["primary"], Pt(3.5), None),
+        ("#6B7280", Pt(2.0), None),
+        ("#353B45", Pt(1.4), MSO_LINE_DASH_STYLE.DASH),
+    ]):
+        ser = ch.plots[0].series[s_idx]
+        ser.format.line.color.rgb = hex_to_rgb(col)
+        ser.format.line.width = w
+        if dash is not None:
+            ser.format.line.dash_style = dash
+
+    for axis in (ch.category_axis, ch.value_axis):
+        axis.tick_labels.font.name = MONO
+        axis.tick_labels.font.size = Pt(10)
+        axis.tick_labels.font.color.rgb = hex_to_rgb(c["text_muted"])
+
+    rx4, rw4 = Inches(8.35), Inches(4.33)
+    add_editorial_table(
+        s4, rx4, ly + Inches(0.25), rw4,
+        [Inches(1.23), Inches(1.55), Inches(1.55)],
+        [
+            ("METRIC", "6F-HBC", "6Cl-HBC"),
+            ("Peak Cap.", "232 mAh/g", "114 mAh/g"),
+            ("Lz Strain", "+31.4%", "Contract"),
+            ("Recovery", "+1.8%", "+13.3% XY"),
+        ],
+        t, hero_col_idx=1, row_h=Inches(0.58), font_pt=12.5,
+    )
+    add_vbar(s4, rx4, ly + Inches(3.25), Inches(1.20), c["primary"], Pt(3.0))
+    add_text(s4, rx4 + Inches(0.22), ly + Inches(3.22), rw4 - Inches(0.22), Inches(1.28),
+             "次要曲線壓暗灰，\n只點亮唯一主角數據。",
+             SANS, 19, c["text_primary"], True, line_spacing=1.32)
+
+    # ── Slide 5: Reusable Hardcore Tech Assets Kit ──
+    s5 = prs.slides.add_slide(prs.slide_layouts[6])
+    _t06_hud_header(
+        s5, t,
+        "04 // REUSABLE HARDCORE TECH ASSETS KIT",
+        "可複製元件：Bento 卡片 · 15% 微光暈 · HUD 標註 · 暗底規格表",
+        "05",
+    )
+    ay = Inches(1.92)
+    # Bento copyable tile + subtle glow
+    add_feathered_orb(s5, MX + Inches(0.2), ay + Inches(0.1), Inches(2.8), c["primary"], peak_alpha=0.18)
+    add_rounded_rect(s5, MX, ay, Inches(3.75), Inches(2.25), c["surface"],
+                     border_hex=c["primary"], border_width=Pt(1.0), radius_cm=R_CARD_CM)
+    add_text(s5, MX + Inches(0.24), ay + Inches(0.22), Inches(3.2), Inches(0.26),
+             "BENTO HERO TILE  //  1PX RIM", MONO, 10, c["primary"], True)
+    add_text(s5, MX + Inches(0.24), ay + Inches(0.64), Inches(3.2), Inches(0.82),
+             "10×", SANS, 48, c["text_primary"], True)
+    add_text(s5, MX + Inches(0.24), ay + Inches(1.62), Inches(3.2), Inches(0.32),
+             "Throughput speedup vs. baseline", MONO, 11, c["text_secondary"])
+
+    # Frosted dark card
+    add_frosted_glass_card(s5, MX + Inches(4.05), ay, Inches(3.75), Inches(2.25), t, radius_cm=R_CARD_CM)
+    add_text(s5, MX + Inches(4.29), ay + Inches(0.24), Inches(3.2), Inches(0.28),
+             "FROSTED GLASS MODULE", MONO, 10, c["primary"], True)
+    add_text(s5, MX + Inches(4.29), ay + Inches(0.68), Inches(3.2), Inches(1.20),
+             "135° 半透明漸層＋1px 微亮邊\n適合疊在 3D 模型或微光暈之上",
+             SANS, 14, c["text_secondary"], line_spacing=1.40)
+
+    # SpaceX HUD callout bar
+    hx = MX + Inches(8.10)
+    add_rule(s5, hx, ay + Inches(0.15), Inches(3.93), c["primary"], Pt(1.5))
+    add_text(s5, hx, ay + Inches(0.32), Inches(3.93), Inches(0.28),
+             "HUD CALLOUT  //  SPACEX STYLE", MONO, 10.5, c["primary"], True)
+    add_text(s5, hx, ay + Inches(0.70), Inches(3.93), Inches(0.85),
+             "ALT  408 KM  ·  VEL  7.66 KM/S\n無外框、純 Hairline ＋ 等寬字體",
+             MONO, 12.5, c["text_primary"], line_spacing=1.45)
+    add_rule(s5, hx, ay + Inches(1.70), Inches(3.93), c["border"], Pt(0.75))
+
+    # Bottom: Editorial dark spec table + feathered orb copyable asset
+    by = Inches(4.55)
+    add_editorial_table(
+        s5, MX, by, Inches(7.1),
+        [Inches(2.4), Inches(2.5), Inches(2.2)],
+        [
+            ("SPECIFICATION", "GEN-2 (HERO)", "GEN-1"),
+            ("Latency", "1.4 ms", "14.2 ms"),
+            ("Memory BW", "3.2 TB/s", "1.6 TB/s"),
+        ],
+        t, hero_col_idx=1, row_h=Inches(0.56), font_pt=12.5,
+    )
+    add_feathered_orb(s5, Inches(8.6), by - Inches(0.15), Inches(2.3), c["primary"], peak_alpha=0.22)
+    add_text(s5, Inches(8.15), by + Inches(1.85), Inches(4.5), Inches(0.32),
+             "SUBTLE DEPTH GLOW (15–20% ALPHA · 勿過亮)", MONO, 10, c["text_muted"], False, PP_ALIGN.CENTER)
+
+    # ── Slide 6: 70/20/10 Hardcore Palette & 3 Single-Accent Swaps ──
+    s6 = prs.slides.add_slide(prs.slide_layouts[6])
+    _t06_hud_header(
+        s6, t,
+        "05 // 70 · 20 · 10 COLOR SYSTEM & SINGLE-ACCENT SWAPS",
+        "硬核科技風｜70 / 20 / 10 比例與單一強調色替換",
+        "06",
+    )
+    bar_y, bar_h = Inches(1.98), Inches(0.58)
+    w70, w20, w10 = CONTENT_W * 0.68, CONTENT_W * 0.21, CONTENT_W * 0.11
+    add_rounded_rect(s6, MX, bar_y, w70 - Inches(0.08), bar_h, c["bg"],
+                     border_hex=c["border"], border_width=Pt(1.0), radius_cm=0.20)
+    add_text(s6, MX + Inches(0.20), bar_y + Inches(0.14), w70 - Inches(0.4), Inches(0.30),
+             "70%  #0B0D10  (Deep Charcoal Base)", MONO, 12, c["text_secondary"], True)
+
+    add_rounded_rect(s6, MX + w70, bar_y, w20 - Inches(0.08), bar_h, c["surface"],
+                     border_hex=c["border"], border_width=Pt(1.0), radius_cm=0.20)
+    add_text(s6, MX + w70, bar_y + Inches(0.14), w20 - Inches(0.08), Inches(0.30),
+             "20%  #14161A", MONO, 11.5, c["text_primary"], True, PP_ALIGN.CENTER)
+
+    add_rounded_rect(s6, MX + w70 + w20, bar_y, w10, bar_h, c["primary"], radius_cm=0.20)
+    add_text(s6, MX + w70 + w20, bar_y + Inches(0.14), w10, Inches(0.30),
+             "10%", MONO, 11.5, "#0B0D10", True, PP_ALIGN.CENTER)
+
+    # 3 single-accent swap options (use ONLY ONE per deck!)
+    sy = Inches(3.05)
+    add_text(s6, MX, sy, CONTENT_W, Inches(0.28),
+             "SINGLE-ACCENT OPTIONS（整份簡報只挑其中一個高明度亮色，絕不混用）",
+             MONO, 11, c["text_muted"], True)
+    swaps = [
+        ("#00D2FF", "TECH CYAN  //  科技藍（本範本預設）", "適用：AI / 模擬 / 系統架構 / 計算材料"),
+        ("#76B900", "COMPUTE GREEN  //  NVIDIA 運算綠", "適用：GPU / 效能倍數 / 硬體晶片發表"),
+        ("#FF5500", "AEROSPACE ORANGE  //  航太推進橘", "適用：熱流 / 機構工程 / 航太與物理突破"),
+    ]
+    sw_w = Inches(3.82)
+    for idx, (hx, name, use) in enumerate(swaps):
+        x = MX + idx * (sw_w + Inches(0.28))
+        y = sy + Inches(0.42)
+        add_rounded_rect(s6, x, y, sw_w, Inches(1.48), c["surface"],
+                         border_hex=hx if idx == 0 else c["border"], border_width=Pt(1.0), radius_cm=R_CARD_CM)
+        add_rounded_rect(s6, x + Inches(0.24), y + Inches(0.24), Inches(0.55), Inches(0.55), hx, radius_cm=0.18)
+        add_text(s6, x + Inches(0.95), y + Inches(0.24), sw_w - Inches(1.15), Inches(0.28),
+                 hx, MONO, 15, hx, True)
+        add_text(s6, x + Inches(0.95), y + Inches(0.56), sw_w - Inches(1.15), Inches(0.28),
+                 name, SANS, 11.5, c["text_primary"], True)
+        add_text(s6, x + Inches(0.24), y + Inches(1.02), sw_w - Inches(0.48), Inches(0.32),
+                 use, SANS, 12, c["text_secondary"])
+
+    add_rule(s6, MX, Inches(5.32), CONTENT_W, c["border"], Pt(0.75))
+    add_text(s6, MX, Inches(5.54), Inches(5.8), Inches(0.45),
+             "Helvetica Neue  +  PingFang TC", SANS, 22, c["text_primary"], True)
+    add_text(s6, MX, Inches(6.08), Inches(5.8), Inches(0.45),
+             "Menlo / JetBrains Mono  —  0123456789  mAh g⁻¹  eV/Å", MONO, 13.5, c["primary"])
+    add_text(s6, Inches(6.85), Inches(5.58), Inches(5.8), Inches(0.90),
+             "SpaceX：純黑＋極細線＋HUD 等寬標註\nNVIDIA：#0B0D10＋Bento Grid＋單一 10% 強調色",
+             SANS, 13.5, c["text_secondary"], line_spacing=1.45)
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     data = json.loads(THEMES_PATH.read_text(encoding="utf-8"))
@@ -725,12 +1035,15 @@ def main():
         prs.slide_width = SLIDE_W
         prs.slide_height = SLIDE_H
 
-        build_slide_1_cover(prs, t)
-        build_slide_2_focal_statement(prs, t)
-        build_slide_3_asymmetric_workflow(prs, t)
-        build_slide_4_data_hero(prs, t)
-        build_slide_5_assets_kit(prs, t)
-        build_slide_6_palette_guide(prs, t)
+        if key == "T06_Hardcore_Tech":
+            build_t06_deck(prs, t)
+        else:
+            build_slide_1_cover(prs, t)
+            build_slide_2_focal_statement(prs, t)
+            build_slide_3_asymmetric_workflow(prs, t)
+            build_slide_4_data_hero(prs, t)
+            build_slide_5_assets_kit(prs, t)
+            build_slide_6_palette_guide(prs, t)
 
         out_path = OUT_DIR / fname
         prs.save(str(out_path))

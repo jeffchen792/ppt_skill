@@ -39,3 +39,4 @@
 | **T03** | 學術極簡純白風 | Swiss Grid + Okabe-Ito Light-Safe | `#FFFFFF` / `#F6F8FA` | `#1D4A75` / `#0072B2` / `#D55E00` |
 | **T04** | 工程結構冷灰風 | Tailwind / Radix Slate & Cyan | `#F1F4F6` / `#FFFFFF` | `#244C5A` / `#2F6D75` / `#9A5F16` |
 | **T05** | 深海毛玻璃風 | Dark Teal + OKLCH 等重雙青藍（`L≈0.71–0.77`） | `#0C1A24` / `#132736` | `#5EC4D4` / `#5CB0CA` / `#E8C97A` |
+| **T06** | 硬核科技風 | SpaceX 光影控場 + NVIDIA Bento Grid（70/20/10） | `#0B0D10` / `#14161A` | `#00D2FF` / `#E5E7EB` / `#00D2FF`（可換 `#76B900`・`#FF5500`） |

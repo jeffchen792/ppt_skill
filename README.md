@@ -39,6 +39,7 @@ Presentation_Design_System/
 │   ├── T03_學術極簡純白風.pptx
 │   ├── T04_工程結構冷灰風.pptx
 │   ├── T05_深海毛玻璃風.pptx
+│   ├── T06_硬核科技風.pptx
 │   └── 三種風格_簡報樣稿.pptx
 ├── config/
 │   └── themes.json                            # 唯一設定檔：畫布、字體、圓角與 5 套色票

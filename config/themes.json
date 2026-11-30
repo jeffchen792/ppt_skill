@@ -204,6 +204,36 @@
         "secondary": 7.16,
         "accent": 10.99
       }
+    },
+    "T06_Hardcore_Tech": {
+      "name_zh": "硬核科技風",
+      "name_en": "Hardcore Tech Keynote",
+      "inspiration": "SpaceX Dark Focus Control + NVIDIA Bento Grid (70/20/10, single electric accent + monospace specs)",
+      "priority": "primary_requested",
+      "recommended_pages": ["硬體/架構發表封面", "Bento Grid 規格與指標總覽", "系統管線架構", "暗底直敘數據圖表", "關鍵效能倍數展示"],
+      "colors": {
+        "bg": "#0B0D10",
+        "surface": "#14161A",
+        "surface_elevated": "#1B1E24",
+        "border": "#2A2E35",
+        "text_primary": "#F5F7FA",
+        "text_secondary": "#A0A8B4",
+        "text_muted": "#7E8794",
+        "primary": "#00D2FF",
+        "secondary": "#E5E7EB",
+        "accent": "#00D2FF",
+        "alt_accents": ["#00D2FF", "#76B900", "#FF5500"],
+        "white_figure_plate": "#F2F5F8"
+      },
+      "data_palette": ["#00D2FF", "#76B900", "#FF5500", "#E5E7EB", "#A0A8B4", "#5A6370"],
+      "wcag_verified_on_bg": {
+        "text_primary": 18.13,
+        "text_secondary": 8.11,
+        "text_muted": 5.36,
+        "primary": 10.81,
+        "secondary": 15.72,
+        "accent": 10.81
+      }
     }
   }
 }
