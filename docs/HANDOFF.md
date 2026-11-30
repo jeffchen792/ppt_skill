@@ -11,10 +11,10 @@
 - 拍板畫布（`13.333 × 7.5 in`）、字體（`Palatino Linotype` + `Helvetica` + `PingFang TC`）、圓角規範（`0.30 cm` 同頁固定半徑＋同心公式）與多風格方針。
 - 精簡專案目錄：移除空資料夾與過時 HTML/SVG 中間預覽，將所有可挑簡報集中在 `templates/`，設定檔集中在 `config/themes.json`，生成腳本統一為 `scripts/generate_templates.py`。
 - 建立標準模組化 Agent Skills（自動相容 Antigravity 與 Codex，統一引用 `config/themes.json` 共用設計系統）：
-  - `.agents/skills/ppt-visual-design/SKILL.md`：已升級為「品味與去 AI 味原則優先」（節奏不對稱、單一主角、克制畫框、字體反差、物理圓角與同心公式），並整合通用色彩規律（明度先行、帶色溫中性灰、80/15/5 冷暖強調、圖表主角上色配角變灰、色系場景地圖）與可選預設模板。
-  - `.agents/skills/ppt-content-storytelling/SKILL.md`：已升級加入「去 AI 官腔黑名單」、真實因果思考脈絡與 Good vs. Bad 實戰對照，預留個人補充區供持續擴充。
+  - `.agents/skills/ppt-visual-design/SKILL.md`：以「品味與去 AI 味原則優先」，並完整整合硬核色彩系統（OKLCH 感知均勻校準、60-30-10 與 80-15-5 面積律、Tinted Neutrals 與 Hue Shifting、Radix 12 階語意對位、和田三造／Nippon Colors／Tailwind v4 標竿分工）。
+  - `.agents/skills/ppt-content-storytelling/SKILL.md`：已升級加入「去 AI 官腔黑名單」、非必要資訊徹底省略（Ruthless Omission）、真實因果思考脈絡與 Good vs. Bad 實戰對照。
   - `.agents/skills/diagram-design/`（預留擴充區）：已建立 `SKILL.md` 骨架與 `examples/`、`scripts/` 預留目錄，用於流程圖與研究方法架構圖。
-  - `.agents/skills/data-visualization/`（預留擴充區）：已建立 `SKILL.md` 骨架與 `examples/`、`scripts/` 預留目錄，區分「學術論文嚴謹模式」與「簡報溝通模式」。
+  - `.agents/skills/data-visualization/`：已整合 *Nature Methods* 推薦之 **Okabe-Ito**（區分淺底安全序、白底避開 `#F0E442` 黃、深底高亮度序）、**Paul Tol Muted**、以及連續熱圖／Contour 之 **Viridis / Cividis / Fabio Crameri（`Batlow`、`Vik`）** 感知均勻標準（禁用 `Rainbow` / `Jet`），並同步寫入 `config/themes.json`（v0.2.0）。
 - 透過 `.venv/`（`python-pptx 1.0.2`）依升級後之「品味與去 AI 味」Skill 全面重設 5 份獨立 5 頁原生可編輯 PPTX（`templates/T01–T05.pptx`），消除原本的 2×2／三欄卡片牆與框中框：改為「大留白編輯封面 → 單一數字焦點無框頁 → 非對稱 38/62 方法踩坑追因頁 → 結論型標題＋配角降灰折線圖頁 → 80/15/5 面積比例色票指南」，並保留 `templates/三種風格_簡報樣稿.pptx`。
 
 ---

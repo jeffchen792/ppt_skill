@@ -292,10 +292,10 @@ def build_slide_4_data_hero(prs, t: dict):
                          "#FFFFFF", border_hex="#D7E0EA", border_width=Pt(0.6),
                          radius_cm=R_INNER_CM)
         chart_txt, chart_sub = "#162333", "#52606D"
-        hero_col, comp_col, base_col = "#1D4A75", "#C2612A", "#A0ABB5"
+        hero_col, comp_col, base_col = "#0072B2", "#D55E00", "#9AA5B1"
     else:
         chart_txt, chart_sub = c["text_primary"], c["text_secondary"]
-        hero_col, comp_col, base_col = dp[0], dp[1], "#A0ABB5"
+        hero_col, comp_col, base_col = dp[0], dp[1], "#9AA5B1"
 
     chart_data = CategoryChartData()
     chart_data.categories = ["0", "200", "400", "600", "800", "1000"]

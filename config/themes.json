@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "status": "candidate",
   "canvas": {
     "aspect_ratio": "16:9",
@@ -28,10 +28,42 @@
     "panel_lg": 0.55,
     "rule": "Fixed physical radius per slide (default 0.30 cm for cards/images). When outer frame wraps an inner image with padding P, R_outer = R_inner + P."
   },
+  "color_methodology": {
+    "color_space": "OKLCH perceptual calibration + WCAG AA contrast verification",
+    "area_proportion": {
+      "structured_slides": "60% neutral base / 30% structural surface & headings / <=10% accent",
+      "high_whitespace_slides": "80% neutral base / 15% structural hierarchy / <=5% accent"
+    },
+    "craft_rules": [
+      "Tinted Neutrals: never pure #808080 gray or #000000-on-#FFFFFF; tint neutrals toward theme hue (Slate, Stone, Sage).",
+      "Hue Shifting: shift lighter steps slightly warmer and darker steps slightly cooler to prevent muddy ramps.",
+      "Radix 12-Step Semantic Mapping: Steps 1-2 bg/surface, 3-5 tint/elevated, 6-8 border, 9-10 primary/accent, 11-12 secondary/primary text."
+    ]
+  },
+  "scientific_palettes": {
+    "okabe_ito_full": ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#F0E442", "#000000"],
+    "okabe_ito_light_safe": {
+      "description": "Priority order for white/light backgrounds; omits #F0E442 yellow (1.32:1 on white) for thin lines.",
+      "colors": ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#CC79A7", "#56B4E9"],
+      "muted_baseline": "#9AA5B1"
+    },
+    "okabe_ito_dark_safe": {
+      "description": "High-OKLCH-lightness priority order (L >= 0.62) for dark backgrounds (#0D1520 / #0C1A24).",
+      "colors": ["#56B4E9", "#E69F00", "#009E73", "#CC79A7", "#F0E442", "#D55E00"],
+      "muted_baseline": "#64788C"
+    },
+    "paul_tol_muted": ["#332288", "#88CCEE", "#44AA99", "#117733", "#999933", "#DDCC77", "#CC6677", "#882255", "#AA4499"],
+    "continuous_colormaps": {
+      "sequential_recommended": ["viridis", "cividis", "crameri:batlow", "crameri:oslo"],
+      "diverging_recommended": ["crameri:vik", "crameri:berlin", "colorbrewer:RdBu"],
+      "forbidden": ["jet", "rainbow", "hsv"]
+    }
+  },
   "themes": {
     "T01_Cold_Dark_Tech": {
       "name_zh": "冷冽深色科技風",
       "name_en": "Cold Dark Tech",
+      "inspiration": "Tailwind Slate / Radix Dark + Okabe-Ito Dark-Safe",
       "priority": "primary_requested",
       "recommended_pages": ["封面頁", "章節分隔", "技術架構流程", "HPC/AI 與系統展示", "求職面試核心頁"],
       "colors": {
@@ -47,7 +79,7 @@
         "accent": "#F0B45A",
         "white_figure_plate": "#F4F7FA"
       },
-      "data_palette": ["#56B4E9", "#E69F00", "#3DD1C2", "#C49AE8", "#F0E442", "#E67C73"],
+      "data_palette": ["#56B4E9", "#E69F00", "#3DD1C2", "#CC79A7", "#F0E442", "#D55E00"],
       "wcag_verified_on_bg": {
         "text_primary": 16.85,
         "text_secondary": 9.51,
@@ -60,6 +92,7 @@
     "T02_Morandi_Editorial": {
       "name_zh": "清新文青莫蘭迪風",
       "name_en": "Fresh Morandi Editorial",
+      "inspiration": "Sanzo Wada / Warm Stone Tinted Neutrals (OKLCH L≈0.50-0.53 matched)",
       "priority": "primary_requested",
       "recommended_pages": ["研究動機與敘事", "個人介紹與特質", "概念比較", "研究反思與結語", "人文/設計感主題頁"],
       "colors": {
@@ -69,7 +102,7 @@
         "border": "#D4CFC4",
         "text_primary": "#2D332F",
         "text_secondary": "#565F58",
-        "text_muted": "#606962",
+        "text_muted": "#646E66",
         "primary": "#4F695E",
         "secondary": "#536A7A",
         "accent": "#9B563F",
@@ -79,7 +112,7 @@
       "wcag_verified_on_bg": {
         "text_primary": 11.46,
         "text_secondary": 5.87,
-        "text_muted": 5.05,
+        "text_muted": 4.70,
         "primary": 5.30,
         "secondary": 5.02,
         "accent": 4.91
@@ -88,6 +121,7 @@
     "T03_Swiss_Academic": {
       "name_zh": "學術極簡純白風",
       "name_en": "Swiss Academic",
+      "inspiration": "Swiss Grid + Okabe-Ito Light-Safe Standard",
       "priority": "light_scientific_core",
       "recommended_pages": ["論文圖表結果頁", "多圖對比", "公式推導", "附錄數據集", "高資訊密度學術報告"],
       "colors": {
@@ -99,23 +133,24 @@
         "text_secondary": "#4A5C70",
         "text_muted": "#5B6D80",
         "primary": "#1D4A75",
-        "secondary": "#3B6B94",
-        "accent": "#B55F2A",
+        "secondary": "#0072B2",
+        "accent": "#D55E00",
         "white_figure_plate": "#FFFFFF"
       },
-      "data_palette": ["#1D4A75", "#D55E00", "#009E73", "#7A5195", "#CC79A7", "#3B6B94"],
+      "data_palette": ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#CC79A7", "#56B4E9"],
       "wcag_verified_on_bg": {
         "text_primary": 15.88,
         "text_secondary": 6.87,
         "text_muted": 5.32,
         "primary": 9.18,
-        "secondary": 5.65,
-        "accent": 4.53
+        "secondary": 5.19,
+        "accent": 3.87
       }
     },
     "T04_Engineering_Slate": {
       "name_zh": "工程結構冷灰風",
       "name_en": "Structured Engineering",
+      "inspiration": "Radix Slate / Cyan 12-Step Semantic Scale",
       "priority": "engineering_core",
       "recommended_pages": ["CAE/熱流技術評估", "實驗參數表格", "雙欄優劣分析", "研發面試連結頁"],
       "colors": {
@@ -131,7 +166,7 @@
         "accent": "#9A5F16",
         "white_figure_plate": "#FFFFFF"
       },
-      "data_palette": ["#244C5A", "#9A5F16", "#2F6D75", "#6B5B8C", "#A84A3E", "#3B709E"],
+      "data_palette": ["#244C5A", "#D55E00", "#2F6D75", "#0072B2", "#9A5F16", "#7A5195"],
       "wcag_verified_on_bg": {
         "text_primary": 12.70,
         "text_secondary": 6.24,
@@ -144,6 +179,7 @@
     "T05_Glassmorphic_Teal": {
       "name_zh": "深海毛玻璃風",
       "name_en": "Glassmorphic Dark Teal",
+      "inspiration": "Editorial Dark Teal + OKLCH Lightness-Matched Cyan Ramp (L≈0.71-0.77)",
       "priority": "primary_requested",
       "recommended_pages": ["品牌形象封面", "產品願景與價值主張", "編號步驟流程", "大數字亮點展示", "結尾致謝與 CTA"],
       "colors": {
@@ -155,17 +191,17 @@
         "text_secondary": "#A8C4D4",
         "text_muted": "#7B9AAE",
         "primary": "#5EC4D4",
-        "secondary": "#3A8FA0",
+        "secondary": "#5CB0CA",
         "accent": "#E8C97A",
         "white_figure_plate": "#F0F4F7"
       },
-      "data_palette": ["#5EC4D4", "#E8C97A", "#3A8FA0", "#B896D4", "#7CD4A8", "#D48A6E"],
+      "data_palette": ["#5EC4D4", "#E8C97A", "#5CB0CA", "#CC79A7", "#009E73", "#E69F00"],
       "wcag_verified_on_bg": {
         "text_primary": 15.78,
         "text_secondary": 9.68,
         "text_muted": 5.95,
         "primary": 8.68,
-        "secondary": 4.72,
+        "secondary": 7.16,
         "accent": 10.99
       }
     }
