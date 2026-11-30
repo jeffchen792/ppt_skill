@@ -15,7 +15,7 @@
   - `.agents/skills/ppt-content-storytelling/SKILL.md`：已升級加入「去 AI 官腔黑名單」、真實因果思考脈絡與 Good vs. Bad 實戰對照，預留個人補充區供持續擴充。
   - `.agents/skills/diagram-design/`（預留擴充區）：已建立 `SKILL.md` 骨架與 `examples/`、`scripts/` 預留目錄，用於流程圖與研究方法架構圖。
   - `.agents/skills/data-visualization/`（預留擴充區）：已建立 `SKILL.md` 骨架與 `examples/`、`scripts/` 預留目錄，區分「學術論文嚴謹模式」與「簡報溝通模式」。
-- 透過 `.venv/`（`python-pptx 1.0.2`）產出 5 份獨立 5 頁原生可編輯 PPTX（含封面、目錄、流程、原生可編輯折線圖＋表格、專屬色卡），並保留 `templates/三種風格_簡報樣稿.pptx`。
+- 透過 `.venv/`（`python-pptx 1.0.2`）依升級後之「品味與去 AI 味」Skill 全面重設 5 份獨立 5 頁原生可編輯 PPTX（`templates/T01–T05.pptx`），消除原本的 2×2／三欄卡片牆與框中框：改為「大留白編輯封面 → 單一數字焦點無框頁 → 非對稱 38/62 方法踩坑追因頁 → 結論型標題＋配角降灰折線圖頁 → 80/15/5 面積比例色票指南」，並保留 `templates/三種風格_簡報樣稿.pptx`。
 
 ---
 
