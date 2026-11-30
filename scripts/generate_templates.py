@@ -1,15 +1,23 @@
 """
-Generate 5 standalone, native-editable PowerPoint templates (one file per style)
+Generate 5 standalone, native-editable PowerPoint templates (6 slides each)
 strictly following .agents/skills/ppt-visual-design and ppt-content-storytelling:
 
-  - Scale = Importance (dramatic font hierarchy: hero 44–84 pt -> headline 22–32 pt -> muted detail 12–14 pt)
-  - Ruthless Subtraction (strip non-essential labels, theme footers, filler prose)
-  - Anti-AI-slop rhythm across 5 distinct slide skeletons + 80/15/5 color laws
+  1. Cover (Editorial high-whitespace + subtle feathered ambient glow)
+  2. Single Focal Statement (86 pt hero number + 3 hairline insights, zero boxes)
+  3. Asymmetric Frosted-Glass Workflow (Gaussian feathered glow + real OOXML glass cards)
+  4. Data Hero & Editorial Hairline Table (Okabe-Ito hero vs muted baseline + borderless-vertical table)
+  5. Reusable Visual Assets Kit (Copy-pasteable frosted glass cards, feathered orbs,
+     feathered edge mask, softEdge frame, editorial mini-table & callout badges)
+  6. 60-30-10 / 80-15-5 Color Proportion & Typography Reference
 
 Source of truth: config/themes.json -> Output: templates/T01..T05.pptx
 """
 
+import io
 import json
+import math
+import struct
+import zlib
 from pathlib import Path
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
@@ -34,6 +42,7 @@ CONTENT_W = Inches(12.033)
 R_CARD_CM = 0.30
 R_INNER_CM = 0.15
 PAD_CONCENTRIC = Cm(0.15)
+A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
 
 FILE_NAMES = {
     "T01_Cold_Dark_Tech": "T01_冷冽深色科技風.pptx",
@@ -43,10 +52,22 @@ FILE_NAMES = {
     "T05_Glassmorphic_Teal": "T05_深海毛玻璃風.pptx",
 }
 
+_ORB_CACHE: dict[tuple[str, float, int], bytes] = {}
+
 
 def hex_to_rgb(h: str) -> RGBColor:
     h = h.lstrip("#")
     return RGBColor(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
+def blend_hex(fg_hex: str, bg_hex: str, fg_alpha: float) -> str:
+    """Pre-blend fg over bg in RGB (returns 6-char uppercase HEX without #)."""
+    f, b = fg_hex.lstrip("#"), bg_hex.lstrip("#")
+    vals = [
+        max(0, min(255, round(int(b[i:i + 2], 16) * (1.0 - fg_alpha) + int(f[i:i + 2], 16) * fg_alpha)))
+        for i in (0, 2, 4)
+    ]
+    return "{:02X}{:02X}{:02X}".format(*vals)
 
 
 def is_dark_hex(h: str) -> bool:
@@ -59,6 +80,136 @@ def calc_round_adj(width_emu: int, height_emu: int, radius_cm: float) -> float:
     if min_cm <= 0:
         return 0.04
     return max(0.0, min(0.5, radius_cm / min_cm))
+
+
+def make_feathered_orb_stream(hex_col: str, peak_alpha: float = 0.40, size: int = 220) -> io.BytesIO:
+    """Generate a silky Gaussian*Hann feathered RGBA PNG orb in pure stdlib Python."""
+    key = (hex_col.upper(), round(peak_alpha, 3), size)
+    if key not in _ORB_CACHE:
+        h = hex_col.lstrip("#")
+        r0, g0, b0 = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+        rows = bytearray()
+        half = (size - 1) / 2.0
+        for y in range(size):
+            rows.append(0)
+            dy = (y - half) / half
+            for x in range(size):
+                dx = (x - half) / half
+                d2 = dx * dx + dy * dy
+                if d2 >= 1.0:
+                    a = 0
+                else:
+                    t = 1.0 - d2
+                    a = int(255 * peak_alpha * (t * t) * math.exp(-2.1 * d2))
+                rows.extend((r0, g0, b0, a))
+
+        def chunk(tag: bytes, data: bytes) -> bytes:
+            return (
+                struct.pack(">I", len(data))
+                + tag
+                + data
+                + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+            )
+
+        _ORB_CACHE[key] = (
+            b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(bytes(rows), 6))
+            + chunk(b"IEND", b"")
+        )
+    return io.BytesIO(_ORB_CACHE[key])
+
+
+def add_feathered_orb(slide, left, top, diameter, hex_col: str, peak_alpha: float = 0.36):
+    stream = make_feathered_orb_stream(hex_col, peak_alpha=peak_alpha)
+    return slide.shapes.add_picture(stream, left, top, diameter, diameter)
+
+
+def apply_sp_ooxml(shape, fill_xml: str, ln_xml: str, effect_xml: str = ""):
+    """Write fill, ln, and effectLst in strict ECMA-376 CT_ShapeProperties order."""
+    spPr = shape._element.spPr
+    for tag in ("a:noFill", "a:solidFill", "a:gradFill", "a:ln", "a:effectLst"):
+        el = spPr.find(qn(tag))
+        if el is not None:
+            spPr.remove(el)
+    if fill_xml:
+        spPr.append(parse_xml(fill_xml))
+    if ln_xml:
+        spPr.append(parse_xml(ln_xml))
+    if effect_xml:
+        spPr.append(parse_xml(effect_xml))
+
+
+def add_frosted_glass_card(slide, left, top, width, height, t: dict,
+                           radius_cm: float = R_CARD_CM, tint_hex: str | None = None):
+    """Create a native editable frosted-glass rounded card (135° alpha gradFill + rim + soft shadow)."""
+    c = t["colors"]
+    dark = is_dark_hex(c["bg"])
+    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, top, width, height)
+    shape.adjustments[0] = calc_round_adj(width, height, radius_cm)
+
+    tint = (tint_hex or c["primary"]).lstrip("#")
+    bg_clean = c["bg"].lstrip("#")
+    border_clean = c["border"].lstrip("#")
+
+    if dark:
+        fill_xml = f"""<a:gradFill xmlns:a="{A_NS}" rotWithShape="1">
+          <a:gsLst>
+            <a:gs pos="0"><a:srgbClr val="FFFFFF"><a:alpha val="19000"/></a:srgbClr></a:gs>
+            <a:gs pos="52000"><a:srgbClr val="{tint}"><a:alpha val="8500"/></a:srgbClr></a:gs>
+            <a:gs pos="100000"><a:srgbClr val="{bg_clean}"><a:alpha val="32000"/></a:srgbClr></a:gs>
+          </a:gsLst>
+          <a:lin ang="8100000" scaled="1"/>
+        </a:gradFill>"""
+        ln_xml = f"""<a:ln xmlns:a="{A_NS}" w="12700">
+          <a:solidFill><a:srgbClr val="FFFFFF"><a:alpha val="28000"/></a:srgbClr></a:solidFill>
+        </a:ln>"""
+        shdw_alpha = "36000"
+    else:
+        fill_xml = f"""<a:gradFill xmlns:a="{A_NS}" rotWithShape="1">
+          <a:gsLst>
+            <a:gs pos="0"><a:srgbClr val="FFFFFF"><a:alpha val="86000"/></a:srgbClr></a:gs>
+            <a:gs pos="60000"><a:srgbClr val="FFFFFF"><a:alpha val="68000"/></a:srgbClr></a:gs>
+            <a:gs pos="100000"><a:srgbClr val="{tint}"><a:alpha val="11000"/></a:srgbClr></a:gs>
+          </a:gsLst>
+          <a:lin ang="8100000" scaled="1"/>
+        </a:gradFill>"""
+        ln_xml = f"""<a:ln xmlns:a="{A_NS}" w="12700">
+          <a:solidFill><a:srgbClr val="{border_clean}"><a:alpha val="75000"/></a:srgbClr></a:solidFill>
+        </a:ln>"""
+        shdw_alpha = "10000"
+
+    effect_xml = f"""<a:effectLst xmlns:a="{A_NS}">
+      <a:outerShdw blurRad="279400" dist="50800" dir="5400000" algn="tl" rotWithShape="0">
+        <a:srgbClr val="000000"><a:alpha val="{shdw_alpha}"/></a:srgbClr>
+      </a:outerShdw>
+    </a:effectLst>"""
+    apply_sp_ooxml(shape, fill_xml, ln_xml, effect_xml)
+    return shape
+
+
+def add_feathered_edge_mask(slide, left, top, width, height, bg_hex: str):
+    """Generate a smooth cosine-feathered RGBA PNG mask (0% -> 100% bg) to soften harsh figure edges."""
+    h = bg_hex.lstrip("#")
+    r0, g0, b0 = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    w_px, h_px = 180, 32
+    row_bytes = bytearray([0])
+    for x in range(w_px):
+        t = x / (w_px - 1)
+        alpha = int(255 * 0.5 * (1.0 - math.cos(math.pi * t)))
+        row_bytes.extend((r0, g0, b0, alpha))
+    raw = bytes(row_bytes) * h_px
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    png = (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", w_px, h_px, 8, 6, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(raw, 6))
+        + chunk(b"IEND", b"")
+    )
+    return slide.shapes.add_picture(io.BytesIO(png), left, top, width, height)
 
 
 def add_rounded_rect(slide, left, top, width, height, fill_hex, border_hex=None,
@@ -95,9 +246,7 @@ def set_ea_font(paragraph, ea_font: str = "PingFang TC"):
     rPr = paragraph.font._element
     ea = rPr.find(qn("a:ea"))
     if ea is None:
-        ea = parse_xml(
-            f'<a:ea xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" typeface="{ea_font}"/>'
-        )
+        ea = parse_xml(f'<a:ea xmlns:a="{A_NS}" typeface="{ea_font}"/>')
         rPr.append(ea)
     else:
         ea.set("typeface", ea_font)
@@ -111,8 +260,7 @@ def add_text(slide, left, top, width, height, text, font_name="Helvetica",
     tf.word_wrap = True
     tf.margin_left = tf.margin_right = Inches(0.02)
     tf.margin_top = tf.margin_bottom = Inches(0.02)
-    lines = text.split("\n")
-    for idx, line in enumerate(lines):
+    for idx, line in enumerate(text.split("\n")):
         p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
         p.text = line
         p.font.name = font_name
@@ -125,6 +273,80 @@ def add_text(slide, left, top, width, height, text, font_name="Helvetica",
     return tx
 
 
+def add_editorial_table(slide, left, top, width, col_widths, rows, t: dict,
+                        hero_col_idx: int = 1, row_h=Inches(0.58), font_pt: float = 12.5):
+    """Build a borderless-vertical editorial hairline table with subtle hero-column glow."""
+    c = t["colors"]
+    dark = is_dark_hex(c["bg"])
+    total_h = row_h * len(rows)
+    tbl_sh = slide.shapes.add_table(len(rows), len(col_widths), left, top, width, total_h)
+    tbl = tbl_sh.table
+
+    tblPr = tbl._tbl.tblPr
+    for ch in list(tblPr):
+        if ch.tag.endswith("tableStyleId"):
+            tblPr.remove(ch)
+    tblPr.attrib.clear()
+
+    for idx, cw in enumerate(col_widths):
+        tbl.columns[idx].width = cw
+
+    hdr_line = blend_hex(c["primary"], c["bg"], 0.72 if dark else 0.85)
+    row_line = blend_hex("#FFFFFF" if dark else c["border"], c["bg"], 0.14 if dark else 0.75)
+    hdr_bg = blend_hex("#FFFFFF" if dark else c["primary"], c["bg"], 0.05 if dark else 0.06)
+    hero_hdr_bg = blend_hex(c["primary"], c["bg"], 0.18 if dark else 0.13)
+    hero_cell_bg = blend_hex(c["primary"], c["bg"], 0.10 if dark else 0.07)
+
+    for r_i, r_vals in enumerate(rows):
+        tbl.rows[r_i].height = Inches(0.50) if r_i == 0 else row_h
+        for c_i, val in enumerate(r_vals):
+            cell = tbl.cell(r_i, c_i)
+            tcPr = cell._tc.get_or_add_tcPr()
+            tcPr.clear()
+            tcPr.set("marL", "152400")  # ~0.167 in
+            tcPr.set("marR", "152400")
+            tcPr.set("marT", "91440")   # ~0.10 in
+            tcPr.set("marB", "91440")
+            tcPr.set("anchor", "ctr")
+
+            tcPr.append(parse_xml(f'<a:lnL xmlns:a="{A_NS}"><a:noFill/></a:lnL>'))
+            tcPr.append(parse_xml(f'<a:lnR xmlns:a="{A_NS}"><a:noFill/></a:lnR>'))
+
+            if r_i == 0:
+                tcPr.append(parse_xml(f'<a:lnT xmlns:a="{A_NS}" w="12700"><a:solidFill><a:srgbClr val="{hdr_line}"/></a:solidFill></a:lnT>'))
+                tcPr.append(parse_xml(f'<a:lnB xmlns:a="{A_NS}" w="15875"><a:solidFill><a:srgbClr val="{hdr_line}"/></a:solidFill></a:lnB>'))
+            elif r_i == len(rows) - 1:
+                tcPr.append(parse_xml(f'<a:lnT xmlns:a="{A_NS}"><a:noFill/></a:lnT>'))
+                tcPr.append(parse_xml(f'<a:lnB xmlns:a="{A_NS}" w="12700"><a:solidFill><a:srgbClr val="{hdr_line}"/></a:solidFill></a:lnB>'))
+            else:
+                tcPr.append(parse_xml(f'<a:lnT xmlns:a="{A_NS}"><a:noFill/></a:lnT>'))
+                tcPr.append(parse_xml(f'<a:lnB xmlns:a="{A_NS}" w="6350"><a:solidFill><a:srgbClr val="{row_line}"/></a:solidFill></a:lnB>'))
+
+            if c_i == hero_col_idx and r_i == 0:
+                tcPr.append(parse_xml(f'<a:solidFill xmlns:a="{A_NS}"><a:srgbClr val="{hero_hdr_bg}"/></a:solidFill>'))
+            elif c_i == hero_col_idx:
+                tcPr.append(parse_xml(f'<a:solidFill xmlns:a="{A_NS}"><a:srgbClr val="{hero_cell_bg}"/></a:solidFill>'))
+            elif r_i == 0:
+                tcPr.append(parse_xml(f'<a:solidFill xmlns:a="{A_NS}"><a:srgbClr val="{hdr_bg}"/></a:solidFill>'))
+            else:
+                tcPr.append(parse_xml(f'<a:noFill xmlns:a="{A_NS}"/>'))
+
+            p = cell.text_frame.paragraphs[0]
+            p.text = val
+            p.font.name = "Helvetica"
+            p.font.size = Pt(font_pt - 0.5 if r_i == 0 else font_pt)
+            p.font.bold = (r_i == 0 or c_i == hero_col_idx)
+            if r_i == 0 and c_i == hero_col_idx:
+                p.font.color.rgb = hex_to_rgb(c["primary"])
+            elif r_i == 0 or c_i == hero_col_idx:
+                p.font.color.rgb = hex_to_rgb(c["text_primary"])
+            else:
+                p.font.color.rgb = hex_to_rgb(c["text_secondary"])
+            p.alignment = PP_ALIGN.LEFT if c_i == 0 else PP_ALIGN.RIGHT
+            set_ea_font(p, "PingFang TC")
+    return tbl_sh
+
+
 def set_slide_bg(slide, bg_hex: str):
     fill = slide.background.fill
     fill.solid()
@@ -132,13 +354,11 @@ def set_slide_bg(slide, bg_hex: str):
 
 
 def add_page_number(slide, t: dict, page_num: str):
-    """Minimal quiet page number only — no redundant template-name footer."""
     add_text(slide, Inches(11.8), Inches(7.08), Inches(0.88), Inches(0.26),
              page_num, "Helvetica", 10.5, t["colors"]["text_muted"], False, PP_ALIGN.RIGHT)
 
 
 def add_header(slide, t: dict, assertion_title: str, page_num: str):
-    """Direct assertion headline with zero decorative eyebrow clutter."""
     c = t["colors"]
     set_slide_bg(slide, c["bg"])
     add_text(slide, MX, MY, CONTENT_W, Inches(0.95),
@@ -148,21 +368,24 @@ def add_header(slide, t: dict, assertion_title: str, page_num: str):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Slide 1: Cover — Huge title, minimal subtitle, ruthless omission of clutter
+# Slide 1: Cover — Feathered ambient glow + huge serif title + clean hairline
 # ─────────────────────────────────────────────────────────────────────────────
 def build_slide_1_cover(prs, t: dict):
     c = t["colors"]
+    dark = is_dark_hex(c["bg"])
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, c["bg"])
 
-    # Tiny 5% accent mark
-    add_rule(slide, MX, Inches(1.48), Inches(0.70), c["accent"], Pt(3.2))
+    # Subtle ambient feathered glow in background corner
+    add_feathered_orb(slide, Inches(7.8), Inches(-0.8), Inches(6.2),
+                      c["primary"], peak_alpha=0.28 if dark else 0.12)
+    add_feathered_orb(slide, Inches(9.2), Inches(2.6), Inches(4.8),
+                      c["accent"], peak_alpha=0.18 if dark else 0.09)
 
-    # Dominant title (46 pt) -> quiet subtitle (17 pt) -> minimal metadata (12.5 pt)
+    add_rule(slide, MX, Inches(1.48), Inches(0.70), c["accent"], Pt(3.2))
     add_text(slide, MX, Inches(1.85), Inches(11.2), Inches(1.95),
              "Halogenated Nanographene\nAnode Mechanisms in Na-Ion Storage",
              "Palatino Linotype", 46, c["text_primary"], True, line_spacing=1.10)
-
     add_text(slide, MX, Inches(3.98), Inches(9.2), Inches(0.55),
              "以 MLIP 與 GCMC 模擬解析邊緣鹵素對儲鈉路徑的影響",
              "Helvetica", 17, c["text_secondary"])
@@ -182,13 +405,8 @@ def build_slide_1_cover(prs, t: dict):
 def build_slide_2_focal_statement(prs, t: dict):
     c = t["colors"]
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_header(
-        slide, t,
-        "邊緣氟化使高潛勢容量倍增，但伴隨 31% 垂直膨脹",
-        "02",
-    )
+    add_header(slide, t, "邊緣氟化使高潛勢容量倍增，但伴隨 31% 垂直膨脹", "02")
 
-    # Left: Dramatic scale hero number (86 pt) + minimal unit (15 pt)
     add_text(slide, MX, Inches(2.25), Inches(4.6), Inches(1.45),
              "~230", "Palatino Linotype", 86, c["accent"], True, line_spacing=1.0)
     add_text(slide, MX, Inches(3.75), Inches(4.4), Inches(0.40),
@@ -198,16 +416,11 @@ def build_slide_2_focal_statement(prs, t: dict):
              "對照：6Cl-HBC 約 ~110 mAh g⁻¹",
              "Helvetica", 13.5, c["text_muted"])
 
-    # Right: 3 stripped-down points — big headline (22 pt), tiny 1-line proof (13.5 pt)
-    rx = Inches(5.75)
-    rw = Inches(6.93)
+    rx, rw = Inches(5.75), Inches(6.93)
     points = [
-        ("01", "兩者皆由邊緣吸附主導",
-         "層間嵌入占比僅 14–15%（6F）與 9–10%（6Cl）。"),
-        ("02", "結構響應路徑截然不同",
-         "6F 沿 Lz 漸進膨脹 +31%；6Cl 於 ~75 mAh g⁻¹ 橫向重排收縮。"),
-        ("03", "脫鈉後僅 6F 近似完全復原",
-         "6F 殘留 +1.8%；6Cl 殘留 +13.3% XY 平面擴張。"),
+        ("01", "兩者皆由邊緣吸附主導", "層間嵌入占比僅 14–15%（6F）與 9–10%（6Cl）。"),
+        ("02", "結構響應路徑截然不同", "6F 沿 Lz 漸進膨脹 +31%；6Cl 於 ~75 mAh g⁻¹ 橫向重排收縮。"),
+        ("03", "脫鈉後僅 6F 近似完全復原", "6F 殘留 +1.8%；6Cl 殘留 +13.3% XY 平面擴張。"),
     ]
     for idx, (num, head, detail) in enumerate(points):
         y = Inches(2.28) + idx * Inches(1.48)
@@ -222,15 +435,22 @@ def build_slide_2_focal_statement(prs, t: dict):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Slide 3: Asymmetric 38/62 Workflow (Big core claim + key RMSE + lean cards)
+# Slide 3: Asymmetric Frosted-Glass Workflow (Ambient orbs + glass cards)
 # ─────────────────────────────────────────────────────────────────────────────
 def build_slide_3_asymmetric_workflow(prs, t: dict):
     c = t["colors"]
+    dark = is_dark_hex(c["bg"])
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, c["bg"])
+
+    # Ambient feathered orbs behind the frosted glass stack so refraction comes alive
+    add_feathered_orb(slide, Inches(5.2), Inches(0.1), Inches(5.4),
+                      c["primary"], peak_alpha=0.34 if dark else 0.14)
+    add_feathered_orb(slide, Inches(8.2), Inches(2.6), Inches(5.0),
+                      c["accent"], peak_alpha=0.24 if dark else 0.11)
+
     add_page_number(slide, t, "03")
 
-    # Left open space: Big core claim (34 pt) + standout validation metric (36 pt)
     add_text(slide, MX, MY + Inches(0.35), Inches(4.6), Inches(2.10),
              "補入短程排斥，\n消除高載量下的\n非物理原子重疊",
              "Palatino Linotype", 34, c["text_primary"], True, line_spacing=1.15)
@@ -242,25 +462,19 @@ def build_slide_3_asymmetric_workflow(prs, t: dict):
              "驗證集 Force RMSE（R² = 0.984）\n補入 1,200 筆近距排斥組態後達標",
              "Helvetica", 13.5, c["text_secondary"], line_spacing=1.35)
 
-    # Right: 3 clean stacked 0.30 cm cards — ONLY step title (21 pt) + 1 crisp spec line (13.5 pt)
-    rx = Inches(5.75)
-    rw = Inches(6.93)
-    ch = Inches(1.66)
-    gap = Inches(0.28)
-    surf2 = c.get("surface_elevated", c.get("surface_tint", c["surface"]))
-
+    rx, rw = Inches(5.75), Inches(6.93)
+    ch, gap = Inches(1.66), Inches(0.28)
     steps = [
         ("01  DFT 訓練資料集（VASP）",
-         "6,112 筆組態：涵蓋晶格縮放、滑移、近距排斥與高載量回饋", c["primary"], c["surface"]),
+         "6,112 筆組態：涵蓋晶格縮放、滑移、近距排斥與高載量回饋", c["primary"]),
         ("02  機器學習勢能場（DeepMD）",
-         "Se_e2_a 描述子 · rcut = 8.0 Å · 能量 RMSE 3.77 meV/atom", c["secondary"], surf2),
+         "Se_e2_a 描述子 · rcut = 8.0 Å · 能量 RMSE 3.77 meV/atom", c["secondary"]),
         ("03  混合開放系統模擬（GCMC / NPT）",
-         "1,000 迴圈交替插鈉與 300 K 晶格弛豫，捕捉容量與膨脹", c["accent"], c["surface"]),
+         "1,000 迴圈交替插鈉與 300 K 晶格弛豫，捕捉容量與膨脹", c["accent"]),
     ]
-    for idx, (head, spec, bar_col, fill_hex) in enumerate(steps):
+    for idx, (head, spec, bar_col) in enumerate(steps):
         y = Inches(0.85) + idx * (ch + gap)
-        add_rounded_rect(slide, rx, y, rw, ch, fill_hex, border_hex=c["border"],
-                         border_width=Pt(0.75), radius_cm=R_CARD_CM)
+        add_frosted_glass_card(slide, rx, y, rw, ch, t, radius_cm=R_CARD_CM, tint_hex=bar_col)
         add_vbar(slide, rx + Inches(0.28), y + Inches(0.42), Inches(0.80), bar_col, Pt(3.0))
         add_text(slide, rx + Inches(0.52), y + Inches(0.38), rw - Inches(0.78), Inches(0.44),
                  head, "Palatino Linotype", 21, c["text_primary"], True)
@@ -269,20 +483,16 @@ def build_slide_3_asymmetric_workflow(prs, t: dict):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Slide 4: Data Hero (Zero meta-captions; muted gray baseline vs hero curve)
+# Slide 4: Data Hero + Editorial Hairline Table (Hero column highlight)
 # ─────────────────────────────────────────────────────────────────────────────
 def build_slide_4_data_hero(prs, t: dict):
     c = t["colors"]
     dp = t["data_palette"]
     dark = is_dark_hex(c["bg"])
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_header(
-        slide, t,
-        "6F-HBC 漸進增容至 ~230 mAh g⁻¹；6Cl-HBC 於 200 迴圈即停滯",
-        "04",
-    )
+    add_header(slide, t, "6F-HBC 漸進增容至 ~230 mAh g⁻¹；6Cl-HBC 於 200 迴圈即停滯", "04")
 
-    lx, ly, lw, lh = MX, Inches(1.88), Inches(7.45), Inches(4.82)
+    lx, ly, lw, lh = MX, Inches(1.88), Inches(7.25), Inches(4.82)
     if dark:
         plate_hex = c.get("white_figure_plate", "#F4F7FA")
         add_rounded_rect(slide, lx, ly, lw, lh, plate_hex, border_hex=c["border"],
@@ -305,7 +515,7 @@ def build_slide_4_data_hero(prs, t: dict):
 
     chart_frame = slide.shapes.add_chart(
         XL_CHART_TYPE.LINE,
-        lx + Inches(0.18), ly + Inches(0.22), lw - Inches(0.36), lh - Inches(0.44),
+        lx + Inches(0.16), ly + Inches(0.22), lw - Inches(0.32), lh - Inches(0.44),
         chart_data,
     )
     chart = chart_frame.chart
@@ -332,78 +542,144 @@ def build_slide_4_data_hero(prs, t: dict):
         axis.tick_labels.font.size = Pt(10.5)
         axis.tick_labels.font.color.rgb = hex_to_rgb(chart_sub)
 
-    # Right: Lean comparison table + big highlighted 1-line takeaway (no extra label clutter)
-    rx = Inches(8.48)
-    rw = Inches(4.20)
+    # Right: Upgraded Editorial Hairline Table (zero vertical borders, hero column tinted)
+    rx, rw = Inches(8.28), Inches(4.40)
     rows = [
-        ("", "6F-HBC", "6Cl-HBC"),
-        ("峰值容量", "~230 mAh/g", "~110 mAh/g"),
-        ("晶格響應", "+31% Lz", "重排收縮"),
-        ("脫鈉復原", "近似復原", "殘留擴張"),
+        ("指標", "6F-HBC", "6Cl-HBC"),
+        ("峰值容量", "232.5 mAh/g", "113.7 mAh/g"),
+        ("晶格響應", "+31.4% Lz", "重排收縮"),
+        ("脫鈉復原", "+1.8% 復原", "+13.3% 殘留"),
     ]
-    tbl_shape = slide.shapes.add_table(len(rows), 3, rx, ly + Inches(0.20), rw, Inches(2.35))
-    tbl = tbl_shape.table
-    tbl.columns[0].width = Inches(1.20)
-    tbl.columns[1].width = Inches(1.50)
-    tbl.columns[2].width = Inches(1.50)
-    alt_bg = c.get("surface_elevated", c.get("surface_tint", c["surface"]))
+    add_editorial_table(
+        slide, rx, ly + Inches(0.15), rw,
+        [Inches(1.26), Inches(1.57), Inches(1.57)],
+        rows, t, hero_col_idx=1, row_h=Inches(0.62), font_pt=12.5,
+    )
 
-    for r_i, r_vals in enumerate(rows):
-        for c_i, val in enumerate(r_vals):
-            cell = tbl.cell(r_i, c_i)
-            cell.fill.solid()
-            if r_i == 0:
-                cell.fill.fore_color.rgb = hex_to_rgb(c["primary"])
-                fg = "#0D1520" if dark else "#FFFFFF"
-            else:
-                cell.fill.fore_color.rgb = hex_to_rgb(alt_bg if r_i % 2 == 1 else c["bg"])
-                fg = c["text_primary"]
-            p = cell.text_frame.paragraphs[0]
-            p.text = val
-            p.font.name = "Helvetica"
-            p.font.size = Pt(13)
-            p.font.bold = (r_i == 0 or c_i == 0)
-            p.font.color.rgb = hex_to_rgb(fg)
-            set_ea_font(p, "PingFang TC")
-
-    add_vbar(slide, rx, ly + Inches(3.12), Inches(1.30), c["accent"], Pt(3.2))
-    add_text(slide, rx + Inches(0.22), ly + Inches(3.08), rw - Inches(0.22), Inches(1.40),
+    add_vbar(slide, rx, ly + Inches(3.18), Inches(1.28), c["accent"], Pt(3.2))
+    add_text(slide, rx + Inches(0.22), ly + Inches(3.14), rw - Inches(0.22), Inches(1.38),
              "6F-HBC 以垂直撐開換取雙倍容量；\n6Cl-HBC 則較早鎖定於重排平台。",
-             "Palatino Linotype", 19, c["text_primary"], True, line_spacing=1.32)
+             "Palatino Linotype", 18.5, c["text_primary"], True, line_spacing=1.32)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Slide 5: 80 / 15 / 5 Color Proportion & Swatch Sheet (Reference Slide)
+# Slide 5: Reusable Visual Assets Kit (Copy-Pasteable Glass, Soft-Edges & Table)
 # ─────────────────────────────────────────────────────────────────────────────
-def build_slide_5_palette_guide(prs, t: dict):
+def build_slide_5_assets_kit(prs, t: dict):
+    c = t["colors"]
+    dark = is_dark_hex(c["bg"])
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    add_header(slide, t, f"{t['name_zh']}｜可複製視覺素材庫（直接複製貼上使用）", "05")
+
+    # 1. Top-Left: Frosted Glass Cards over Feathered Orbs
+    add_feathered_orb(slide, Inches(0.35), Inches(1.70), Inches(3.4),
+                      c["primary"], peak_alpha=0.40 if dark else 0.18)
+    add_feathered_orb(slide, Inches(2.35), Inches(2.45), Inches(2.9),
+                      c["accent"], peak_alpha=0.30 if dark else 0.14)
+
+    add_frosted_glass_card(slide, MX, Inches(2.05), Inches(3.65), Inches(2.15),
+                           t, radius_cm=R_CARD_CM, tint_hex=c["primary"])
+    add_text(slide, MX + Inches(0.24), Inches(2.28), Inches(3.15), Inches(0.40),
+             "毛玻璃主卡片素材", "Palatino Linotype", 19, c["text_primary"], True)
+    add_text(slide, MX + Inches(0.24), Inches(2.76), Inches(3.15), Inches(1.10),
+             "135° 半透明漸層 ＋ 1pt 微光細框 ＋ 柔焦陰影；連同後方柔光球一起複製效果最佳。",
+             "Helvetica", 12.5, c["text_secondary"], line_spacing=1.32)
+
+    # Secondary accent frosted pill/callout card
+    add_frosted_glass_card(slide, MX + Inches(3.88), Inches(2.05), Inches(1.85), Inches(2.15),
+                           t, radius_cm=R_CARD_CM, tint_hex=c["accent"])
+    add_text(slide, MX + Inches(4.08), Inches(2.32), Inches(1.45), Inches(0.75),
+             "+31%", "Palatino Linotype", 38, c["accent"], True)
+    add_text(slide, MX + Inches(4.08), Inches(3.18), Inches(1.45), Inches(0.75),
+             "關鍵數據\n毛玻璃焦點卡", "Helvetica", 12, c["text_secondary"], line_spacing=1.3)
+
+    # 2. Bottom-Left: Feathered Edge Vignette Mask + Native softEdge Shape
+    demo_y = Inches(4.58)
+    add_rounded_rect(slide, MX, demo_y + Inches(0.08), Inches(3.65), Inches(1.34),
+                     c.get("surface_elevated", c.get("surface_tint", c["surface"])),
+                     border_hex=c["primary"], border_width=Pt(1.1), radius_cm=R_CARD_CM)
+    add_text(slide, MX + Inches(0.20), demo_y + Inches(0.34), Inches(2.05), Inches(0.82),
+             "圖片毛邊漸隱遮罩\n右側無縫羽化 →", "Helvetica", 13.5, c["text_primary"], True, line_spacing=1.32)
+    # Movable feathered vignette strip fading smoothly over the right edge of the sample box
+    add_feathered_edge_mask(slide, MX + Inches(1.95), demo_y + Inches(0.04),
+                            Inches(1.76), Inches(1.42), c["bg"])
+    add_text(slide, MX, demo_y + Inches(1.52), Inches(3.68), Inches(0.45),
+             "↑ 複製右側漸隱遮罩蓋在模擬圖／照片邊緣即可消掉硬切邊", "Helvetica", 10.5, c["text_muted"])
+
+    # Native OOXML <a:softEdge> shape specimen (renders feathered border natively in PowerPoint)
+    soft_box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,
+                                      MX + Inches(3.88), demo_y + Inches(0.10),
+                                      Inches(1.85), Inches(1.30))
+    soft_box.adjustments[0] = 0.18
+    apply_sp_ooxml(
+        soft_box,
+        f'<a:solidFill xmlns:a="{A_NS}"><a:srgbClr val="{c["secondary"].lstrip("#")}"><a:alpha val="45000"/></a:srgbClr></a:solidFill>',
+        f'<a:ln xmlns:a="{A_NS}"><a:noFill/></a:ln>',
+        f'<a:effectLst xmlns:a="{A_NS}"><a:softEdge rad="190500"/></a:effectLst>',
+    )
+    add_text(slide, MX + Inches(3.85), demo_y + Inches(1.48), Inches(1.92), Inches(0.50),
+             "原生柔邊色塊 (softEdge 15pt)", "Helvetica", 10.5, c["text_muted"], False, PP_ALIGN.CENTER)
+
+    # 3. Right Column: Full Reusable Editorial Comparison Table + Annotation Leader
+    rx, rw = Inches(6.72), Inches(5.96)
+    add_text(slide, rx, Inches(1.98), rw, Inches(0.34),
+             "高級編輯風三線表（無垂直線 · 主角欄微光 · 寬鬆內距）",
+             "Palatino Linotype", 17.5, c["text_primary"], True)
+
+    kit_rows = [
+        ("比較項目", "方案 A（主角）", "方案 B", "基準組"),
+        ("核心指標", "232.5 mAh/g", "113.7 mAh/g", "31.0 mAh/g"),
+        ("能量誤差", "2.84 meV", "3.77 meV", "—"),
+        ("體積變化", "+31.4%", "-7.7%", "+0.4%"),
+        ("綜合評估", "高容量首選", "低電位穩定", "容量不足"),
+    ]
+    add_editorial_table(
+        slide, rx, Inches(2.42), rw,
+        [Inches(1.36), Inches(1.66), Inches(1.47), Inches(1.47)],
+        kit_rows, t, hero_col_idx=1, row_h=Inches(0.56), font_pt=12.0,
+    )
+
+    # Minimalist scientific figure callout / annotation badge specimen at bottom-right
+    cy = Inches(5.68)
+    dot = slide.shapes.add_shape(MSO_SHAPE.OVAL, rx + Inches(0.10), cy + Inches(0.22), Inches(0.16), Inches(0.16))
+    dot.fill.solid()
+    dot.fill.fore_color.rgb = hex_to_rgb(c["accent"])
+    dot.line.fill.background()
+    add_rule(slide, rx + Inches(0.26), cy + Inches(0.295), Inches(0.95), c["accent"], Pt(1.4))
+    add_frosted_glass_card(slide, rx + Inches(1.22), cy, Inches(4.74), Inches(0.76),
+                           t, radius_cm=0.18, tint_hex=c["accent"])
+    add_text(slide, rx + Inches(1.42), cy + Inches(0.18), Inches(4.35), Inches(0.42),
+             "圖表轉折點標註組（複製圓點＋引線＋毛玻璃標籤指認關鍵特徵）",
+             "Helvetica", 12.5, c["text_primary"], True)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Slide 6: 60-30-10 / 80-15-5 Color Proportion & Swatch Reference
+# ─────────────────────────────────────────────────────────────────────────────
+def build_slide_6_palette_guide(prs, t: dict):
     c = t["colors"]
     dp = t["data_palette"]
     dark = is_dark_hex(c["bg"])
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_header(
-        slide, t,
-        f"{t['name_zh']}｜80 / 15 / 5 色票參考",
-        "05",
-    )
+    add_header(slide, t, f"{t['name_zh']}｜面積比例與 OKLCH 色票參考", "06")
 
-    bar_y = Inches(1.95)
-    bar_h = Inches(0.56)
+    bar_y, bar_h = Inches(1.95), Inches(0.56)
     w80, w15, w05 = CONTENT_W * 0.78, CONTENT_W * 0.16, CONTENT_W * 0.06
     sw_border = c["border"]
 
     add_rounded_rect(slide, MX, bar_y, w80 - Inches(0.08), bar_h, c["bg"],
                      border_hex=sw_border, border_width=Pt(1.0), radius_cm=0.20)
     add_text(slide, MX + Inches(0.18), bar_y + Inches(0.14), w80 - Inches(0.4), Inches(0.30),
-             f"80%  {c['bg']}", "Helvetica", 13, c["text_secondary"], True)
+             f"60–80% 中性底  {c['bg']}", "Helvetica", 13, c["text_secondary"], True)
 
     add_rounded_rect(slide, MX + w80, bar_y, w15 - Inches(0.08), bar_h, c["primary"], radius_cm=0.20)
     add_text(slide, MX + w80, bar_y + Inches(0.14), w15 - Inches(0.08), Inches(0.30),
-             f"15%  {c['primary']}", "Helvetica", 11.5,
+             f"15–30%  {c['primary']}", "Helvetica", 11.5,
              "#0D1520" if dark else "#FFFFFF", True, PP_ALIGN.CENTER)
 
     add_rounded_rect(slide, MX + w80 + w15, bar_y, w05, bar_h, c["accent"], radius_cm=0.20)
     add_text(slide, MX + w80 + w15, bar_y + Inches(0.14), w05, Inches(0.30),
-             "5%", "Helvetica", 11.5, "#0D1520" if dark else "#FFFFFF", True, PP_ALIGN.CENTER)
+             "5–10%", "Helvetica", 11, "#0D1520" if dark else "#FFFFFF", True, PP_ALIGN.CENTER)
 
     roles = [("bg", "背景"), ("surface", "卡片")]
     if "surface_elevated" in c:
@@ -453,7 +729,8 @@ def main():
         build_slide_2_focal_statement(prs, t)
         build_slide_3_asymmetric_workflow(prs, t)
         build_slide_4_data_hero(prs, t)
-        build_slide_5_palette_guide(prs, t)
+        build_slide_5_assets_kit(prs, t)
+        build_slide_6_palette_guide(prs, t)
 
         out_path = OUT_DIR / fname
         prs.save(str(out_path))

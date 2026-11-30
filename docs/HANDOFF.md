@@ -15,7 +15,7 @@
   - `.agents/skills/ppt-content-storytelling/SKILL.md`：已升級加入「去 AI 官腔黑名單」、非必要資訊徹底省略（Ruthless Omission）、真實因果思考脈絡與 Good vs. Bad 實戰對照。
   - `.agents/skills/diagram-design/`（預留擴充區）：已建立 `SKILL.md` 骨架與 `examples/`、`scripts/` 預留目錄，用於流程圖與研究方法架構圖。
   - `.agents/skills/data-visualization/`：已整合 *Nature Methods* 推薦之 **Okabe-Ito**（區分淺底安全序、白底避開 `#F0E442` 黃、深底高亮度序）、**Paul Tol Muted**、以及連續熱圖／Contour 之 **Viridis / Cividis / Fabio Crameri（`Batlow`、`Vik`）** 感知均勻標準（禁用 `Rainbow` / `Jet`），並同步寫入 `config/themes.json`（v0.2.0）。
-- 透過 `.venv/`（`python-pptx 1.0.2`）依升級後之「品味與去 AI 味」Skill 全面重設 5 份獨立 5 頁原生可編輯 PPTX（`templates/T01–T05.pptx`），消除原本的 2×2／三欄卡片牆與框中框：改為「大留白編輯封面 → 單一數字焦點無框頁 → 非對稱 38/62 方法踩坑追因頁 → 結論型標題＋配角降灰折線圖頁 → 80/15/5 面積比例色票指南」，並保留 `templates/三種風格_簡報樣稿.pptx`。
+- 透過 `.venv/`（`python-pptx 1.0.2`）全面升級 5 份獨立 **6 頁**原生可編輯模板 PPTX（`templates/T01–T05.pptx`）：實裝原生 OOXML **對角半透明毛玻璃卡片（`<a:gradFill>` + 微光細框 + 柔焦陰影）**、**高斯羽化環境柔光球**、**圖片毛邊漸隱遮罩與 `<a:softEdge>` 柔邊色塊**、以及**零垂直線高級編輯風三線比較表（含主角欄微光強調）**，並於每份模板第 5 頁內建「可複製視覺素材庫」方便直接複製貼上使用。
 
 ---
 
