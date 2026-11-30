@@ -2,64 +2,95 @@
 name: ppt-visual-design
 description: >-
   Use this skill whenever designing, generating, styling, or refining PowerPoint
-  (.pptx) presentations in this repository. Teaches the visual rules (canvas size,
-  typography, physical corner radius, concentric white-figure plates, colorblind-safe
-  charts), explains the 5 selectable style templates, and defines the native editable
-  PPTX generation and QA workflow.
+  (.pptx) presentations. Teaches human designer taste (anti-AI-slop rhythm,
+  whitespace, asymmetry, focal hierarchy), universal color theory and scene-to-palette
+  mapping, typography and physical corner-radius craft, plus optional presets in
+  config/themes.json and templates/.
 ---
 
-# PPT Visual Design & Template Skill
+# PPT Visual Design Skill（設計品味、去 AI 味與通用色彩規律）
 
-This skill encodes the exact visual standards and template catalog so any AI agent can produce clean, consistent, native-editable PowerPoint decks instead of generic AI slides.
+這份 Skill 教的是**跨主題、跨畫布都通用的「好看的感覺」與設計判斷原則**；`config/themes.json` 與 `templates/` 是省時的預設起點（Presets），**不是**要你把每一頁都死板套進同一種框框裡。
 
-## 1. Non-Negotiable Visual Standards
+---
 
-- **Canvas**: Standard 16:9 **`13.333 × 7.5 in` (`33.87 × 19.05 cm`)**. Never use non-standard scaled canvases (such as 20 × 11.25 in).
-- **Margins**: Left/Right `0.6 in` (`1.52 cm`), Top/Bottom `0.4 in` (`1.02 cm`). Keep slide page numbers clear of all charts and cards.
-- **Typography**:
-  - **Titles**: Latin **`Palatino Linotype`** (serif) + CJK **`PingFang TC`** (sans-serif; fallback `Noto Sans TC` / `Microsoft JhengHei`).
-  - **Body & Labels**: Latin **`Helvetica`** (sans-serif; Windows fallback `Arial`) + CJK **`PingFang TC`**.
-  - **Critical OOXML Rule**: When generating PPTX via `python-pptx`, always set `<a:ea typeface="PingFang TC"/>` explicitly alongside `p.font.name`, otherwise PowerPoint falls back to an unintended CJK font.
-  - **Minimum Sizes**: Body text **≥ 18 pt** on presentation slides (14–16 pt only for chart captions/footnotes; ≥ 11 pt for page numbers).
-- **Rounded Corners (Physical Radius Iron Laws)**:
-  - Avoid harsh 90° corners on cards and frames. Target **4%–8% of the short edge**:
-    - Badges / small tags (short edge `< 3 cm`): `0.15–0.20 cm` (default `0.18 cm`)
-    - Standard cards & image frames (short edge `6–12 cm`): **`0.25–0.40 cm`** (default **`0.30 cm`**)
-    - Large backdrop panels (short edge `> 15 cm`): `0.50–0.70 cm`
-  - **Fixed Physical Radius per Slide**: Every card on the same slide must share the **same physical corner radius** (default `0.30 cm`), NOT proportional scaling. In OOXML `roundRect`, compute per shape:
-    `adj = radius_cm / min(width_cm, height_cm)` (clamped to `[0, 0.5]`).
-  - **Concentric Corner Formula**: When an outer card wraps an inner image/chart with padding `P`:
-    `R_outer = R_inner + P` (e.g., `R_outer = 0.30 cm`, `P = 0.15 cm` → `R_inner = 0.15 cm`).
-- **White-Background Scientific Figures on Dark Themes**:
-  - Never paste a raw white-background plot directly onto a dark slide (patchwork look).
-  - Always wrap it inside a light rounded concentric plate (`white_figure_plate` from `config/themes.json`) following `R_outer = R_inner + P`.
-- **Native Editability**:
-  - Shapes, text boxes, tables, and charts (`XL_CHART_TYPE`) must be native PowerPoint editable objects—never flatten whole slides into images to fake a template.
-- **Colorblind Safety & Contrast**:
-  - Avoid red-green pairings; use blue vs. orange/amber/terracotta/teal data palettes from `config/themes.json`. Verify text contrast meets WCAG AA (≥ 4.5:1 normal text).
+## 1. 去 AI 味五大品味原則（Taste First）
 
-## 2. Selectable Template Catalog (`templates/` & `config/themes.json`)
+AI 做的簡報之所以一眼有「AI 味」，是因為它總是套三欄等寬卡片、怕留白、愛畫框中框、沒有視覺主角。做任何簡報時，**優先遵守這 5 條品味準則**：
 
-Different slides or decks may intentionally switch themes while keeping the same grid, font pairing, and `0.30 cm` corner curvature. All HEX tokens live in [config/themes.json](../../../config/themes.json).
+1. **節奏與不對稱（Rhythm & Asymmetry）**
+   - 像電影剪輯一樣切換畫面密度：**大留白觀點頁（40%–50% 留白）↔ 非對稱敘事頁（例：左大片留白＋大標題，右堆疊細節）↔ 高密度數據圖表頁**。
+   - **禁忌**：禁止連續兩頁使用相同的「三等分卡片牆」或呆板 50/50 對稱；遇到核心轉折或結論頁，敢於讓半張投影片留空。
+   - *視覺校準*：排版前可參考 `references/style_images/` 中的留白呼吸感與非對稱張力。
+2. **一頁只有一個視覺主角（Single Focal Point）**
+   - 先問：「觀眾掃這頁 3 秒，眼神第一眼會停在哪？」
+   - 每頁只能有 **1 個主角**（那條關鍵曲線、一個超大數字、或一句反直覺結論），其餘資訊主動退後（縮小字級、降對比度、移除邊框）。**每樣都強調＝沒有重點。**
+3. **減法與克制畫框（No Box-in-Box）**
+   - **不是所有文字都需要畫卡片框。** 對齊、留白與字級差本身就能分群；只有在需要明確區隔獨立模組時才用卡片。
+   - **禁忌**：禁止「大卡片套中卡片、中卡片再套膠囊標籤」的俄羅斯娃娃式裝飾，也禁止無意義的裝飾 icon、彩虹漸層或高飽和光暈。
+4. **用字體反差撐起質感（Typography as Design）**
+   - **標準字體組合**：英文標題用襯線 **`Palatino Linotype`**、英文內文用無襯線 **`Helvetica`**（Windows 回退 `Arial`）、中文標題與內文統一用無襯線 **`PingFang TC`**（備援 `Noto Sans TC`／`Microsoft JhengHei`）。
+   - 拉開標題與內文的字級反差、保持寬鬆行距；正文建議 **≥ 18 pt**（圖說／註腳 14–16 pt，頁碼 ≥ 11 pt）。
+   - **OOXML 技術鐵律**：用 `python-pptx` 生成時，每個段落都必須明確寫入 `<a:ea typeface="PingFang TC"/>`，不可只設 `font.name`。
+5. **物理圓角與同心手感（Corner Craft）**
+   - 避免生硬 90° 直角往外刺的壓迫感。圓角取**短邊長度的 4%–8%**（標準 16:9 畫布下：標籤 `0.18 cm`、一般卡片與圖框預設 **`0.30 cm`**、大型底板 `0.50–0.70 cm`）。
+   - **同頁固定物理半徑**：同一頁內大小卡片共用相同的物理圓角長度（不隨面積等比放大）；在 PowerPoint `roundRect` 中逐元件計算 `adj = radius_cm / min(width_cm, height_cm)`（限制於 `[0, 0.5]`）。
+   - **同心圓角公式**：底框包圖片且留內距 `P` 時，嚴格遵守 `R_outer = R_inner + P`。
 
-| Theme ID | Template File | Visual Character | Best Used For |
-| --- | --- | --- | --- |
-| `T01_Cold_Dark_Tech` | `templates/T01_冷冽深色科技風.pptx` | Deep cold slate (`#0D1520`), ice blue `#56B4E9`, teal `#3DD1C2`, restrained gold `#F0B45A` | Covers, section dividers, multiscale/HPC/AI workflows, technical interview highlights |
-| `T02_Morandi_Editorial` | `templates/T02_清新文青莫蘭迪風.pptx` | Warm oat (`#F4F1EC`), sage green `#4F695E`, misty blue `#536A7A`, terracotta `#9B563F` | Research motivation, narrative framing, personal background, concept comparison, conclusions |
-| `T03_Swiss_Academic` | `templates/T03_學術極簡純白風.pptx` | Pure white (`#FFFFFF`), navy `#1D4A75`, vermilion `#D55E00` | Dense white-background paper figures (Matplotlib/VASP/OVITO), multi-plot results, thesis defense |
-| `T04_Engineering_Slate` | `templates/T04_工程結構冷灰風.pptx` | Cool mist gray (`#F1F4F6`) + white cards, deep teal-slate `#244C5A` | CAE / thermal-fluid evaluation, parameter tables, dual-column engineering fit |
-| `T05_Glassmorphic_Teal` | `templates/T05_深海毛玻璃風.pptx` | Deep ocean teal (`#0C1A24`), layered frosted cards `#132736`/`#1A3348`, cyan `#5EC4D4`, warm gold `#E8C97A` | Hero covers, value propositions, stacked `01/02/03` numbered step cards, high-impact metrics |
+---
 
-Also inspect `templates/三種風格_簡報樣稿.pptx` for additional multi-slide editorial composition references.
+## 2. 通用色彩規律與場景地圖（Color Laws）
 
-## 3. Execution & Validation Workflow
+即使不用預設色票、需要臨時為新場合配色，仍必須遵守以下 5 條設計規律：
 
-1. **Read tokens first**: Load [config/themes.json](../../../config/themes.json) rather than hardcoding colors or fonts.
-2. **Select theme per slide/deck**: Match the slide's content density (e.g., `T03` for dense white plots, `T01`/`T05` for covers & method flows, `T02` for motivation/storytelling, `T04` for engineering comparisons).
-3. **Regenerate standard templates** (when updating `config/themes.json`):
-   ```bash
-   .venv/bin/python scripts/generate_templates.py
-   ```
-4. **Verify before claiming completion**:
-   - Inspect PPTX XML to confirm canvas is `13.333 × 7.500 in`, `a:ea` is `PingFang TC`, charts/tables are native XML, and no text clips or overlaps page numbers.
-   - Read [docs/DESIGN_SPEC.md](../../../docs/DESIGN_SPEC.md) for full specs and roadmap.
+1. **明度先行（Luminance First）**
+   - 把整頁轉成黑白灰階時，標題、正文、次要註解與關鍵圖表線仍須一眼分出輕重。
+   - 正文與背景對比度底線 **WCAG AA ≥ 4.5:1**（長段或遠距離投影建議 **≥ 7:1**）。
+2. **大面積用「帶色溫的中性深淺色」，互補色留給 5% 強調**
+   - **禁止**把高飽和互補色拿來做大面積底色＋文字（例如紅底綠字、藍底橘字會造成視覺震動）。
+   - 避免死板 `#000000` 硬撞 `#FFFFFF`；讓文字帶一點與背景呼應的色溫（**Tinted Neutrals**）：
+     - 淺冷底（純白／冷霧灰）→ 深海藍黑 `#162333` 或深鐵青 `#1C2E38`
+     - 淺暖底（燕麥米白 `#F4F1EC`）→ 深墨綠 `#2D332F` 或深炭褐（勿配冰冷純黑或螢光藍）
+     - 深冷底（深炭藍 `#0D1520`／深海青 `#0C1A24`）→ 微冷冰白 `#EDF3F7`（投影不易暈開刺眼）
+   - **80 / 15 / 5 面積法則**：80% 安靜底色與留白、15% 同色溫文字與結構層次、**僅 5% 留給冷暖對比／互補強調色**（例如深冷藍配一點暖琥珀金、莫蘭迪綠配一點赤陶磚橘）。
+3. **圖表「主角上色、配角變灰」與色覺友善**
+   - 對照組、基準線與舊方法主動降為**中性灰**；只對主角曲線或核心雙組對比上色。
+   - 永遠避開純紅配純綠；優先使用高區分度的**冷暖對比**（如深藍 vs. 朱橘／琥珀／赤陶）。
+4. **深色頁放白底科學圖表鐵律**
+   - 絕不可把白底 Matplotlib／VASP／OVITO 截圖直接硬貼在深色背景上。
+   - 必須包在淺色同心圓角底板（`white_figure_plate`）內，或該數據頁直接切換為純白／極淺灰主題。
+
+### 不同色系適合出現在什麼地方？
+
+| 色系氣質 | 最適合的場合與頁面類型 | 什麼時候**不要**用 |
+| --- | --- | --- |
+| **純白＋深海藍**（學術理性） | 滿是白底論文圖表的結果頁、公式推導、明亮教室／會議室、需列印講義 | 暗場大禮堂（大面積純白易刺眼） |
+| **冷霧灰＋深鐵青**（工程結構） | CAE／機構／系統架構、規格與參數表、工程求職面試的技術拆解頁 | 偏感性、個人敘事類頁面 |
+| **深炭藍／深海青＋霧面層次＋微金**（冷冽科技） | 開場封面、章節過場、暗場演講、核心大數字、願景與架構展示 | 塞滿密密麻麻小字或無處理的多張白底論文圖 |
+| **燕麥米白＋莫蘭迪綠／霧藍／赤陶**（清新文青編輯） | 研究動機與故事、個人特質、概念比較、研究反思與結語 | 需極端高反差警示或大量螢光顯微影像時 |
+| **極簡黑白灰＋單一亮點色**（極致克制） | 作品集、單一關鍵圖表特寫、高度自信的極簡短講 | 同時有 4–5 組數據需區分顏色的複雜圖表頁 |
+
+---
+
+## 3. 預設工具箱（Presets，可依需求靈活混搭）
+
+同一份簡報可依各頁資訊性質切換主題，只要底層維持統一的字體語彙、邊距與 `0.30 cm` 圓角曲率。完整 HEX 色碼見 [config/themes.json](../../../config/themes.json)：
+
+| Theme ID | 參考模板 | 定位 |
+| --- | --- | --- |
+| `T01_Cold_Dark_Tech` | `templates/T01_冷冽深色科技風.pptx` | 冷冽深炭藍科技，適合封面、流程與 HPC/AI 展示 |
+| `T02_Morandi_Editorial` | `templates/T02_清新文青莫蘭迪風.pptx` | 溫潤燕麥莫蘭迪，適合動機敘事、個人特質與結語 |
+| `T03_Swiss_Academic` | `templates/T03_學術極簡純白風.pptx` | 純白零補丁感，適合高密度白底科學論文圖表頁 |
+| `T04_Engineering_Slate` | `templates/T04_工程結構冷灰風.pptx` | 冷霧灰＋白卡，適合 CAE／熱流／參數比較與面試連結 |
+| `T05_Glassmorphic_Teal` | `templates/T05_深海毛玻璃風.pptx` | 深海霧面層次，適合非對稱大標題＋堆疊編號卡片頁 |
+
+另見 `templates/三種風格_簡報樣稿.pptx` 作為進階多頁構圖參考。
+
+---
+
+## 4. 執行與驗收規範
+
+- **標準畫布**：預設 `13.333 × 7.5 in`（`33.87 × 19.05 cm`），左右邊距 `0.6 in`，上下邊距 `0.4 in`（若專案另有指定尺寸，保持上述品味原則與短邊 4%–8% 圓角比例彈性換算）。
+- **原生可編輯**：形狀、文字、表格、圖表皆使用 PowerPoint 原生可編輯物件，不以整頁截圖冒充範本。
+- **更新預設範本**：修改 `config/themes.json` 後執行 `.venv/bin/python scripts/generate_templates.py`。
+- **交付前自檢**：檢查文字無溢位、圖表不壓住頁碼、中文字體已寫入 `a:ea="PingFang TC"`、且連看 3 頁不會出現「千篇一律的 AI 三欄卡片牆」。

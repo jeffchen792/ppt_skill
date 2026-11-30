@@ -10,9 +10,11 @@
 - 完成三份原始素材分析與溝通原則整理（詳見下表）。
 - 拍板畫布（`13.333 × 7.5 in`）、字體（`Palatino Linotype` + `Helvetica` + `PingFang TC`）、圓角規範（`0.30 cm` 同頁固定半徑＋同心公式）與多風格方針。
 - 精簡專案目錄：移除空資料夾與過時 HTML/SVG 中間預覽，將所有可挑簡報集中在 `templates/`，設定檔集中在 `config/themes.json`，生成腳本統一為 `scripts/generate_templates.py`。
-- 建立兩份標準 Agent Skills（自動相容 Antigravity 與 Codex）：
-  - `.agents/skills/ppt-visual-design/SKILL.md`：視覺規則、字體、圓角／同心公式、5 套模板總覽與生成 QA 流程。
-  - `.agents/skills/ppt-content-storytelling/SKILL.md`：內容與敘事心法初版骨架（聽眾定位、結論型標題、故事線、科學量化原則），預留個人補充區供持續擴充。
+- 建立標準模組化 Agent Skills（自動相容 Antigravity 與 Codex，統一引用 `config/themes.json` 共用設計系統）：
+  - `.agents/skills/ppt-visual-design/SKILL.md`：已升級為「品味與去 AI 味原則優先」（節奏不對稱、單一主角、克制畫框、字體反差、物理圓角與同心公式），並整合通用色彩規律（明度先行、帶色溫中性灰、80/15/5 冷暖強調、圖表主角上色配角變灰、色系場景地圖）與可選預設模板。
+  - `.agents/skills/ppt-content-storytelling/SKILL.md`：已升級加入「去 AI 官腔黑名單」、真實因果思考脈絡與 Good vs. Bad 實戰對照，預留個人補充區供持續擴充。
+  - `.agents/skills/diagram-design/`（預留擴充區）：已建立 `SKILL.md` 骨架與 `examples/`、`scripts/` 預留目錄，用於流程圖與研究方法架構圖。
+  - `.agents/skills/data-visualization/`（預留擴充區）：已建立 `SKILL.md` 骨架與 `examples/`、`scripts/` 預留目錄，區分「學術論文嚴謹模式」與「簡報溝通模式」。
 - 透過 `.venv/`（`python-pptx 1.0.2`）產出 5 份獨立 5 頁原生可編輯 PPTX（含封面、目錄、流程、原生可編輯折線圖＋表格、專屬色卡），並保留 `templates/三種風格_簡報樣稿.pptx`。
 
 ---
@@ -43,4 +45,4 @@
 
 1. 使用者打開 `templates/` 內 6 份 PPTX 挑選最終要保留的主題與顏色微調項目。
 2. 確認保留清單後，進入 **Phase 3–4**：把最終風格做成 PowerPoint 原生 Custom Layout 母片（`.potx`，涵蓋 L01–L12 版型）與完整 `Design_Tokens.json`。
-3. 提醒：目前專案尚未推送至遠端 GitHub（`origin`: `https://github.com/jeffchen792/ppt_skill.git`），需由使用者於本機終端機以 `gh auth login` 或 PAT 完成推送。
+3. 遠端 GitHub 儲存庫（`https://github.com/jeffchen792/ppt_skill`）已完成首次推送並設定 `origin/main` 追蹤，後續變更可直接 `git push`。

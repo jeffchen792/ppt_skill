@@ -2,9 +2,11 @@
 
 ## 專案核心目標
 
-本儲存庫旨在維護一套可重複使用的 **PPT Agent Skills（`.agents/skills/`）與對應模板庫（`templates/`）**，讓任何 AI 都能同時掌握：
-1. **怎麼做得好看**：見 `.agents/skills/ppt-visual-design/SKILL.md` 與 `config/themes.json`。
-2. **怎麼寫出有重點、有靈魂的內容**：見 `.agents/skills/ppt-content-storytelling/SKILL.md`。
+本儲存庫採用 **共用設計系統（`config/themes.json`）＋模組化 Agent Skills（`.agents/skills/`）** 架構，並搭配對應模板庫（`templates/`），讓 AI 可依任務獨立載入或組合使用以下技能：
+1. **簡報視覺與模板**：見 `.agents/skills/ppt-visual-design/SKILL.md` 與 `config/themes.json`。
+2. **簡報內容與敘事**：見 `.agents/skills/ppt-content-storytelling/SKILL.md`。
+3. **流程圖與架構圖（預留擴充區）**：見 `.agents/skills/diagram-design/SKILL.md`。
+4. **數據圖表與科學繪圖（預留擴充區）**：見 `.agents/skills/data-visualization/SKILL.md`。
 
 ## 開始工作
 
