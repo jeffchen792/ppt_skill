@@ -1,38 +1,47 @@
-# 個人簡報設計系統｜Presentation Design System
+# 個人簡報設計系統｜Presentation Design System (`ppt_skill`)
 
-這是一個可由 Codex、Antigravity 或其他具備檔案操作能力的工具共同接手的專案。目標是逐步建立以學術與工程溝通為優先、可編輯且可重複使用的 PowerPoint 設計系統。
+這是一個讓 **AI（Antigravity / Codex 等）快速理解「好看的 PPT 怎麼做、模板長怎樣、內容怎麼寫才有重點與靈魂」** 的可攜式 Agent Skill 與模板專案。
 
-## 目前進度
+## 核心產出：AI Skills（`.agents/skills/`）
 
-- **階段：**Phase 1 視覺研究已整理；Phase 2 配色與新增的三組風格仍為候選，等候使用者回饋。
-- **已完成：**整理素材與交接文件、建立配色預覽與 8 頁色卡，並新增三種風格各 3 頁的樣稿。
-- **尚未完成：**配色定案、完整設計 tokens、12 種 PowerPoint 自訂版面、元件庫與真實內容測試。
-- **下一步：**先讀取 `AGENTS.md`、`docs/PROJECT_PLAN.md` 和 `docs/STATUS.md`，查看已知問題並與使用者確認風格方向。
+專案打開時，支援 Agent Skills 的工具會自動發現以下兩個核心技能：
 
-## 開啟與交接
+1. **[`.agents/skills/ppt-visual-design/SKILL.md`](.agents/skills/ppt-visual-design/SKILL.md)**（視覺與模板技能）
+   - 定義畫布（16:9 `13.333 × 7.5 in`）、字體（`Palatino Linotype` / `Helvetica` / `PingFang TC`）、物理圓角與同心圓角公式、色覺友善圖表、深底白圖底板與 5 套模板用途。
+2. **[`.agents/skills/ppt-content-storytelling/SKILL.md`](.agents/skills/ppt-content-storytelling/SKILL.md)**（內容與敘事技能）
+   - 定義結論型標題（Assertion Title）、單頁單論點、科學／工程量化與異常追因原則、口試與面試故事線骨架（可持續補充個人內容心法）。
 
-在 Antigravity 選擇「開啟資料夾」，選本 `Presentation_Design_System` 根目錄。可貼上：
+## 專案目錄導覽
 
-> 請先閱讀本專案的 AGENTS.md、README.md、docs/PROJECT_PLAN.md、docs/STATUS.md 和 docs/PHASE_1_BRIEF.md。接續 Phase 1，分析 references/source 的素材，整理可供我選擇的視覺方向。先不要產生完整 PPTX，也不要自行定案偏好；完成後更新狀態與待決事項。
+```text
+Presentation_Design_System/
+├── README.md                                  # 本說明檔（專案入口）
+├── AGENTS.md                                  # 給 AI Agent 看的專案協作守則
+├── requirements.txt                           # Python 套件清單（python-pptx）
+├── .agents/skills/                            # ★ 核心：讓 AI 直接讀取的 PPT Skills
+│   ├── ppt-visual-design/SKILL.md             #    視覺規則、模板清單與生成驗證流程
+│   └── ppt-content-storytelling/SKILL.md      #    簡報內容架構、結論型標題與敘事心法
+├── templates/                                 # ★ 供挑選與套用的獨立風格簡報 PPTX
+│   ├── T01_冷冽深色科技風.pptx
+│   ├── T02_清新文青莫蘭迪風.pptx
+│   ├── T03_學術極簡純白風.pptx
+│   ├── T04_工程結構冷灰風.pptx
+│   ├── T05_深海毛玻璃風.pptx
+│   └── 三種風格_簡報樣稿.pptx
+├── config/
+│   └── themes.json                            # 唯一設定檔：畫布、字體、圓角與 5 套色票
+├── scripts/
+│   └── generate_templates.py                  # 讀取 config/themes.json 一鍵產出 T01–T05 PPTX
+├── docs/
+│   ├── DESIGN_SPEC.md                         # 設計規格手冊與階段路線
+│   └── HANDOFF.md                             # 目前進度、已拍板決策與交接紀錄
+└── references/                                # 唯讀參考素材區（原始 PDF/PPTX 與風格圖）
+```
 
-如其他工具未自動讀取 `AGENTS.md`，請明確要求它先讀取。各工具可依自身支援的操作方式使用這些普通 Markdown 檔案；此資料夾沒有綁定特定 Agent 或雲端服務。
+## 快速操作
 
-## 資料夾導覽
-
-- `references/source/`：三份素材的原始副本，以及使用者提供的構想文字；清單與雜湊見 `docs/SOURCE_INVENTORY.md`。
-- `references/visual/`：未來加入的視覺參考與出處。
-- `docs/`：計畫、現況、決策與第一階段工作單。
-- `palettes/`：待選配色及使用範例。
-- `layouts/`：版型草圖、尺寸與適用條件。
-- `assets/`：圖示、圖表與流程圖等可重用素材。
-- `scripts/`：日後的生成與檢查程式。
-- `tests/`：真實內容測試及渲染檢查。
-- `deliverables/`：確認後的正式系統與範本。
-
-資料夾中的研究及簡報內容可能涉及個人或研究資訊；分享或上傳前先確認使用範圍。
-
-## 本機環境
-
-使用 Python 3 建立虛擬環境後，執行 `python -m pip install -r requirements.txt`，可提供色卡 PPTX 腳本所需的 `python-pptx`。本機 `.venv/` 與快取不納入版本控管。
-
-目前 `themes.json` 已加入 T05，但預覽腳本尚未支援 T05，執行 `scripts/build_palette_previews.py` 會報錯；`scripts/gen_color_pptx.py` 目前只產出 T01–T04。修復並驗證前，請把現有預覽與 PPTX 視為候選樣稿。
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/generate_templates.py
+```
