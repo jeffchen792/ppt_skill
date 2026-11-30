@@ -13,6 +13,8 @@ from pptx.util import Inches, Pt, Emu, Cm
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
+from pptx.oxml.ns import qn
+from pptx.oxml import parse_xml
 
 ROOT = Path(__file__).resolve().parents[1]
 THEMES_PATH = ROOT / "palettes" / "themes.json"
@@ -52,10 +54,21 @@ def add_rounded_rect(slide, left, top, width, height, fill_hex, border_hex=None,
     return shape
 
 
+def _set_ea_font(paragraph, ea_font: str = "PingFang TC"):
+    """Set East Asian font (a:ea) alongside Latin font so CJK text uses PingFang TC."""
+    rPr = paragraph.font._element
+    ea = rPr.find(qn("a:ea"))
+    if ea is None:
+        ea = parse_xml(f'<a:ea xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" typeface="{ea_font}"/>')
+        rPr.append(ea)
+    else:
+        ea.set("typeface", ea_font)
+
+
 def add_text_box(slide, left, top, width, height, text, font_name="Helvetica",
                  font_size=14, color_hex="#000000", bold=False, alignment=PP_ALIGN.LEFT,
-                 anchor=MSO_ANCHOR.TOP):
-    """Add a simple text box."""
+                 anchor=MSO_ANCHOR.TOP, ea_font="PingFang TC"):
+    """Add a simple text box with explicit Latin and East Asian (CJK) font."""
     txBox = slide.shapes.add_textbox(left, top, width, height)
     tf = txBox.text_frame
     tf.word_wrap = True
@@ -67,6 +80,7 @@ def add_text_box(slide, left, top, width, height, text, font_name="Helvetica",
     p.font.color.rgb = hex_to_rgb(color_hex)
     p.font.bold = bold
     p.alignment = alignment
+    _set_ea_font(p, ea_font)
     return txBox
 
 
@@ -101,7 +115,7 @@ def add_swatch_page(prs, theme_key, theme_data):
                  color_hex=text_color, bold=True)
 
     add_text_box(slide, MX, MY + Inches(0.65), Inches(10), Inches(0.35),
-                 f"Theme: {theme_key}  |  13.333 × 7.5 in  |  R = 0.30 cm  |  Title: Palatino Linotype + Noto Sans TC  |  Body: Helvetica + Noto Sans TC",
+                 f"Theme: {theme_key}  |  13.333 × 7.5 in  |  R = 0.30 cm  |  Title: Palatino Linotype + PingFang TC  |  Body: Helvetica + PingFang TC",
                  font_name="Helvetica", font_size=11,
                  color_hex=muted_color)
 
@@ -222,6 +236,8 @@ def add_slide_mockup(prs, theme_key, theme_data):
         _build_t03_mockup(slide, c, dp, text_color, sub_color, muted_color, border_hex)
     elif theme_key == "T04_Engineering_Slate":
         _build_t04_mockup(slide, c, dp, text_color, sub_color, muted_color, border_hex)
+    elif theme_key == "T05_Glassmorphic_Teal":
+        _build_t05_mockup(slide, c, dp, text_color, sub_color, muted_color, border_hex)
 
     # Footer
     add_text_box(slide, MX, Inches(7.1), Inches(5), Inches(0.3),
@@ -556,6 +572,52 @@ def _build_t04_mockup(slide, c, dp, text_color, sub_color, muted_color, border_h
                          b_desc, "Helvetica", 14, sub_color)
 
 
+def _build_t05_mockup(slide, c, dp, text_color, sub_color, muted_color, border_hex):
+    """T05 Glassmorphic Dark Teal – asymmetric editorial hero + stacked numbered glass cards."""
+    _add_badge(slide, MX, MY, "HOW IT WORKS | 05", c["primary"], text_color, w=Inches(1.8))
+
+    # Left column: strong editorial title + bottom takeaway (matching reference layout)
+    add_text_box(slide, MX, MY + Inches(0.7), Inches(4.8), Inches(2.0),
+                 "From Atomic Data\nto Measurable\nStorage Insights",
+                 "Palatino Linotype", 34, text_color, True)
+
+    add_text_box(slide, MX, Inches(5.4), Inches(4.6), Inches(1.1),
+                 "以深海霧面卡片與高對比字級建立層次，適合品牌封面、研究價值主張與技術步驟說明。",
+                 "Helvetica", 15, sub_color)
+
+    # Right column: 3 stacked glassmorphic numbered cards
+    cards = [
+        ("01 | DATA", "建構 DFT 訓練資料集", "涵蓋 6,112 筆週期性與短程排斥原子組態，確保勢能場穩定外推。", c["primary"]),
+        ("02 | MODEL", "訓練 DeepMD 機器學習勢能場", "以 Se_e2_a 描述子在 8.0 Å 截斷半徑內重現第一原理能量與原子力。", c["secondary"]),
+        ("03 | PROTOCOL", "執行 Hybrid GCMC / NPT 模擬", "於 1,000 迴圈中同步追蹤鈉離子吸附位點與奈米石墨烯晶格響應。", c["accent"]),
+    ]
+    rx = MX + Inches(5.3)
+    rw = Inches(6.7)
+    rh = Inches(1.75)
+    for idx, (tag, heading, desc, tag_col) in enumerate(cards):
+        y = MY + Inches(0.6) + idx * (rh + Inches(0.22))
+        card_fill = c.get("surface_elevated", c["surface"]) if idx == 1 else c["surface"]
+        add_rounded_rect(slide, rx, y, rw, rh, card_fill, border_hex=border_hex, corner_size=0.06)
+
+        # Top-right subtle icon/step badge
+        add_rounded_rect(slide, rx + rw - Inches(0.62), y + Inches(0.2),
+                         Inches(0.42), Inches(0.42), c["bg"], border_hex=border_hex, corner_size=0.2)
+        add_text_box(slide, rx + rw - Inches(0.62), y + Inches(0.25),
+                     Inches(0.42), Inches(0.32),
+                     f"0{idx + 1}", "Helvetica", 12, tag_col, True, PP_ALIGN.CENTER)
+
+        add_text_box(slide, rx + Inches(0.28), y + Inches(0.2), Inches(5.4), Inches(0.28),
+                     tag, "Helvetica", 11, tag_col, True)
+        add_text_box(slide, rx + Inches(0.28), y + Inches(0.52), Inches(5.8), Inches(0.4),
+                     heading, "Palatino Linotype", 20, text_color, True)
+        add_text_box(slide, rx + Inches(0.28), y + Inches(0.98), Inches(6.1), Inches(0.6),
+                     desc, "Helvetica", 14, sub_color)
+
+    add_text_box(slide, Inches(12), Inches(7.1), Inches(1), Inches(0.3),
+                 "05 / 08", font_name="Helvetica", font_size=11,
+                 color_hex=muted_color, bold=True, alignment=PP_ALIGN.RIGHT)
+
+
 def main():
     data = json.loads(THEMES_PATH.read_text(encoding="utf-8"))
     themes = data["themes"]
@@ -565,7 +627,8 @@ def main():
     prs.slide_height = SLIDE_H
 
     for key in ["T01_Cold_Dark_Tech", "T02_Morandi_Editorial",
-                "T03_Swiss_Academic", "T04_Engineering_Slate"]:
+                "T03_Swiss_Academic", "T04_Engineering_Slate",
+                "T05_Glassmorphic_Teal"]:
         t = themes[key]
         # Page 1: Color swatches
         add_swatch_page(prs, key, t)

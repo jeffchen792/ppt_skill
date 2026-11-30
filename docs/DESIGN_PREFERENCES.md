@@ -16,8 +16,8 @@
 
 - **標準畫布尺寸**：統一採用標準 16:9 **`13.333 × 7.5 英吋`（`33.87 × 19.05 cm`）**（取代 `ppt_skill_template.pptx` 的 20 × 11.25 英吋）。
 - **字體搭配**：
-  - **標題**：英文採襯線 **`Palatino Linotype`**，中文配 **`Noto Sans TC`（思源黑體）**（本機已有 `Palatino.ttc` 與 `NotoSansTC-VariableFont_wght.ttf`）。
-  - **內文／標籤**：英文採無襯線 **`Helvetica`**，中文配 **`Noto Sans TC`（思源黑體）**；Windows 跨平台回退策略建議於 Phase 3 標註 `Arial`／`Microsoft JhengHei`。
+  - **標題**：英文採襯線 **`Palatino Linotype`**，中文配 **`PingFang TC`（蘋方-繁）**（備援 `Noto Sans TC`／`Microsoft JhengHei`）。
+  - **內文／標籤**：英文採無襯線 **`Helvetica`**，中文配無襯線 **`PingFang TC`（蘋方-繁）**（備援 `Noto Sans TC`／Windows 回退 `Arial` + `Microsoft JhengHei`）。
 
 ---
 

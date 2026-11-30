@@ -14,13 +14,14 @@
 ## 已完成
 
 - （Phase 1 定案）確認畫布尺寸 **`13.333 × 7.5 in`（`33.87 × 19.05 cm`）**、字體組合（標題 `Palatino Linotype` + `Noto Sans TC`；內文 `Helvetica` + `Noto Sans TC`）、圓角規範（`0.30 cm` 同頁固定物理半徑與同心圓角公式）與多風格可切換方針。
-- （Phase 2 產出）建立四套候選風格色票與 WCAG 對比驗算：
+- （Phase 2 產出）建立五套候選風格色票與 WCAG 對比驗算：
   - **T01 冷冽深色科技風**（使用者點名）
   - **T02 清新文青莫蘭迪風**（使用者點名）
   - **T03 學術極簡純白風**（白底論文圖表相容主力）
   - **T04 工程結構冷灰風**（CAE / 參數比較結構主力）
+  - **T05 深海毛玻璃風**（依使用者上傳參考圖新增，已通過 WCAG AA 對比驗算）
 - （Phase 2 檔案）輸出 `palettes/themes.json`、`palettes/PALETTE_SYSTEM.md`、`palettes/palette_preview.html` 與 4 張實頁樣例預覽圖至 `palettes/previews/`。
-- （Phase 2 PPTX）使用 `python-pptx 1.0.2` 產出原生可編輯 PPTX 色卡與樣例（`palettes/Color_Swatches.pptx`，共 8 頁 = 4 套色卡 + 4 套版面範例）。所有色塊、圓角卡片與文字框皆為 PowerPoint 原生可編輯物件。生成腳本：`scripts/gen_color_pptx.py`。工具環境：`.venv/`（`python-pptx`）。
+- （Phase 2 PPTX）使用 `python-pptx 1.0.2` 產出原生可編輯 PPTX 色卡與樣例（`palettes/Color_Swatches.pptx`，共 10 頁 = 5 套色卡 + 5 套版面範例），並已將中文字體明確寫入 `a:ea` 為 **`PingFang TC`**。生成腳本：`scripts/gen_color_pptx.py`。工具環境：`.venv/`（`python-pptx`）。
 
 ## 未完成
 
