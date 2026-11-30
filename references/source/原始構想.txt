@@ -1,0 +1,471 @@
+我建議你把這件事當成一個小型的 Design System 專案，跟 Agent 分階段建立，而不是直接叫它生成一份漂亮的 PPTX。
+
+因為你的最終目的不是完成這一份簡報，而是讓以後的每一份簡報都能減少排版時間，甚至做到自動化生成。
+
+# 一、整體建置流程
+
+## 01
+
+建立審美方向
+
+蒐集喜歡的簡報、網站、配色與反面教材
+
+## 02
+
+建立色彩系統
+
+依使用情境分類，定義 HEX 色碼及使用規則
+
+## 03
+
+建立排版規範
+
+固定字體、字級、邊距、對齊及留白
+
+## 04
+
+建立 Layout Library
+
+製作可直接重複使用的投影片版型
+
+## 05
+
+建立 Component Library
+
+圖表、流程圖、表格、箭頭及標註元件
+
+## 06
+
+建立 AI 操作規範
+
+將設計規則轉換為 Markdown 指令
+
+## 07
+
+實際生成與驗證
+
+用真實內容測試，修正排版問題
+
+# 二、各階段要跟 Agent 做什麼？
+
+## Phase 1｜建立自己的審美方向
+
+先不用急著製作 PPTX，從網站上蒐集你真正喜歡的視覺設計。
+
+[Stephen Kelman - Digital Presentation Grid System for InDesign](https://images.openai.com/static-rsc-4/Jgfk8fWXqsIZCMf1IGj4nZqhCzutnTzs6ZYsGvVPSOvKVzalZAph9v73M0QohHm8BF23I3zFJHBMpM4tmLGpScnBRqirOiczU4nzuod2f0ako4OsJVa36wgOkp8QFRpdKnWiIpir6Sqnf-fnrPcVkkv-ZsMnC3x2ch_Q_T2Dg50?purpose=inline)
+
+瑞士極簡排版
+
+[このクライアントはサポートされていません – Canva](https://images.openai.com/static-rsc-4/luxrMRC6Q7aEqBxWuarvDSeASrz8PdQm_Z7VYpijNcaNGFi9zy5W_y7DpjyOlEW4U-7I8PAGgcbz5W8_vghTjjrdf1w8QNizEcwqUbNlmfhuYF9t3tinnFjDqg2IItW4il0AvHiIKUKwdaedQYFovC91KQJvFwNDbZwoq0r0cwo?purpose=inline)
+
+日系編輯設計
+
+[Research · SKKU-STEM Lab](https://images.openai.com/static-rsc-4/JtT3_4NHZ-tYQucRBW0rUIfUX7xP4BijPKQqIZOBeN0ut_HBP2iu2R4x0jpi7GwLOxRjPc5AKm99iq32M99Y9GQ8il7G5T4gFvFS4NEEB0DTE-yTmthsZFDVO1LMMnA7OYgZ0xTGtVTh--2t0iC5wYUNGQ9FVYV2NYhxCniStls?purpose=inline)
+
+學術工程風格
+
+[Unsupported client – Canva](https://images.openai.com/static-rsc-4/4TkvecQ_RgevLOJAkkgdYFnbOS9eghnpijhI-i_hEz8Ohcopyzm6heQ7NcwAsj7gEdUPkR3JdnhMQ88HjaRQyiKvM0f16vAMv8iJ3sESduTSCjH4NBzxRKBhtyP35TwYbe4rqPa_iryKPsKoJGw_QrIQPTXa7FocWmMJ-d8BMdg?purpose=inline)
+
+企業商務風格
+
+[Black White Modern AI Business Presentation Keynote, Presentation Templates](https://images.openai.com/static-rsc-4/iAPrSeRcWH4LhxbFShxRN6n0vrhbpgFsZoLvcOuW3pvxrH2TdHn8vOMBvsFIUVoQMD7mzUIwIzwJhKwfZoi4c7UXIqlR9UhbEsn9DXRc678heH1NcAxZT_pEbQcdN_5K8F36_Dfts_rMQH9-kRCsLsU2H189d-L9hj4WQtgPq_c?purpose=inline)
+
+深色科技風格
+
+[Estúdio Gustavo Utrabo :: Behance](https://images.openai.com/static-rsc-4/y1SM46109OGJq8ztxftaM1pa0WAwYezhQ4A9zerSvRHFzNVd0RZoDXGYU-kpqIZ7e6I7rSRCoUN9ZzvJkKjMaAIUETMf8Lsfb5lAYxIXCl30A8SNtm5aZypb9NY8UAVR-O-hQHmHq0I4rJ30s7sqy_Rlvzm12vhTe5Sxkd86rhs?purpose=inline)
+
+建築作品集風格
+
+蒐集約 10～20 張你喜歡的設計，交給 Agent 分析共同特徵，而不是單純模仿其中一張。
+
+給 Agent 的 Prompt：
+
+我正在建立一套個人簡報設計系統（Presentation Design System）。
+
+請分析我提供的視覺參考素材，歸納以下特徵：
+
+- 色彩與飽和度
+- 字體及資訊層級
+- 留白與版面比例
+- 圖片及圖表的配置方式
+- 裝飾元素的使用方式
+- 整體視覺風格
+
+整理出共同的設計語言，並區分適合學術研究、工程技術、企業商務及其他用途的風格。
+
+現階段先不要生成 PPTX，先與我確認設計方向。
+
+## Phase 2｜建立色彩資料庫
+
+建議先建立六種主題，每個主題可以有數套候選配色，再逐步篩選。
+
+C01｜Academic Research
+
+\#FFFFFF
+
+\#20334D
+
+\#547DA5
+
+\#ACBDCE
+
+\#C78652
+
+C02｜Engineering
+
+\#F4F6F7
+
+\#253D48
+
+\#438A93
+
+\#A9BFC4
+
+\#D8A34D
+
+C03｜Corporate
+
+\#FFFFFF
+
+\#182F46
+
+\#3467A1
+
+\#CCD9E6
+
+\#218A7A
+
+C04｜Editorial
+
+\#F5F1E8
+
+\#373D36
+
+\#818C75
+
+\#C2B19A
+
+\#AE7057
+
+C05｜Dark Technology
+
+\#131C26
+
+\#E7ECF1
+
+\#6C9DD0
+
+\#49B8AA
+
+\#DDB66B
+
+C06｜Monochrome
+
+\#FFFFFF
+
+\#222222
+
+\#606060
+
+\#B6B6B6
+
+\#E9E9E9
+
+以上只是初始候選，不需要直接定案。你可以先去 Color Hunt 或 Adobe Color 挑選自己真正喜歡的配色。
+
+每套配色除了色碼，還要定義背景色、文字色、主要色、輔助色、強調色及圖表數據色。
+
+## Phase 3｜建立 Grid System 排版網格
+
+這一步非常重要，因為它直接決定以後 AI 能不能穩定地排版。
+
+12 欄網格系統示意
+
+初始規格可以設定如下：
+
+| Design Token | 建議初始值             |
+| ------------ | ----------------- |
+| Slide size   | 13.333 × 7.5 inch |
+| Grid         | 12 columns        |
+| 左右邊距         | 0.6 inch          |
+| 上下邊距         | 0.4 inch          |
+| 欄間距          | 0.15 inch         |
+| 英文字體         | Arial / Inter     |
+| 中文字體         | 思源黑體              |
+| 頁面標題         | 30 pt             |
+| 內文           | 20 pt             |
+| 圖表標註         | 14–16 pt          |
+| 頁碼           | 11 pt             |
+| 文字對齊         | 預設靠左              |
+
+這些規格是我建議的起點，之後必須根據實際投影片效果修正。
+
+最重要的是要求 Agent 使用明確的尺寸與座標，而不是「把圖片放在適當的位置」這種模糊的描述。
+
+## Phase 4｜建立固定版型庫
+
+第一版先製作以下 12 種 Layout，基本上就能涵蓋大多數學術及工程簡報需求。
+
+L01 封面
+
+L02 章節頁
+
+L03 單張主圖
+
+L04 左圖右文
+
+L05 左文右圖
+
+L06 雙圖比較
+
+L07 四圖比較
+
+L08 主圖＋細節
+
+L09 數據圖表
+
+L10 流程圖
+
+L11 表格比較
+
+L12 結論摘要
+
+要求每種版型都包含可編輯的文字框、圖片預留區域，以及統一的頁碼與標題位置。最好同時建立 PowerPoint 原生的自訂投影片版面（Custom Layout），而不是只有看起來像範本的普通投影片。
+
+## Phase 5｜建立素材與元件庫
+
+Data Visualization
+
+科學數據圖表
+
+Workflow
+
+Input
+
+Model
+
+Result
+
+流程圖元件
+
+Annotation
+
+局部放大與標註
+
+Key Finding
+
+# 35%
+
+Volume expansion
+
+關鍵數據與結論
+
+Scientific Icons
+
+統一風格圖示
+
+Comparison
+
+Case A
+
+vs.
+
+Case B
+
+實驗案例比較
+
+所有元件都應該能夠直接複製、修改尺寸及替換文字，盡量不要把整組元件做成一張不可編輯的圖片。
+
+# 三、可以直接交給 Agent 的專案 Prompt
+
+你可以將下面整段交給 Codex 或其他具備檔案操作能力的 Agent，作為整個專案的初始指令。
+
+# Project: Personal Presentation Design System
+
+## Objective
+
+建立一套長期可維護、可重複使用的 PowerPoint 簡報設計系統，降低未來使用 AI 製作簡報時的人工排版成本。
+
+本專案不是製作一次性的簡報，而是建立標準化的視覺規範、版型庫、元件庫及自動化生成基礎。
+
+## Design Philosophy
+
+- Minimalist but informative.
+- Clear information hierarchy.
+- Consistent visual language.
+- Prioritize scientific and engineering communication.
+- Avoid unnecessary decoration.
+- Maintain sufficient whitespace without sacrificing useful information.
+- Preserve editability and reusability.
+
+## Development Workflow
+
+### Phase 1 — Visual Research
+
+分析我提供的參考圖片、網站與簡報，歸納視覺設計特徵。
+
+在確認設計方向之前，不要直接生成完整簡報。
+
+### Phase 2 — Color System
+
+建立不同使用情境的配色：
+
+- Academic Research
+- Engineering
+- Corporate
+- Editorial
+- Dark Technology
+- Monochrome
+
+每套配色必須包含 HEX 色碼、背景色、文字色、主要色、輔助色、強調色及數據圖表配色。
+
+提供實際的使用範例，而非只有色塊。
+
+### Phase 3 — Design Tokens
+
+定義統一的設計參數：
+
+- Slide dimensions
+- Typography
+- Font sizes
+- Grid system
+- Margins
+- Spacing
+- Line weights
+- Figure captions
+- Page numbers
+
+所有重要的位置及尺寸應以明確數值表示。
+
+### Phase 4 — Layout Library
+
+建立至少 12 種可重複使用的版型，並給予唯一編號。
+
+包括封面、章節頁、單圖、雙圖、四圖、圖文並排、數據分析、流程圖、比較表格及結論頁。
+
+使用 PowerPoint 原生且可編輯的物件，並盡可能建立自訂 Slide Layout。
+
+### Phase 5 — Component Library
+
+建立可重複使用的元件：
+
+- Scientific charts
+- Flowcharts
+- Comparison tables
+- Key findings
+- Figure annotations
+- Arrows
+- Icons
+- Image captions
+- Highlighted numerical results
+
+### Phase 6 — Documentation
+
+建立 Markdown 與結構化 JSON 格式的設計規範，讓其他 AI Agent 能直接理解並套用。
+
+規範中必須包含 Layout ID、色彩角色、字體、座標、尺寸及版型選擇條件。
+
+### Phase 7 — Validation
+
+使用真實的學術與工程內容生成測試簡報。
+
+將生成的 PPTX 渲染成圖片，逐頁檢查：
+
+- Text overflow
+- Object overlap
+- Alignment
+- Consistency
+- Contrast
+- Readability
+- Image aspect ratio
+- Layout balance
+
+發現問題後修正範本及生成規則，而不是只修正單一測試頁面。
+
+## Deliverables
+
+1. Presentation_Design_System.pptx
+2. Master_Template.potx
+3. Design_Guidelines.md
+4. Design_Tokens.json
+5. Assets folder
+6. Presentation generation scripts
+7. Test_Presentation.pptx
+
+## Working Rules
+
+- 分階段執行，每個階段先提供候選設計讓我確認。
+- 不要擅自決定所有美學偏好。
+- 優先使用可編輯的 PowerPoint 原生元素。
+- 不要為了極簡而刪除必要的科學資訊。
+- 未來生成簡報時應優先使用既有版型，而不是重新設計。
+- 所有修正應同步更新設計規範與範本。
+- 維持檔案結構清楚，方便日後持續擴充。
+
+現在先執行 Phase 1，與我共同確認視覺方向。
+
+# 四、最終專案的檔案架構
+
+&#x20;Presentation_Design_System/
+
+Presentation_Design_System.pptx
+
+Master_Template.potx
+
+Design_Guidelines.md
+
+Design_Tokens.json
+
+references/
+
+palettes/
+
+assets/
+
+icons/
+
+charts/
+
+diagrams/
+
+scripts/
+
+generate_pptx.js
+
+validate_layout.py
+
+tests/
+
+Test_Presentation.pptx
+
+# 五、最後希望達成的自動化程度
+
+原始研究資料
+
+論文、Excel、圖片、分析結果
+
+AI Agent
+
+理解內容、建立敘事、選擇 Layout
+
+Design Tokens
+
+Layout Library
+
+Components
+
+PPTX Generation
+
+固定範本與程式化排版
+
+Visual QA
+
+渲染、檢查、修正
+
+可編輯的正式簡報
+
+我特別推薦你把 Phase 7 的視覺驗證保留下來。因為即使有固定版型，文字長度、圖片比例和圖表尺寸仍然會變化，無法完全保證每次都不需要微調。
+
+不過你現在不用急著完成全部七個階段。我會先把 `Presentation_Design_System.pptx` 做好，再逐步發展母片、JSON 與自動生成程式。
+
+你應該掌握的是審美、資訊架構和設計決策；Agent 負責的是執行、排版與品質檢查。 這樣才是真的把 AI 變成生產力工具，而不是每次叫 AI 做完之後，自己又花兩個小時幫它擦屁股。

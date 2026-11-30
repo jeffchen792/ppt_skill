@@ -1,0 +1,19 @@
+# Local environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# macOS and editor state
+.DS_Store
+.AppleDouble
+.LSOverride
+.idea/
+.vscode/
+~$*
+
+# Local secrets
+.env
+.env.*
+!.env.example

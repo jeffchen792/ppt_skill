@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#F1F4F6"/>
+  <rect x="58" y="38" width="186" height="28" rx="6.8" fill="#244C5A" fill-opacity="0.14" stroke="#244C5A" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="151.0" y="57" text-anchor="middle" fill="#244C5A" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">ENGINEERING FIT</text>
+  <text x="58" y="108" fill="#1C2E38" font-family="'Palatino Linotype', 'Palatino', 'Noto Sans TC', serif" font-size="31" font-weight="700">Translating Atomistic Modeling into CAE &amp; Fan R&amp;D</text>
+  <text x="58" y="140" fill="#485D69" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="18">以物理假設檢核與大量數據自動化能力，直接支援機構與熱流工程判讀</text>
+  <line x1="58" y1="158" x2="1222" y2="158" stroke="#C8D3DC" stroke-width="1.2"/>
+  <text x="58" y="698" fill="#586D78" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="12">工程結構冷灰風 | 13.333 × 7.5 in | R = 0.30 cm</text>
+  <text x="1222" y="698" text-anchor="end" fill="#586D78" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="13" font-weight="700">06 / 08</text>
+  <rect x="58" y="186" width="568" height="476" rx="11.34" fill="#FFFFFF" stroke="#C8D3DC" stroke-width="1.5"/>
+  <rect x="80" y="208" width="524" height="48" rx="6.8" fill="#E3E9EE"/>
+  <text x="98" y="239" fill="#244C5A" font-family="'Palatino Linotype', 'Palatino', 'Noto Sans TC', serif" font-size="21" font-weight="700">可帶入的工程核心經驗</text>
+  <rect x="80" y="286" width="524" height="100" rx="6.8" fill="#F1F4F6" stroke="#C8D3DC" stroke-width="1"/>
+  <circle cx="100" cy="318" r="5" fill="#244C5A"/>
+  <text x="116" y="324" fill="#1C2E38" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="18" font-weight="700">物理模型與邊界條件判讀</text>
+  <text x="116" y="358" fill="#485D69" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="15">明確區分模型適用域與外推風險（短程排斥補強實證）</text>
+  <rect x="80" y="406" width="524" height="100" rx="6.8" fill="#F1F4F6" stroke="#C8D3DC" stroke-width="1"/>
+  <circle cx="100" cy="438" r="5" fill="#244C5A"/>
+  <text x="116" y="444" fill="#1C2E38" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="18" font-weight="700">異常數據追因與驗證</text>
+  <text x="116" y="478" fill="#485D69" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="15">從結構重排與能量曲線異常反推真實物理機制</text>
+  <rect x="80" y="526" width="524" height="100" rx="6.8" fill="#F1F4F6" stroke="#C8D3DC" stroke-width="1"/>
+  <circle cx="100" cy="558" r="5" fill="#244C5A"/>
+  <text x="116" y="564" fill="#1C2E38" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="18" font-weight="700">Python 批次處理與 HPC/CLI</text>
+  <text x="116" y="598" fill="#485D69" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="15">自動化整併數千筆模擬資料並建立標準化繪圖流程</text>
+  <rect x="654" y="186" width="568" height="476" rx="11.34" fill="#FFFFFF" stroke="#C8D3DC" stroke-width="1.5"/>
+  <rect x="676" y="208" width="524" height="48" rx="6.8" fill="#E3E9EE"/>
+  <text x="694" y="239" fill="#2F6D75" font-family="'Palatino Linotype', 'Palatino', 'Noto Sans TC', serif" font-size="21" font-weight="700">到職後對齊高效風機研發項目</text>
+  <rect x="676" y="286" width="524" height="100" rx="6.8" fill="#F1F4F6" stroke="#C8D3DC" stroke-width="1"/>
+  <circle cx="696" cy="318" r="5" fill="#2F6D75"/>
+  <text x="712" y="324" fill="#1C2E38" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="18" font-weight="700">熱流場與 CAE 數值模擬</text>
+  <text x="712" y="358" fill="#485D69" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="15">快速銜接指定流固耦合軟體與邊界驗證流程</text>
+  <rect x="676" y="406" width="524" height="100" rx="6.8" fill="#F1F4F6" stroke="#C8D3DC" stroke-width="1"/>
+  <circle cx="696" cy="438" r="5" fill="#2F6D75"/>
+  <text x="712" y="444" fill="#1C2E38" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="18" font-weight="700">機構設計限制與測試對齊</text>
+  <text x="712" y="478" fill="#485D69" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="15">將量測數據與公差／結構疲勞限制納入迭代決策</text>
+  <rect x="676" y="526" width="524" height="100" rx="6.8" fill="#F1F4F6" stroke="#C8D3DC" stroke-width="1"/>
+  <circle cx="696" cy="558" r="5" fill="#2F6D75"/>
+  <text x="712" y="564" fill="#1C2E38" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="18" font-weight="700">跨團隊溝通與設計系統思維</text>
+  <text x="712" y="598" fill="#485D69" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="15">以結構化簡報精準呈現模型假設、限制與測試結論</text>
+</svg>

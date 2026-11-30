@@ -1,0 +1,173 @@
+{
+  "schema_version": "0.1.0",
+  "status": "candidate",
+  "canvas": {
+    "aspect_ratio": "16:9",
+    "width_in": 13.333,
+    "height_in": 7.5,
+    "width_cm": 33.87,
+    "height_cm": 19.05
+  },
+  "typography": {
+    "title": {
+      "latin": "Palatino Linotype",
+      "latin_fallback": ["Palatino", "Georgia", "Times New Roman"],
+      "cjk": "PingFang TC",
+      "cjk_fallback": ["Noto Sans TC", "Microsoft JhengHei"]
+    },
+    "body": {
+      "latin": "Helvetica",
+      "latin_fallback": ["Helvetica Neue", "Arial"],
+      "cjk": "PingFang TC",
+      "cjk_fallback": ["Noto Sans TC", "Microsoft JhengHei"]
+    }
+  },
+  "corner_radius_cm": {
+    "badge_sm": 0.18,
+    "card_default": 0.30,
+    "panel_lg": 0.55,
+    "rule": "Fixed physical radius per slide (default 0.30 cm for cards/images). When outer frame wraps an inner image with padding P, R_outer = R_inner + P."
+  },
+  "themes": {
+    "T01_Cold_Dark_Tech": {
+      "name_zh": "冷冽深色科技風",
+      "name_en": "Cold Dark Tech",
+      "priority": "primary_requested",
+      "recommended_pages": ["封面頁", "章節分隔", "技術架構流程", "HPC/AI 與系統展示", "求職面試核心頁"],
+      "colors": {
+        "bg": "#0D1520",
+        "surface": "#152232",
+        "surface_elevated": "#1C2D42",
+        "border": "#2A415D",
+        "text_primary": "#F1F6FA",
+        "text_secondary": "#A9BDD1",
+        "text_muted": "#859DB5",
+        "primary": "#56B4E9",
+        "secondary": "#3DD1C2",
+        "accent": "#F0B45A",
+        "white_figure_plate": "#F4F7FA"
+      },
+      "data_palette": ["#56B4E9", "#E69F00", "#3DD1C2", "#C49AE8", "#F0E442", "#E67C73"],
+      "wcag_verified_on_bg": {
+        "text_primary": 16.85,
+        "text_secondary": 9.51,
+        "text_muted": 6.54,
+        "primary": 7.95,
+        "secondary": 9.69,
+        "accent": 9.94
+      }
+    },
+    "T02_Morandi_Editorial": {
+      "name_zh": "清新文青莫蘭迪風",
+      "name_en": "Fresh Morandi Editorial",
+      "priority": "primary_requested",
+      "recommended_pages": ["研究動機與敘事", "個人介紹與特質", "概念比較", "研究反思與結語", "人文/設計感主題頁"],
+      "colors": {
+        "bg": "#F4F1EC",
+        "surface": "#FCFBF8",
+        "surface_tint": "#E8E4DC",
+        "border": "#D4CFC4",
+        "text_primary": "#2D332F",
+        "text_secondary": "#565F58",
+        "text_muted": "#606962",
+        "primary": "#4F695E",
+        "secondary": "#536A7A",
+        "accent": "#9B563F",
+        "white_figure_plate": "#FCFBF8"
+      },
+      "data_palette": ["#4D748B", "#9B563F", "#4F695E", "#B68945", "#7B6785", "#5F6B73"],
+      "wcag_verified_on_bg": {
+        "text_primary": 11.46,
+        "text_secondary": 5.87,
+        "text_muted": 5.05,
+        "primary": 5.30,
+        "secondary": 5.02,
+        "accent": 4.91
+      }
+    },
+    "T03_Swiss_Academic": {
+      "name_zh": "學術極簡純白風",
+      "name_en": "Swiss Academic",
+      "priority": "light_scientific_core",
+      "recommended_pages": ["論文圖表結果頁", "多圖對比", "公式推導", "附錄數據集", "高資訊密度學術報告"],
+      "colors": {
+        "bg": "#FFFFFF",
+        "surface": "#F6F8FA",
+        "surface_tint": "#EBF1F6",
+        "border": "#D0DAE5",
+        "text_primary": "#162333",
+        "text_secondary": "#4A5C70",
+        "text_muted": "#5B6D80",
+        "primary": "#1D4A75",
+        "secondary": "#3B6B94",
+        "accent": "#B55F2A",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#1D4A75", "#D55E00", "#009E73", "#7A5195", "#CC79A7", "#3B6B94"],
+      "wcag_verified_on_bg": {
+        "text_primary": 15.88,
+        "text_secondary": 6.87,
+        "text_muted": 5.32,
+        "primary": 9.18,
+        "secondary": 5.65,
+        "accent": 4.53
+      }
+    },
+    "T04_Engineering_Slate": {
+      "name_zh": "工程結構冷灰風",
+      "name_en": "Structured Engineering",
+      "priority": "engineering_core",
+      "recommended_pages": ["CAE/熱流技術評估", "實驗參數表格", "雙欄優劣分析", "研發面試連結頁"],
+      "colors": {
+        "bg": "#F1F4F6",
+        "surface": "#FFFFFF",
+        "surface_tint": "#E3E9EE",
+        "border": "#C8D3DC",
+        "text_primary": "#1C2E38",
+        "text_secondary": "#485D69",
+        "text_muted": "#586D78",
+        "primary": "#244C5A",
+        "secondary": "#2F6D75",
+        "accent": "#9A5F16",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#244C5A", "#9A5F16", "#2F6D75", "#6B5B8C", "#A84A3E", "#3B709E"],
+      "wcag_verified_on_bg": {
+        "text_primary": 12.70,
+        "text_secondary": 6.24,
+        "text_muted": 4.91,
+        "primary": 8.43,
+        "secondary": 5.33,
+        "accent": 4.73
+      }
+    },
+    "T05_Glassmorphic_Teal": {
+      "name_zh": "深海毛玻璃風",
+      "name_en": "Glassmorphic Dark Teal",
+      "priority": "primary_requested",
+      "recommended_pages": ["品牌形象封面", "產品願景與價值主張", "編號步驟流程", "大數字亮點展示", "結尾致謝與 CTA"],
+      "colors": {
+        "bg": "#0C1A24",
+        "surface": "#132736",
+        "surface_elevated": "#1A3348",
+        "border": "#2B4A5E",
+        "text_primary": "#EDF3F7",
+        "text_secondary": "#A8C4D4",
+        "text_muted": "#7B9AAE",
+        "primary": "#5EC4D4",
+        "secondary": "#3A8FA0",
+        "accent": "#E8C97A",
+        "white_figure_plate": "#F0F4F7"
+      },
+      "data_palette": ["#5EC4D4", "#E8C97A", "#3A8FA0", "#B896D4", "#7CD4A8", "#D48A6E"],
+      "wcag_verified_on_bg": {
+        "text_primary": 15.78,
+        "text_secondary": 9.68,
+        "text_muted": 5.95,
+        "primary": 8.68,
+        "secondary": 4.72,
+        "accent": 10.99
+      }
+    }
+  }
+}

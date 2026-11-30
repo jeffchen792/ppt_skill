@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#0D1520"/>
+  <rect x="58" y="38" width="146" height="28" rx="6.8" fill="#56B4E9" fill-opacity="0.14" stroke="#56B4E9" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="131.0" y="57" text-anchor="middle" fill="#56B4E9" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">METHODOLOGY</text>
+  <text x="58" y="108" fill="#F1F6FA" font-family="'Palatino Linotype', 'Palatino', 'Noto Sans TC', serif" font-size="31" font-weight="700">Multiscale Workflow: DFT to Open-System GCMC</text>
+  <text x="58" y="140" fill="#A9BDD1" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="18">以機器學習勢能場串接第一原理精度與奈米石墨烯儲鈉尺度模擬</text>
+  <line x1="58" y1="158" x2="1222" y2="158" stroke="#2A415D" stroke-width="1.2"/>
+  <text x="58" y="698" fill="#859DB5" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="12">冷冽深色科技風 | 13.333 × 7.5 in | R = 0.30 cm</text>
+  <text x="1222" y="698" text-anchor="end" fill="#859DB5" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="13" font-weight="700">03 / 12</text>
+  <rect x="58" y="186" width="362" height="184" rx="11.34" fill="#152232" stroke="#2A415D" stroke-width="1.5"/>
+  <rect x="80" y="208" width="44" height="4" rx="2" fill="#56B4E9"/>
+  <text x="80" y="242" fill="#F1F6FA" font-family="'Palatino Linotype', 'Palatino', 'Noto Sans TC', serif" font-size="22" font-weight="700">01 | DFT (VASP)</text>
+  <text x="80" y="286" fill="#56B4E9" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="17" font-weight="700">6,112 筆訓練組態</text>
+  <text x="80" y="320" fill="#A9BDD1" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="16">產生參考能量與原子受力</text>
+  <line x1="425" y1="278" x2="443" y2="278" stroke="#859DB5" stroke-width="2"/>
+  <polygon points="444,278 437,273 437,283" fill="#859DB5"/>
+  <rect x="449" y="186" width="362" height="184" rx="11.34" fill="#152232" stroke="#2A415D" stroke-width="1.5"/>
+  <rect x="471" y="208" width="44" height="4" rx="2" fill="#3DD1C2"/>
+  <text x="471" y="242" fill="#F1F6FA" font-family="'Palatino Linotype', 'Palatino', 'Noto Sans TC', serif" font-size="22" font-weight="700">02 | Deep Potential</text>
+  <text x="471" y="286" fill="#3DD1C2" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="17" font-weight="700">Se_e2_a | rcut = 8.0 Å</text>
+  <text x="471" y="320" fill="#A9BDD1" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="16">學習 DFT 勢能面與短程排斥</text>
+  <line x1="816" y1="278" x2="834" y2="278" stroke="#859DB5" stroke-width="2"/>
+  <polygon points="835,278 828,273 828,283" fill="#859DB5"/>
+  <rect x="840" y="186" width="362" height="184" rx="11.34" fill="#152232" stroke="#2A415D" stroke-width="1.5"/>
+  <rect x="862" y="208" width="44" height="4" rx="2" fill="#F0B45A"/>
+  <text x="862" y="242" fill="#F1F6FA" font-family="'Palatino Linotype', 'Palatino', 'Noto Sans TC', serif" font-size="22" font-weight="700">03 | Hybrid GCMC / MD</text>
+  <text x="862" y="286" fill="#F0B45A" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="17" font-weight="700">固定 μ, V, T 進行 1,000 迴圈</text>
+  <text x="862" y="320" fill="#A9BDD1" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="16">同時捕捉鈉吸附與晶格膨脹</text>
+  <rect x="58" y="398" width="554" height="264" rx="11.34" fill="#1C2D42" stroke="#2A415D" stroke-width="1.5"/>
+  <text x="82" y="438" fill="#F1F6FA" font-family="'Palatino Linotype', 'Palatino', 'Noto Sans TC', serif" font-size="22" font-weight="700">Validation Summary (Parity &amp; Runtime)</text>
+  <text x="82" y="500" fill="#56B4E9" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="30" font-weight="700">2.84 meV/atom</text>
+  <text x="82" y="530" fill="#A9BDD1" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="15">Training Energy RMSE (R² = 1.00)</text>
+  <text x="350" y="500" fill="#F0B45A" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="30" font-weight="700">0.115 eV/Å</text>
+  <text x="350" y="530" fill="#A9BDD1" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="15">Validation Force RMSE (R² = 0.984)</text>
+  <text x="82" y="604" fill="#3DD1C2" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="15" font-weight="700">關鍵價值：在維持 DFT 近精度的同時，將計算尺度擴展至 1,920 原子系統。</text>
+  <rect x="638" y="398" width="584" height="264" rx="11.34" fill="#F4F7FA" stroke="#2A415D" stroke-width="1.5"/>
+  <rect x="645" y="405" width="570" height="250" rx="4.34" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1"/>
+  <text x="664" y="436" fill="#162333" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="15" font-weight="700">Concentric White-Figure Plate (R_outer = R_inner + P)</text>
+  <text x="664" y="458" fill="#4A5C70" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="13">白底科學圖表放入深色版時，使用淺色同心圓角底板避免補丁感</text>
+  <line x1="692" y1="618" x2="1186" y2="618" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="692" y1="484" x2="692" y2="618" stroke="#94A3B8" stroke-width="1.5"/>
+  <polyline fill="none" stroke="#56B4E9" stroke-width="3" points="700,610 778,580 868,552 968,516 1068,500 1168,494"/>
+  <polyline fill="none" stroke="#E69F00" stroke-width="3" stroke-dasharray="6,4" points="700,612 778,570 868,568 968,566 1068,570 1168,564"/>
+  <text x="1048" y="488" fill="#56B4E9" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="13" font-weight="700">6F-HBC (~230 mAh/g)</text>
+  <text x="1048" y="554" fill="#E69F00" font-family="'Helvetica', 'Helvetica Neue', 'Noto Sans TC', 'Arial', sans-serif" font-size="13" font-weight="700">6Cl-HBC (~110 mAh/g)</text>
+</svg>

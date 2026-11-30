@@ -1,0 +1,2 @@
+# Dependencies for scripts/gen_color_pptx.py
+python-pptx==1.0.2
