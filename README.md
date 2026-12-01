@@ -45,9 +45,9 @@ Presentation_Design_System/
 │   ├── T06_硬核科技風.pptx
 │   └── 三種風格_簡報樣稿.pptx
 ├── config/
-│   └── themes.json                            # 唯一設定檔：畫布、字體、圓角與 5 套色票
+│   └── themes.json                            # 唯一設定檔（v0.3.0）：6 套情境色票、色塊/文字分工與深淺配對
 ├── scripts/
-│   ├── generate_templates.py                  # 讀取 config/themes.json 一鍵產出 T01–T05 PPTX
+│   ├── generate_templates.py                  # 讀取 config/themes.json 一鍵產出 T01–T06 PPTX
 │   └── validate_pptx.py                       # Gate 4 自動化 QA 腳本（邊界/CJK a:ea/空標題/AI 腔檢查）
 ├── docs/
 │   ├── DESIGN_SPEC.md                         # 設計規格手冊與階段路線

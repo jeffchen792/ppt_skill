@@ -1,7 +1,7 @@
 # 工作現況、決策紀錄與交接（Handoff）
 
-更新日期：2026-11-30  
-目前階段：**Phase 2 風格挑選階段**（已完成專案結構精簡與 5 套獨立可編輯範本產出，等待使用者從 `templates/` 挑選欲保留的風格與微調色票）。
+更新日期：2026-12-01  
+目前階段：**Phase 2 風格挑選階段**（已完成 6 套獨立可編輯範本 `T01–T06.pptx` 與 v0.3.0 美術指導選色系統重構，等待使用者從 `templates/` 挑選最終欲保留的風格）。
 
 ---
 
@@ -17,7 +17,10 @@
   - `.agents/skills/diagram-design/`（預留擴充區）：已建立 `SKILL.md` 骨架與 `examples/`、`scripts/` 預留目錄，用於流程圖與研究方法架構圖。
   - `.agents/skills/data-visualization/`：已整合 *Nature Methods* 推薦之 **Okabe-Ito**（區分淺底安全序、白底避開 `#F0E442` 黃、深底高亮度序）、**Paul Tol Muted**、以及連續熱圖／Contour 之 **Viridis / Cividis / Fabio Crameri（`Batlow`、`Vik`）** 感知均勻標準（禁用 `Rainbow` / `Jet`），並同步寫入 `config/themes.json`（v0.2.0）。
 - 完成 Skill 架構漏洞補強：於 `ppt-visual-design` 加入反向門鎖（禁止繞過 `ppt-deck-builder` 直接做整份簡報）、新增 Gate 4 自動化檢查腳本 `scripts/validate_pptx.py`（已驗證 `T01–T06` 全數 `[PASS]` 且負向測試可攔截違規）、規範直接 `import` `scripts/generate_templates.py` 已驗證 OOXML 函式，並於 `ppt-deck-builder` 補齊「舊檔改版（Refactor Existing PPTX）」之 `ppt/media/*` 圖片抽離保護流程。
-- 透過 `.venv/`（`python-pptx 1.0.2`）全面升級 5 份獨立 **6 頁**原生可編輯模板 PPTX（`templates/T01–T05.pptx`）：實裝原生 OOXML **對角半透明毛玻璃卡片（`<a:gradFill>` + 微光細框 + 柔焦陰影）**、**高斯羽化環境柔光球**、**圖片毛邊漸隱遮罩與 `<a:softEdge>` 柔邊色塊**、以及**零垂直線高級編輯風三線比較表（含主角欄微光強調）**，並於每份模板第 5 頁內建「可複製視覺素材庫」方便直接複製貼上使用。
+- **完成 v0.3.0 美術指導選色邏輯與 6 套範本全面翻新**：
+  - 根除先前「三色紅綠燈、加黑變泥巴色、淺底髒光球、圖表與表格撞色、逐頁亂換主題」五大痛點；對齊 `references/style_images/` 標竿審美，將色票改為 **5 大情境配對公式**（Case A `T02` 鼠尾草×焦糖赤陶、Case B `T01 ↔ T04` 冰霧鋼鐵藍×午夜炭黑深淺雙生、Case C `T05` 深松青×奶油香檳微光、Case D `T03` 瑞士紙白退讓×圖表雙主角、Case E `T06` 消光炭黑×單一 10% 電光色）。
+  - 全部 6 套範本重產完成，經多層底色 WCAG AA 實測全數 `≥ 4.5:1`、`validate_pptx.py` 全數 `[PASS]`（`errors=0, warnings=0`），並以 QuickLook 實渲染檢視封面、步驟頁、數據圖表頁與色票頁。
+- 透過 `.venv/`（`python-pptx 1.0.2`）提供 6 份獨立 **6 頁**原生可編輯模板 PPTX（`templates/T01–T06.pptx`）：涵蓋原生 OOXML 毛玻璃卡片、深底單色羽化柔光球、淺底乾淨建築色塊、透明原生可編輯圖表（與右側三線表主角欄 100% 同色）、同心白底板與第 5 頁「可複製視覺素材庫」。
 
 ---
 

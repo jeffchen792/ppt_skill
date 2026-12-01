@@ -18,7 +18,7 @@ description: >-
 
 - **單一真相來源**：配色、字體與圓角規範統一讀取 [config/themes.json](../../../config/themes.json)。
   - **字體**：英文 `Helvetica`（或標題 `Palatino Linotype`）＋ 中文 `PingFang TC`。
-  - **色票與色覺友善**：依目標載體選擇主題（如論文／白底報告採 `T03_Swiss_Academic`；深色簡報採 `T01_Cold_Dark_Tech` 或 `T05_Glassmorphic_Teal`；敘事型簡報採 `T02_Morandi_Editorial`；工程圖表採 `T04_Engineering_Slate`）。
+  - **色票與美術用色規則**：依目標情境讀取對應主題色（`T01–T06`），嚴守**「色塊色與文字墨水色分家」**與**「不湊三色紅綠燈」**——一般流程步驟節點統一使用乾淨底色（`surface` / `surface_tint`），全圖只將**唯一關鍵突破步驟／瓶頸節點**套用主角底色塊（`hero_block` 配 `hero_block_text`）或主色邊框。
   - **圓角與線條美學**：節點圓角維持一致視覺語彙，避免生硬 90° 直角與過粗邊框。
 
 ## 2. 流程圖專屬原則（獨立於簡報與數據圖表）

@@ -1,16 +1,15 @@
 """
-Generate 5 standalone, native-editable PowerPoint templates (6 slides each)
+Generate 6 standalone, native-editable PowerPoint templates (6 slides each)
 strictly following .agents/skills/ppt-visual-design and ppt-content-storytelling:
 
-  1. Cover (Editorial high-whitespace + subtle feathered ambient glow)
-  2. Single Focal Statement (86 pt hero number + 3 hairline insights, zero boxes)
-  3. Asymmetric Frosted-Glass Workflow (Gaussian feathered glow + real OOXML glass cards)
-  4. Data Hero & Editorial Hairline Table (Okabe-Ito hero vs muted baseline + borderless-vertical table)
-  5. Reusable Visual Assets Kit (Copy-pasteable frosted glass cards, feathered orbs,
-     feathered edge mask, softEdge frame, editorial mini-table & callout badges)
-  6. 60-30-10 / 80-15-5 Color Proportion & Typography Reference
+  1. Cover (Case-tailored: tonal dark glow for T01/T05/T06; crisp architectural blocks for T02/T03/T04)
+  2. Single Focal Statement (86 pt hero number + 3 unified hairline insights, zero clutter)
+  3. Asymmetric Workflow (Single focal breakthrough card: warm terracotta / midnight charcoal / smoked glass)
+  4. Data Hero & Editorial Hairline Table (100% chart-to-table hero color harmony, transparent native chart)
+  5. Reusable Visual Assets Kit (Case-tailored copy-pasteable blocks/glass, concentric plate, feathered mask & table)
+  6. Case Pairing Formula, True 60-30-10 Proportion & Block-vs-Ink Swatch Guide
 
-Source of truth: config/themes.json -> Output: templates/T01..T05.pptx
+Source of truth: config/themes.json (v0.3.0) -> Output: templates/T01..T06.pptx
 """
 
 import io
@@ -43,6 +42,7 @@ R_CARD_CM = 0.30
 R_INNER_CM = 0.15
 PAD_CONCENTRIC = Cm(0.15)
 A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
+C_NS = "http://schemas.openxmlformats.org/drawingml/2006/chart"
 
 FILE_NAMES = {
     "T01_Cold_Dark_Tech": "T01_冷冽深色科技風.pptx",
@@ -142,7 +142,8 @@ def apply_sp_ooxml(shape, fill_xml: str, ln_xml: str, effect_xml: str = ""):
 
 
 def add_frosted_glass_card(slide, left, top, width, height, t: dict,
-                           radius_cm: float = R_CARD_CM, tint_hex: str | None = None):
+                           radius_cm: float = R_CARD_CM, tint_hex: str | None = None,
+                           highlight: bool = False):
     """Create a native editable frosted-glass rounded card (135° alpha gradFill + rim + soft shadow)."""
     c = t["colors"]
     dark = is_dark_hex(c["bg"])
@@ -154,31 +155,35 @@ def add_frosted_glass_card(slide, left, top, width, height, t: dict,
     border_clean = c["border"].lstrip("#")
 
     if dark:
+        top_a = "24000" if highlight else "15000"
+        mid_a = "14000" if highlight else "6500"
+        rim_col = tint if highlight else "FFFFFF"
+        rim_a = "52000" if highlight else "22000"
         fill_xml = f"""<a:gradFill xmlns:a="{A_NS}" rotWithShape="1">
           <a:gsLst>
-            <a:gs pos="0"><a:srgbClr val="FFFFFF"><a:alpha val="19000"/></a:srgbClr></a:gs>
-            <a:gs pos="52000"><a:srgbClr val="{tint}"><a:alpha val="8500"/></a:srgbClr></a:gs>
-            <a:gs pos="100000"><a:srgbClr val="{bg_clean}"><a:alpha val="32000"/></a:srgbClr></a:gs>
+            <a:gs pos="0"><a:srgbClr val="FFFFFF"><a:alpha val="{top_a}"/></a:srgbClr></a:gs>
+            <a:gs pos="52000"><a:srgbClr val="{tint}"><a:alpha val="{mid_a}"/></a:srgbClr></a:gs>
+            <a:gs pos="100000"><a:srgbClr val="{bg_clean}"><a:alpha val="36000"/></a:srgbClr></a:gs>
           </a:gsLst>
           <a:lin ang="8100000" scaled="1"/>
         </a:gradFill>"""
         ln_xml = f"""<a:ln xmlns:a="{A_NS}" w="12700">
-          <a:solidFill><a:srgbClr val="FFFFFF"><a:alpha val="28000"/></a:srgbClr></a:solidFill>
+          <a:solidFill><a:srgbClr val="{rim_col}"><a:alpha val="{rim_a}"/></a:srgbClr></a:solidFill>
         </a:ln>"""
-        shdw_alpha = "36000"
+        shdw_alpha = "38000"
     else:
         fill_xml = f"""<a:gradFill xmlns:a="{A_NS}" rotWithShape="1">
           <a:gsLst>
-            <a:gs pos="0"><a:srgbClr val="FFFFFF"><a:alpha val="86000"/></a:srgbClr></a:gs>
-            <a:gs pos="60000"><a:srgbClr val="FFFFFF"><a:alpha val="68000"/></a:srgbClr></a:gs>
-            <a:gs pos="100000"><a:srgbClr val="{tint}"><a:alpha val="11000"/></a:srgbClr></a:gs>
+            <a:gs pos="0"><a:srgbClr val="FFFFFF"><a:alpha val="88000"/></a:srgbClr></a:gs>
+            <a:gs pos="65000"><a:srgbClr val="FFFFFF"><a:alpha val="72000"/></a:srgbClr></a:gs>
+            <a:gs pos="100000"><a:srgbClr val="{tint}"><a:alpha val="10000"/></a:srgbClr></a:gs>
           </a:gsLst>
           <a:lin ang="8100000" scaled="1"/>
         </a:gradFill>"""
         ln_xml = f"""<a:ln xmlns:a="{A_NS}" w="12700">
-          <a:solidFill><a:srgbClr val="{border_clean}"><a:alpha val="75000"/></a:srgbClr></a:solidFill>
+          <a:solidFill><a:srgbClr val="{border_clean}"><a:alpha val="78000"/></a:srgbClr></a:solidFill>
         </a:ln>"""
-        shdw_alpha = "10000"
+        shdw_alpha = "9000"
 
     effect_xml = f"""<a:effectLst xmlns:a="{A_NS}">
       <a:outerShdw blurRad="279400" dist="50800" dir="5400000" algn="tl" rotWithShape="0">
@@ -274,11 +279,71 @@ def add_text(slide, left, top, width, height, text, font_name="Helvetica",
     return tx
 
 
+def style_transparent_chart(chart, grid_hex: str, axis_line_hex: str, y_max: float = 280.0, y_step: float = 70.0):
+    """Strip default opaque Excel box/frame from chartSpace & plotArea, tune axes & gridlines."""
+    cs = chart._chartSpace
+    old_cs_sp = cs.find(qn("c:spPr"))
+    if old_cs_sp is not None:
+        cs.remove(old_cs_sp)
+    sp_cs = parse_xml(
+        f'<c:spPr xmlns:c="{C_NS}" xmlns:a="{A_NS}">'
+        f'<a:noFill/><a:ln w="0"><a:noFill/></a:ln>'
+        f'</c:spPr>'
+    )
+    c_chart = cs.find(qn("c:chart"))
+    if c_chart is not None:
+        cs.insert(list(cs).index(c_chart) + 1, sp_cs)
+    else:
+        cs.append(sp_cs)
+
+    plot_area = c_chart.find(qn("c:plotArea")) if c_chart is not None else None
+    if plot_area is not None:
+        old_pa_sp = plot_area.find(qn("c:spPr"))
+        if old_pa_sp is not None:
+            plot_area.remove(old_pa_sp)
+        plot_area.append(parse_xml(
+            f'<c:spPr xmlns:c="{C_NS}" xmlns:a="{A_NS}">'
+            f'<a:noFill/><a:ln w="0"><a:noFill/></a:ln>'
+            f'</c:spPr>'
+        ))
+
+    g_clean = grid_hex.lstrip("#")
+    ax_clean = axis_line_hex.lstrip("#")
+    try:
+        val_ax = chart.value_axis
+        val_ax.minimum_scale = 0.0
+        val_ax.maximum_scale = y_max
+        val_ax.major_unit = y_step
+        val_ax.has_major_gridlines = True
+        gl_el = val_ax.major_gridlines._element
+        old_gl = gl_el.find(qn("c:spPr"))
+        if old_gl is not None:
+            gl_el.remove(old_gl)
+        gl_el.append(parse_xml(
+            f'<c:spPr xmlns:c="{C_NS}" xmlns:a="{A_NS}">'
+            f'<a:ln w="6350"><a:solidFill><a:srgbClr val="{g_clean}"><a:alpha val="55000"/></a:srgbClr></a:solidFill></a:ln>'
+            f'</c:spPr>'
+        ))
+        val_ax.format.line.color.rgb = hex_to_rgb(ax_clean)
+        val_ax.format.line.width = Pt(0.6)
+    except Exception:
+        pass
+
+    try:
+        cat_ax = chart.category_axis
+        cat_ax.format.line.color.rgb = hex_to_rgb(ax_clean)
+        cat_ax.format.line.width = Pt(0.75)
+    except Exception:
+        pass
+
+
 def add_editorial_table(slide, left, top, width, col_widths, rows, t: dict,
-                        hero_col_idx: int = 1, row_h=Inches(0.58), font_pt: float = 12.5):
-    """Build a borderless-vertical editorial hairline table with subtle hero-column glow."""
+                        hero_col_idx: int = 1, row_h=Inches(0.58), font_pt: float = 12.5,
+                        hero_tint_hex: str | None = None):
+    """Build a borderless-vertical editorial hairline table harmonized with hero_tint_hex."""
     c = t["colors"]
     dark = is_dark_hex(c["bg"])
+    hero_col = hero_tint_hex or c["primary"]
     total_h = row_h * len(rows)
     tbl_sh = slide.shapes.add_table(len(rows), len(col_widths), left, top, width, total_h)
     tbl = tbl_sh.table
@@ -292,11 +357,11 @@ def add_editorial_table(slide, left, top, width, col_widths, rows, t: dict,
     for idx, cw in enumerate(col_widths):
         tbl.columns[idx].width = cw
 
-    hdr_line = blend_hex(c["primary"], c["bg"], 0.72 if dark else 0.85)
+    hdr_line = blend_hex(hero_col, c["bg"], 0.72 if dark else 0.85)
     row_line = blend_hex("#FFFFFF" if dark else c["border"], c["bg"], 0.14 if dark else 0.75)
-    hdr_bg = blend_hex("#FFFFFF" if dark else c["primary"], c["bg"], 0.05 if dark else 0.06)
-    hero_hdr_bg = blend_hex(c["primary"], c["bg"], 0.18 if dark else 0.13)
-    hero_cell_bg = blend_hex(c["primary"], c["bg"], 0.10 if dark else 0.07)
+    hdr_bg = blend_hex("#FFFFFF" if dark else c["text_primary"], c["bg"], 0.05 if dark else 0.04)
+    hero_hdr_bg = blend_hex(hero_col, c["bg"], 0.18 if dark else 0.14)
+    hero_cell_bg = blend_hex(hero_col, c["bg"], 0.10 if dark else 0.07)
 
     for r_i, r_vals in enumerate(rows):
         tbl.rows[r_i].height = Inches(0.50) if r_i == 0 else row_h
@@ -304,9 +369,9 @@ def add_editorial_table(slide, left, top, width, col_widths, rows, t: dict,
             cell = tbl.cell(r_i, c_i)
             tcPr = cell._tc.get_or_add_tcPr()
             tcPr.clear()
-            tcPr.set("marL", "152400")  # ~0.167 in
+            tcPr.set("marL", "152400")
             tcPr.set("marR", "152400")
-            tcPr.set("marT", "91440")   # ~0.10 in
+            tcPr.set("marT", "91440")
             tcPr.set("marB", "91440")
             tcPr.set("anchor", "ctr")
 
@@ -338,7 +403,7 @@ def add_editorial_table(slide, left, top, width, col_widths, rows, t: dict,
             p.font.size = Pt(font_pt - 0.5 if r_i == 0 else font_pt)
             p.font.bold = (r_i == 0 or c_i == hero_col_idx)
             if r_i == 0 and c_i == hero_col_idx:
-                p.font.color.rgb = hex_to_rgb(c["primary"])
+                p.font.color.rgb = hex_to_rgb(hero_col)
             elif r_i == 0 or c_i == hero_col_idx:
                 p.font.color.rgb = hex_to_rgb(c["text_primary"])
             else:
@@ -369,51 +434,132 @@ def add_header(slide, t: dict, assertion_title: str, page_num: str):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Slide 1: Cover — Feathered ambient glow + huge serif title + clean hairline
+# Slide 1: Cover — Case-directed atmosphere (Dark glow vs. Light crisp blocks)
 # ─────────────────────────────────────────────────────────────────────────────
-def build_slide_1_cover(prs, t: dict):
+def build_slide_1_cover(prs, key: str, t: dict):
     c = t["colors"]
     dark = is_dark_hex(c["bg"])
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, c["bg"])
 
-    # Subtle ambient feathered glow in background corner
-    add_feathered_orb(slide, Inches(7.8), Inches(-0.8), Inches(6.2),
-                      c["primary"], peak_alpha=0.28 if dark else 0.12)
-    add_feathered_orb(slide, Inches(9.2), Inches(2.6), Inches(4.8),
-                      c["accent"], peak_alpha=0.18 if dark else 0.09)
+    if dark:
+        # Tonal atmospheric glow (single soul — zero traffic-light orbs)
+        add_feathered_orb(slide, Inches(7.2), Inches(-0.9), Inches(6.6),
+                          c["primary"], peak_alpha=0.26)
+        if key == "T05_Glassmorphic_Teal":
+            add_feathered_orb(slide, Inches(9.0), Inches(2.2), Inches(4.8),
+                              c["accent"], peak_alpha=0.14)
+        bar_col = c["accent"] if key == "T05_Glassmorphic_Teal" else c["primary"]
+        add_rule(slide, MX, Inches(1.48), Inches(0.72), bar_col, Pt(3.0))
+        add_text(slide, MX, Inches(1.85), Inches(10.8), Inches(1.95),
+                 "Halogenated Nanographene\nAnode Mechanisms in Na-Ion Storage",
+                 "Palatino Linotype", 46, c["text_primary"], True, line_spacing=1.10)
+        add_text(slide, MX, Inches(3.98), Inches(9.0), Inches(0.55),
+                 "以 MLIP 與 GCMC 模擬解析邊緣鹵素對儲鈉路徑的影響",
+                 "Helvetica", 17, c["text_secondary"])
+    elif key == "T02_Morandi_Editorial":
+        # Case A (Claude / Sanzo Wada): Cream bg + Airy Sage Mint right panel + Warm Terracotta badge
+        add_rounded_rect(slide, Inches(8.65), Inches(0.65), Inches(4.03), Inches(5.05),
+                         c["surface_tint"], border_hex=c.get("ink_hairline", c["border"]),
+                         border_width=Pt(0.75), radius_cm=R_CARD_CM)
+        add_rounded_rect(slide, Inches(8.98), Inches(1.05), Inches(3.37), Inches(1.75),
+                         c["hero_block"], border_hex=c.get("ink_hairline", c["border"]),
+                         border_width=Pt(0.75), radius_cm=0.22)
+        add_text(slide, Inches(9.20), Inches(1.26), Inches(2.95), Inches(0.32),
+                 "CASE A · EDITORIAL", "Helvetica", 10.5, c["hero_block_text"], True)
+        add_text(slide, Inches(9.20), Inches(1.68), Inches(2.95), Inches(0.95),
+                 "~230 mAh/g", "Palatino Linotype", 34, c["hero_block_text"], True)
+        add_text(slide, Inches(8.98), Inches(3.15), Inches(3.37), Inches(2.20),
+                 "清透鼠尾草底 × 焦糖赤陶色塊\n濃縮咖啡深黑文字\n\n適合故事敘事、動機與個人面試",
+                 "Helvetica", 13.5, c["text_primary"], False, line_spacing=1.45)
 
-    add_rule(slide, MX, Inches(1.48), Inches(0.70), c["accent"], Pt(3.2))
-    add_text(slide, MX, Inches(1.85), Inches(11.2), Inches(1.95),
-             "Halogenated Nanographene\nAnode Mechanisms in Na-Ion Storage",
-             "Palatino Linotype", 46, c["text_primary"], True, line_spacing=1.10)
-    add_text(slide, MX, Inches(3.98), Inches(9.2), Inches(0.55),
-             "以 MLIP 與 GCMC 模擬解析邊緣鹵素對儲鈉路徑的影響",
-             "Helvetica", 17, c["text_secondary"])
+        add_rounded_rect(slide, MX, Inches(1.30), Inches(2.35), Inches(0.38),
+                         c["hero_block"], border_hex=c.get("ink_hairline", c["border"]),
+                         border_width=Pt(0.75), radius_cm=0.18)
+        add_text(slide, MX + Inches(0.14), Inches(1.36), Inches(2.08), Inches(0.26),
+                 "ATOMISTIC STORAGE", "Helvetica", 10.5, c["hero_block_text"], True)
+        add_text(slide, MX, Inches(1.92), Inches(7.7), Inches(2.15),
+                 "Halogenated Nanographene\nAnode Mechanisms",
+                 "Palatino Linotype", 44, c["text_primary"], True, line_spacing=1.10)
+        add_text(slide, MX, Inches(4.22), Inches(7.5), Inches(0.65),
+                 "以 MLIP 與 GCMC 模擬解析邊緣鹵素對儲鈉路徑的影響",
+                 "Helvetica", 16.5, c["text_secondary"])
+    elif key == "T04_Engineering_Slate":
+        # Case B Light (Pauline Stein): Ice-Mist bg + Crisp Midnight Charcoal anchor card on right
+        add_rounded_rect(slide, Inches(8.75), Inches(0.95), Inches(3.93), Inches(4.65),
+                         c["hero_block"], radius_cm=R_CARD_CM)
+        add_text(slide, Inches(9.08), Inches(1.30), Inches(3.30), Inches(0.30),
+                 "SYSTEM TELEMETRY", "Menlo", 10.5, "#7EB2DD", True)
+        add_text(slide, Inches(9.08), Inches(1.78), Inches(3.30), Inches(1.05),
+                 "1,920", "Palatino Linotype", 56, c["hero_block_text"], True, line_spacing=1.0)
+        add_text(slide, Inches(9.08), Inches(2.85), Inches(3.30), Inches(0.35),
+                 "ATOMS · GCMC + NPT @ 300 K", "Menlo", 10.5, "#A8BCD2")
+        add_rule(slide, Inches(9.08), Inches(3.48), Inches(3.25), "#2B4058", Pt(0.75))
+        add_text(slide, Inches(9.08), Inches(3.74), Inches(3.30), Inches(1.50),
+                 "冰霧灰白底 × 純白資訊卡\n× 唯一午夜炭黑重點卡\n與 T01 深色系同源雙生",
+                 "Helvetica", 13.5, "#C8D7E6", False, line_spacing=1.45)
+
+        add_rule(slide, MX, Inches(1.48), Inches(0.72), c["primary"], Pt(3.0))
+        add_text(slide, MX, Inches(1.85), Inches(7.8), Inches(2.10),
+                 "Halogenated Nanographene\nAnode Mechanisms",
+                 "Palatino Linotype", 44, c["text_primary"], True, line_spacing=1.10)
+        add_text(slide, MX, Inches(4.12), Inches(7.6), Inches(0.65),
+                 "以 MLIP 與 GCMC 模擬解析邊緣鹵素對儲鈉路徑的影響",
+                 "Helvetica", 16.5, c["text_secondary"])
+    else:
+        # Case D (T03 Swiss Academic): Pure crisp paper + Oxford Navy bar (zero dirty orbs)
+        add_rule(slide, MX, Inches(1.48), Inches(0.78), c["primary"], Pt(3.5))
+        add_text(slide, MX, Inches(1.85), Inches(11.0), Inches(1.95),
+                 "Halogenated Nanographene\nAnode Mechanisms in Na-Ion Storage",
+                 "Palatino Linotype", 46, c["text_primary"], True, line_spacing=1.10)
+        add_text(slide, MX, Inches(3.98), Inches(9.2), Inches(0.55),
+                 "以 MLIP 與 GCMC 模擬解析邊緣鹵素對儲鈉路徑的影響",
+                 "Helvetica", 17, c["text_secondary"])
 
     add_rule(slide, MX, Inches(6.05), CONTENT_W, c["border"], Pt(0.8))
     add_text(slide, MX, Inches(6.22), Inches(6.0), Inches(0.45),
              "陳俊甫  ·  國立臺灣大學 應用力學研究所",
              "Helvetica", 12.5, c["text_muted"])
     add_text(slide, Inches(9.5), Inches(6.22), Inches(3.18), Inches(0.45),
-             "2026 / 11 / 30",
+             "2026 / 12 / 01",
              "Helvetica", 12.5, c["text_muted"], False, PP_ALIGN.RIGHT)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Slide 2: Single Focal Number (86 pt) + 3 Crisp Takeaways (ZERO boxes)
+# Slide 2: Single Focal Number (86 pt) + 3 Unified Hairline Takeaways
 # ─────────────────────────────────────────────────────────────────────────────
-def build_slide_2_focal_statement(prs, t: dict):
+def build_slide_2_focal_statement(prs, key: str, t: dict):
     c = t["colors"]
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     add_header(slide, t, "邊緣氟化使高潛勢容量倍增，但伴隨 31% 垂直膨脹", "02")
 
-    add_text(slide, MX, Inches(2.25), Inches(4.6), Inches(1.45),
-             "~230", "Palatino Linotype", 86, c["accent"], True, line_spacing=1.0)
-    add_text(slide, MX, Inches(3.75), Inches(4.4), Inches(0.40),
+    # Signature small badge for block-driven light themes
+    if key == "T02_Morandi_Editorial":
+        add_rounded_rect(slide, MX, Inches(1.86), Inches(1.85), Inches(0.36),
+                         c["hero_block"], border_hex=c.get("ink_hairline", c["border"]),
+                         border_width=Pt(0.75), radius_cm=0.18)
+        add_text(slide, MX + Inches(0.12), Inches(1.92), Inches(1.62), Inches(0.26),
+                 "PEAK · 6F-HBC", "Helvetica", 10.5, c["hero_block_text"], True)
+        num_col = c["accent"]
+    elif key == "T04_Engineering_Slate":
+        add_rounded_rect(slide, MX, Inches(1.86), Inches(1.85), Inches(0.36),
+                         c["hero_block"], radius_cm=0.18)
+        add_text(slide, MX + Inches(0.12), Inches(1.92), Inches(1.62), Inches(0.26),
+                 "PEAK · 6F-HBC", "Menlo", 10.0, c["hero_block_text"], True)
+        num_col = c["text_primary"]
+    elif key == "T05_Glassmorphic_Teal":
+        num_col = c["accent"]
+    elif key == "T01_Cold_Dark_Tech":
+        num_col = c["accent"]
+    else:
+        num_col = c["primary"]
+
+    add_text(slide, MX, Inches(2.34), Inches(4.6), Inches(1.45),
+             "~230", "Palatino Linotype", 86, num_col, True, line_spacing=1.0)
+    add_text(slide, MX, Inches(3.84), Inches(4.4), Inches(0.40),
              "mAh g⁻¹（6F-HBC，μ = -0.18 eV）",
              "Helvetica", 16, c["text_primary"], True)
-    add_text(slide, MX, Inches(4.24), Inches(4.2), Inches(0.36),
+    add_text(slide, MX, Inches(4.32), Inches(4.2), Inches(0.36),
              "對照：6Cl-HBC 約 ~110 mAh g⁻¹",
              "Helvetica", 13.5, c["text_muted"])
 
@@ -436,19 +582,21 @@ def build_slide_2_focal_statement(prs, t: dict):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Slide 3: Asymmetric Frosted-Glass Workflow (Ambient orbs + glass cards)
+# Slide 3: Asymmetric Workflow — Single Breakthrough Hero Card (Zero Traffic-Light!)
 # ─────────────────────────────────────────────────────────────────────────────
-def build_slide_3_asymmetric_workflow(prs, t: dict):
+def build_slide_3_asymmetric_workflow(prs, key: str, t: dict):
     c = t["colors"]
     dark = is_dark_hex(c["bg"])
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, c["bg"])
 
-    # Ambient feathered orbs behind the frosted glass stack so refraction comes alive
-    add_feathered_orb(slide, Inches(5.2), Inches(0.1), Inches(5.4),
-                      c["primary"], peak_alpha=0.34 if dark else 0.14)
-    add_feathered_orb(slide, Inches(8.2), Inches(2.6), Inches(5.0),
-                      c["accent"], peak_alpha=0.24 if dark else 0.11)
+    if dark:
+        # Single tonal glow behind smoked frosted glass cards
+        add_feathered_orb(slide, Inches(5.4), Inches(0.2), Inches(5.6),
+                          c["primary"], peak_alpha=0.28)
+        if key == "T05_Glassmorphic_Teal":
+            add_feathered_orb(slide, Inches(8.8), Inches(2.9), Inches(4.4),
+                              c["accent"], peak_alpha=0.12)
 
     add_page_number(slide, t, "03")
 
@@ -456,9 +604,10 @@ def build_slide_3_asymmetric_workflow(prs, t: dict):
              "補入短程排斥，\n消除高載量下的\n非物理原子重疊",
              "Palatino Linotype", 34, c["text_primary"], True, line_spacing=1.15)
 
-    add_vbar(slide, MX, Inches(4.55), Inches(1.45), c["accent"], Pt(3.2))
+    metric_col = c["accent"] if key in ("T01_Cold_Dark_Tech", "T02_Morandi_Editorial", "T05_Glassmorphic_Teal") else c["primary"]
+    add_vbar(slide, MX, Inches(4.55), Inches(1.45), metric_col, Pt(3.0))
     add_text(slide, MX + Inches(0.24), Inches(4.50), Inches(4.2), Inches(0.68),
-             "0.115 eV/Å", "Palatino Linotype", 36, c["accent"], True)
+             "0.115 eV/Å", "Palatino Linotype", 36, metric_col, True)
     add_text(slide, MX + Inches(0.24), Inches(5.24), Inches(4.2), Inches(0.75),
              "驗證集 Force RMSE（R² = 0.984）\n補入 1,200 筆近距排斥組態後達標",
              "Helvetica", 13.5, c["text_secondary"], line_spacing=1.35)
@@ -466,47 +615,102 @@ def build_slide_3_asymmetric_workflow(prs, t: dict):
     rx, rw = Inches(5.75), Inches(6.93)
     ch, gap = Inches(1.66), Inches(0.28)
     steps = [
-        ("01  DFT 訓練資料集（VASP）",
-         "6,112 筆組態：涵蓋晶格縮放、滑移、近距排斥與高載量回饋", c["primary"]),
+        ("01  DFT 訓練資料集（關鍵突破）",
+         "6,112 筆組態：補入 1,200 筆近距排斥與高載量回饋，根除原子重疊", True),
         ("02  機器學習勢能場（DeepMD）",
-         "Se_e2_a 描述子 · rcut = 8.0 Å · 能量 RMSE 3.77 meV/atom", c["secondary"]),
+         "Se_e2_a 描述子 · rcut = 8.0 Å · 能量 RMSE 3.77 meV/atom", False),
         ("03  混合開放系統模擬（GCMC / NPT）",
-         "1,000 迴圈交替插鈉與 300 K 晶格弛豫，捕捉容量與膨脹", c["accent"]),
+         "1,000 迴圈交替插鈉與 300 K 晶格弛豫，捕捉容量與膨脹", False),
     ]
-    for idx, (head, spec, bar_col) in enumerate(steps):
+    for idx, (head, spec, is_hero) in enumerate(steps):
         y = Inches(0.85) + idx * (ch + gap)
-        add_frosted_glass_card(slide, rx, y, rw, ch, t, radius_cm=R_CARD_CM, tint_hex=bar_col)
-        add_vbar(slide, rx + Inches(0.28), y + Inches(0.42), Inches(0.80), bar_col, Pt(3.0))
-        add_text(slide, rx + Inches(0.52), y + Inches(0.38), rw - Inches(0.78), Inches(0.44),
-                 head, "Palatino Linotype", 21, c["text_primary"], True)
-        add_text(slide, rx + Inches(0.52), y + Inches(0.90), rw - Inches(0.78), Inches(0.48),
-                 spec, "Helvetica", 13.5, c["text_secondary"])
+        if dark:
+            add_frosted_glass_card(slide, rx, y, rw, ch, t, radius_cm=R_CARD_CM,
+                                   tint_hex=c["accent"] if (is_hero and key == "T05_Glassmorphic_Teal") else c["primary"],
+                                   highlight=is_hero)
+            bar_col = (c["accent"] if key == "T05_Glassmorphic_Teal" else c["primary"]) if is_hero else c["border"]
+            add_vbar(slide, rx + Inches(0.28), y + Inches(0.40), Inches(0.84), bar_col, Pt(3.0 if is_hero else 1.5))
+            head_col = c["text_primary"]
+            spec_col = c["text_secondary"]
+            tx_left = rx + Inches(0.52)
+            tx_w = rw - Inches(0.78)
+        elif key == "T02_Morandi_Editorial":
+            # Claude Editorial: Hero = Warm Terracotta block; Step 2 = Cream; Step 3 = Airy Sage Mint
+            if is_hero:
+                bg_card = c["hero_block"]
+                head_col = c["hero_block_text"]
+                spec_col = c["hero_block_text"]
+                bd_col = c.get("ink_hairline", c["border"])
+            elif idx == 1:
+                bg_card = c["surface"]
+                head_col = c["text_primary"]
+                spec_col = c["text_secondary"]
+                bd_col = c["border"]
+            else:
+                bg_card = c["surface_tint"]
+                head_col = c["text_primary"]
+                spec_col = c["text_secondary"]
+                bd_col = c["border"]
+            add_rounded_rect(slide, rx, y, rw, ch, bg_card, border_hex=bd_col,
+                             border_width=Pt(0.85 if is_hero else 0.75), radius_cm=R_CARD_CM)
+            tx_left = rx + Inches(0.34)
+            tx_w = rw - Inches(0.68)
+        elif key == "T04_Engineering_Slate":
+            # Pauline Stein Light: Hero = Deep Midnight Charcoal Card; Others = Pure White Cards
+            if is_hero:
+                add_rounded_rect(slide, rx, y, rw, ch, c["hero_block"], radius_cm=R_CARD_CM)
+                head_col = c["hero_block_text"]
+                spec_col = "#B6C8DC"
+            else:
+                add_rounded_rect(slide, rx, y, rw, ch, c["surface"], border_hex=c["border"],
+                                 border_width=Pt(0.75), radius_cm=R_CARD_CM)
+                head_col = c["text_primary"]
+                spec_col = c["text_secondary"]
+            tx_left = rx + Inches(0.34)
+            tx_w = rw - Inches(0.68)
+        else:
+            # T03 Swiss Academic: Hero = Oxford Navy Card; Others = Subtle Paper Card
+            if is_hero:
+                add_rounded_rect(slide, rx, y, rw, ch, c["hero_block"], radius_cm=R_CARD_CM)
+                head_col = c["hero_block_text"]
+                spec_col = "#D4E2F0"
+            else:
+                add_rounded_rect(slide, rx, y, rw, ch, c["surface"], border_hex=c["border"],
+                                 border_width=Pt(0.75), radius_cm=R_CARD_CM)
+                head_col = c["text_primary"]
+                spec_col = c["text_secondary"]
+            tx_left = rx + Inches(0.34)
+            tx_w = rw - Inches(0.68)
+
+        add_text(slide, tx_left, y + Inches(0.36), tx_w, Inches(0.44),
+                 head, "Palatino Linotype", 20.5, head_col, True)
+        add_text(slide, tx_left, y + Inches(0.88), tx_w, Inches(0.52),
+                 spec, "Helvetica", 13.5, spec_col)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Slide 4: Data Hero + Editorial Hairline Table (Hero column highlight)
+# Slide 4: Data Hero + Editorial Hairline Table (100% Chart-to-Table Harmony)
 # ─────────────────────────────────────────────────────────────────────────────
-def build_slide_4_data_hero(prs, t: dict):
+def build_slide_4_data_hero(prs, key: str, t: dict):
     c = t["colors"]
     dp = t["data_palette"]
+    base_muted = t.get("baseline_muted", "#9AA5B1")
     dark = is_dark_hex(c["bg"])
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     add_header(slide, t, "6F-HBC 漸進增容至 ~230 mAh g⁻¹；6Cl-HBC 於 200 迴圈即停滯", "04")
 
     lx, ly, lw, lh = MX, Inches(1.88), Inches(7.25), Inches(4.82)
-    if dark:
-        plate_hex = c.get("white_figure_plate", "#F4F7FA")
-        add_rounded_rect(slide, lx, ly, lw, lh, plate_hex, border_hex=c["border"],
-                         border_width=Pt(0.9), radius_cm=R_CARD_CM)
-        add_rounded_rect(slide, lx + PAD_CONCENTRIC, ly + PAD_CONCENTRIC,
-                         lw - 2 * PAD_CONCENTRIC, lh - 2 * PAD_CONCENTRIC,
-                         "#FFFFFF", border_hex="#D7E0EA", border_width=Pt(0.6),
-                         radius_cm=R_INNER_CM)
-        chart_txt, chart_sub = "#162333", "#52606D"
-        hero_col, comp_col, base_col = "#0072B2", "#D55E00", "#9AA5B1"
-    else:
-        chart_txt, chart_sub = c["text_primary"], c["text_secondary"]
-        hero_col, comp_col, base_col = dp[0], dp[1], "#9AA5B1"
+
+    # For T04 Ice-Mist light bg, place native chart on a crisp pure-white card panel
+    if key == "T04_Engineering_Slate":
+        add_rounded_rect(slide, lx, ly, lw, lh, c["surface"], border_hex=c["border"],
+                         border_width=Pt(0.75), radius_cm=R_CARD_CM)
+    elif key == "T02_Morandi_Editorial":
+        add_rounded_rect(slide, lx, ly, lw, lh, c["surface"], border_hex=c["border"],
+                         border_width=Pt(0.75), radius_cm=R_CARD_CM)
+
+    hero_col, comp_col, base_col = dp[0], dp[1], base_muted
+    chart_txt, chart_sub = c["text_primary"], c["text_muted"]
 
     chart_data = CategoryChartData()
     chart_data.categories = ["0", "200", "400", "600", "800", "1000"]
@@ -516,10 +720,12 @@ def build_slide_4_data_hero(prs, t: dict):
 
     chart_frame = slide.shapes.add_chart(
         XL_CHART_TYPE.LINE,
-        lx + Inches(0.16), ly + Inches(0.22), lw - Inches(0.32), lh - Inches(0.44),
+        lx + Inches(0.14), ly + Inches(0.20), lw - Inches(0.28), lh - Inches(0.40),
         chart_data,
     )
     chart = chart_frame.chart
+    style_transparent_chart(chart, c["border"], c["border"])
+
     chart.has_legend = True
     chart.legend.position = XL_LEGEND_POSITION.TOP
     chart.legend.include_in_layout = False
@@ -529,8 +735,8 @@ def build_slide_4_data_hero(prs, t: dict):
 
     for s_idx, (col, w, dash) in enumerate([
         (hero_col, Pt(3.25), None),
-        (comp_col, Pt(2.25), None),
-        (base_col, Pt(1.4), MSO_LINE_DASH_STYLE.DASH),
+        (comp_col, Pt(2.35), None),
+        (base_col, Pt(1.5), MSO_LINE_DASH_STYLE.DASH),
     ]):
         series = chart.plots[0].series[s_idx]
         series.format.line.color.rgb = hex_to_rgb(col)
@@ -543,7 +749,7 @@ def build_slide_4_data_hero(prs, t: dict):
         axis.tick_labels.font.size = Pt(10.5)
         axis.tick_labels.font.color.rgb = hex_to_rgb(chart_sub)
 
-    # Right: Upgraded Editorial Hairline Table (zero vertical borders, hero column tinted)
+    # Right: Editorial Hairline Table harmonized with exact hero_col (dp[0])
     rx, rw = Inches(8.28), Inches(4.40)
     rows = [
         ("指標", "6F-HBC", "6Cl-HBC"),
@@ -555,76 +761,91 @@ def build_slide_4_data_hero(prs, t: dict):
         slide, rx, ly + Inches(0.15), rw,
         [Inches(1.26), Inches(1.57), Inches(1.57)],
         rows, t, hero_col_idx=1, row_h=Inches(0.62), font_pt=12.5,
+        hero_tint_hex=hero_col,
     )
 
-    add_vbar(slide, rx, ly + Inches(3.18), Inches(1.28), c["accent"], Pt(3.2))
+    add_vbar(slide, rx, ly + Inches(3.18), Inches(1.28), hero_col, Pt(3.2))
     add_text(slide, rx + Inches(0.22), ly + Inches(3.14), rw - Inches(0.22), Inches(1.38),
              "6F-HBC 以垂直撐開換取雙倍容量；\n6Cl-HBC 則較早鎖定於重排平台。",
              "Palatino Linotype", 18.5, c["text_primary"], True, line_spacing=1.32)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Slide 5: Reusable Visual Assets Kit (Copy-Pasteable Glass, Soft-Edges & Table)
+# Slide 5: Reusable Visual Assets Kit (Dark Glass vs. Light Crisp Blocks)
 # ─────────────────────────────────────────────────────────────────────────────
-def build_slide_5_assets_kit(prs, t: dict):
+def build_slide_5_assets_kit(prs, key: str, t: dict):
     c = t["colors"]
     dark = is_dark_hex(c["bg"])
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     add_header(slide, t, f"{t['name_zh']}｜可複製視覺素材庫（直接複製貼上使用）", "05")
 
-    # 1. Top-Left: Frosted Glass Cards over Feathered Orbs
-    add_feathered_orb(slide, Inches(0.35), Inches(1.70), Inches(3.4),
-                      c["primary"], peak_alpha=0.40 if dark else 0.18)
-    add_feathered_orb(slide, Inches(2.35), Inches(2.45), Inches(2.9),
-                      c["accent"], peak_alpha=0.30 if dark else 0.14)
+    if dark:
+        # Dark Atmospheric Kit: Tonal orb + Frosted Glass + Concentric White Figure Plate
+        add_feathered_orb(slide, Inches(0.35), Inches(1.70), Inches(3.6),
+                          c["primary"], peak_alpha=0.34)
+        add_frosted_glass_card(slide, MX, Inches(2.05), Inches(3.65), Inches(2.15),
+                               t, radius_cm=R_CARD_CM, tint_hex=c["primary"], highlight=True)
+        add_text(slide, MX + Inches(0.24), Inches(2.28), Inches(3.15), Inches(0.40),
+                 "毛玻璃主角卡片", "Palatino Linotype", 19, c["text_primary"], True)
+        add_text(slide, MX + Inches(0.24), Inches(2.76), Inches(3.15), Inches(1.10),
+                 "135° 半透明漸層＋單色環境柔光；僅用於深色氛圍頁與主角步驟。",
+                 "Helvetica", 12.5, c["text_secondary"], line_spacing=1.32)
 
-    add_frosted_glass_card(slide, MX, Inches(2.05), Inches(3.65), Inches(2.15),
-                           t, radius_cm=R_CARD_CM, tint_hex=c["primary"])
-    add_text(slide, MX + Inches(0.24), Inches(2.28), Inches(3.15), Inches(0.40),
-             "毛玻璃主卡片素材", "Palatino Linotype", 19, c["text_primary"], True)
-    add_text(slide, MX + Inches(0.24), Inches(2.76), Inches(3.15), Inches(1.10),
-             "135° 半透明漸層 ＋ 1pt 微光細框 ＋ 柔焦陰影；連同後方柔光球一起複製效果最佳。",
-             "Helvetica", 12.5, c["text_secondary"], line_spacing=1.32)
+        # Concentric White Figure Plate specimen (for external raster white paper PNGs)
+        px, py, pw, ph = MX + Inches(3.88), Inches(2.05), Inches(1.90), Inches(2.15)
+        add_rounded_rect(slide, px, py, pw, ph, c["white_figure_plate"],
+                         border_hex=c["border"], border_width=Pt(0.9), radius_cm=R_CARD_CM)
+        add_rounded_rect(slide, px + PAD_CONCENTRIC, py + PAD_CONCENTRIC,
+                         pw - 2 * PAD_CONCENTRIC, ph - 2 * PAD_CONCENTRIC,
+                         "#FFFFFF", border_hex="#D0DAE5", border_width=Pt(0.6), radius_cm=R_INNER_CM)
+        add_text(slide, px + Inches(0.18), py + Inches(0.32), pw - Inches(0.36), Inches(0.55),
+                 "同心白底板", "Palatino Linotype", 16.5, "#14202E", True)
+        add_text(slide, px + Inches(0.18), py + Inches(0.92), pw - Inches(0.36), Inches(1.00),
+                 "貼入外部白底論文圖專用\nR外 = R內 + P", "Helvetica", 11.5, "#445568", line_spacing=1.35)
+    else:
+        # Light Architectural Kit (ZERO dirty colored orbs!): Hero Block + Secondary Tint Block
+        bd = c.get("ink_hairline", c["border"]) if key == "T02_Morandi_Editorial" else None
+        add_rounded_rect(slide, MX, Inches(2.05), Inches(3.65), Inches(2.15),
+                         c["hero_block"], border_hex=bd, border_width=Pt(0.85), radius_cm=R_CARD_CM)
+        add_text(slide, MX + Inches(0.26), Inches(2.30), Inches(3.15), Inches(0.42),
+                 "主角重點色塊卡", "Palatino Linotype", 19, c["hero_block_text"], True)
+        sub_hero_txt = c["hero_block_text"] if key == "T02_Morandi_Editorial" else "#C8D7E6"
+        add_text(slide, MX + Inches(0.26), Inches(2.80), Inches(3.15), Inches(1.10),
+                 "色塊色與文字墨水色分家：乾淨色塊搭高對比文字，整頁僅放 1 張。",
+                 "Helvetica", 12.5, sub_hero_txt, line_spacing=1.35)
 
-    # Secondary accent frosted pill/callout card
-    add_frosted_glass_card(slide, MX + Inches(3.88), Inches(2.05), Inches(1.85), Inches(2.15),
-                           t, radius_cm=R_CARD_CM, tint_hex=c["accent"])
-    add_text(slide, MX + Inches(4.08), Inches(2.32), Inches(1.45), Inches(0.75),
-             "+31%", "Palatino Linotype", 38, c["accent"], True)
-    add_text(slide, MX + Inches(4.08), Inches(3.18), Inches(1.45), Inches(0.75),
-             "關鍵數據\n毛玻璃焦點卡", "Helvetica", 12, c["text_secondary"], line_spacing=1.3)
+        add_rounded_rect(slide, MX + Inches(3.88), Inches(2.05), Inches(1.90), Inches(2.15),
+                         c.get("surface_tint", c["surface"]), border_hex=c["border"],
+                         border_width=Pt(0.75), radius_cm=R_CARD_CM)
+        add_text(slide, MX + Inches(4.08), Inches(2.30), Inches(1.50), Inches(0.70),
+                 "+31%", "Palatino Linotype", 36, c["primary"], True)
+        add_text(slide, MX + Inches(4.08), Inches(3.12), Inches(1.50), Inches(0.80),
+                 "次級柔底塊\n退後承載輔助指標", "Helvetica", 11.5, c["text_secondary"], line_spacing=1.35)
 
-    # 2. Bottom-Left: Feathered Edge Vignette Mask + Native softEdge Shape
+    # Bottom-Left: Feathered Edge Vignette Mask + Sub-Block specimen
     demo_y = Inches(4.58)
     add_rounded_rect(slide, MX, demo_y + Inches(0.08), Inches(3.65), Inches(1.34),
                      c.get("surface_elevated", c.get("surface_tint", c["surface"])),
-                     border_hex=c["primary"], border_width=Pt(1.1), radius_cm=R_CARD_CM)
+                     border_hex=c["border"], border_width=Pt(0.9), radius_cm=R_CARD_CM)
     add_text(slide, MX + Inches(0.20), demo_y + Inches(0.34), Inches(2.05), Inches(0.82),
              "圖片毛邊漸隱遮罩\n右側無縫羽化 →", "Helvetica", 13.5, c["text_primary"], True, line_spacing=1.32)
-    # Movable feathered vignette strip fading smoothly over the right edge of the sample box
     add_feathered_edge_mask(slide, MX + Inches(1.95), demo_y + Inches(0.04),
                             Inches(1.76), Inches(1.42), c["bg"])
     add_text(slide, MX, demo_y + Inches(1.52), Inches(3.68), Inches(0.45),
-             "↑ 複製右側漸隱遮罩蓋在模擬圖／照片邊緣即可消掉硬切邊", "Helvetica", 10.5, c["text_muted"])
+             "↑ 複製右側漸隱遮罩蓋在模擬圖邊緣消掉硬切線", "Helvetica", 10.5, c["text_muted"])
 
-    # Native OOXML <a:softEdge> shape specimen (renders feathered border natively in PowerPoint)
-    soft_box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,
-                                      MX + Inches(3.88), demo_y + Inches(0.10),
-                                      Inches(1.85), Inches(1.30))
-    soft_box.adjustments[0] = 0.18
-    apply_sp_ooxml(
-        soft_box,
-        f'<a:solidFill xmlns:a="{A_NS}"><a:srgbClr val="{c["secondary"].lstrip("#")}"><a:alpha val="45000"/></a:srgbClr></a:solidFill>',
-        f'<a:ln xmlns:a="{A_NS}"><a:noFill/></a:ln>',
-        f'<a:effectLst xmlns:a="{A_NS}"><a:softEdge rad="190500"/></a:effectLst>',
-    )
-    add_text(slide, MX + Inches(3.85), demo_y + Inches(1.48), Inches(1.92), Inches(0.50),
-             "原生柔邊色塊 (softEdge 15pt)", "Helvetica", 10.5, c["text_muted"], False, PP_ALIGN.CENTER)
+    add_rounded_rect(slide, MX + Inches(3.88), demo_y + Inches(0.08), Inches(1.90), Inches(1.34),
+                     c.get("sub_block", c["surface"]), border_hex=c["border"],
+                     border_width=Pt(0.75), radius_cm=R_CARD_CM)
+    add_text(slide, MX + Inches(4.04), demo_y + Inches(0.36), Inches(1.58), Inches(0.80),
+             "中性輔助塊\n(Sub Block)", "Helvetica", 12.5, c["text_primary"], True, PP_ALIGN.CENTER, line_spacing=1.35)
+    add_text(slide, MX + Inches(3.85), demo_y + Inches(1.52), Inches(1.96), Inches(0.45),
+             "背景緩衝／低干擾容器", "Helvetica", 10.5, c["text_muted"], False, PP_ALIGN.CENTER)
 
-    # 3. Right Column: Full Reusable Editorial Comparison Table + Annotation Leader
+    # Right Column: Editorial Comparison Table + Direct Annotation Leader
     rx, rw = Inches(6.72), Inches(5.96)
     add_text(slide, rx, Inches(1.98), rw, Inches(0.34),
-             "高級編輯風三線表（無垂直線 · 主角欄微光 · 寬鬆內距）",
+             "高級編輯風三線表（主角欄與圖表同色 · 零垂直線）",
              "Palatino Linotype", 17.5, c["text_primary"], True)
 
     kit_rows = [
@@ -638,60 +859,72 @@ def build_slide_5_assets_kit(prs, t: dict):
         slide, rx, Inches(2.42), rw,
         [Inches(1.36), Inches(1.66), Inches(1.47), Inches(1.47)],
         kit_rows, t, hero_col_idx=1, row_h=Inches(0.56), font_pt=12.0,
+        hero_tint_hex=t["data_palette"][0],
     )
 
-    # Minimalist scientific figure callout / annotation badge specimen at bottom-right
     cy = Inches(5.68)
+    leader_col = t["data_palette"][0]
     dot = slide.shapes.add_shape(MSO_SHAPE.OVAL, rx + Inches(0.10), cy + Inches(0.22), Inches(0.16), Inches(0.16))
     dot.fill.solid()
-    dot.fill.fore_color.rgb = hex_to_rgb(c["accent"])
+    dot.fill.fore_color.rgb = hex_to_rgb(leader_col)
     dot.line.fill.background()
-    add_rule(slide, rx + Inches(0.26), cy + Inches(0.295), Inches(0.95), c["accent"], Pt(1.4))
-    add_frosted_glass_card(slide, rx + Inches(1.22), cy, Inches(4.74), Inches(0.76),
-                           t, radius_cm=0.18, tint_hex=c["accent"])
+    add_rule(slide, rx + Inches(0.26), cy + Inches(0.295), Inches(0.95), leader_col, Pt(1.4))
+    add_rounded_rect(slide, rx + Inches(1.22), cy, Inches(4.74), Inches(0.76),
+                     c["surface"], border_hex=c["border"], border_width=Pt(0.8), radius_cm=0.18)
     add_text(slide, rx + Inches(1.42), cy + Inches(0.18), Inches(4.35), Inches(0.42),
-             "圖表轉折點標註組（複製圓點＋引線＋毛玻璃標籤指認關鍵特徵）",
+             "圖表轉折點標註組（複製圓點＋引線直指關鍵特徵）",
              "Helvetica", 12.5, c["text_primary"], True)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Slide 6: 60-30-10 / 80-15-5 Color Proportion & Swatch Reference
+# Slide 6: True 60-30-10 Proportion & Art-Directed Pairing Formula Reference
 # ─────────────────────────────────────────────────────────────────────────────
-def build_slide_6_palette_guide(prs, t: dict):
+def build_slide_6_palette_guide(prs, key: str, t: dict):
     c = t["colors"]
     dp = t["data_palette"]
-    dark = is_dark_hex(c["bg"])
+    base_muted = t.get("baseline_muted", "#9AA5B1")
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_header(slide, t, f"{t['name_zh']}｜面積比例與 OKLCH 色票參考", "06")
+    add_header(slide, t, f"{t['name_zh']}｜選色想法、真實 60-30-10 與色塊／文字分工", "06")
 
-    bar_y, bar_h = Inches(1.95), Inches(0.56)
-    w80, w15, w05 = CONTENT_W * 0.78, CONTENT_W * 0.16, CONTENT_W * 0.06
+    # Show Pairing Formula explicitly
+    add_text(slide, MX, Inches(1.66), CONTENT_W, Inches(0.36),
+             f"選色公式：{t['pairing_formula']}",
+             "Helvetica", 13.5, c["primary"], True)
+
+    # True 60-30-10 proportion bar: 60% bg, 30% neutral/tonal surface, 10% hero block/focus
+    bar_y, bar_h = Inches(2.14), Inches(0.56)
+    w60, w30, w10 = CONTENT_W * 0.62, CONTENT_W * 0.27, CONTENT_W * 0.11
     sw_border = c["border"]
 
-    add_rounded_rect(slide, MX, bar_y, w80 - Inches(0.08), bar_h, c["bg"],
+    add_rounded_rect(slide, MX, bar_y, w60 - Inches(0.08), bar_h, c["bg"],
                      border_hex=sw_border, border_width=Pt(1.0), radius_cm=0.20)
-    add_text(slide, MX + Inches(0.18), bar_y + Inches(0.14), w80 - Inches(0.4), Inches(0.30),
-             f"60–80% 中性底  {c['bg']}", "Helvetica", 13, c["text_secondary"], True)
+    add_text(slide, MX + Inches(0.18), bar_y + Inches(0.14), w60 - Inches(0.4), Inches(0.30),
+             f"60–75%  底色畫布  {c['bg']}", "Helvetica", 12.5, c["text_secondary"], True)
 
-    add_rounded_rect(slide, MX + w80, bar_y, w15 - Inches(0.08), bar_h, c["primary"], radius_cm=0.20)
-    add_text(slide, MX + w80, bar_y + Inches(0.14), w15 - Inches(0.08), Inches(0.30),
-             f"15–30%  {c['primary']}", "Helvetica", 11.5,
-             "#0D1520" if dark else "#FFFFFF", True, PP_ALIGN.CENTER)
+    struct_hex = c.get("surface_tint", c["surface"])
+    add_rounded_rect(slide, MX + w60, bar_y, w30 - Inches(0.08), bar_h, struct_hex,
+                     border_hex=sw_border, border_width=Pt(1.0), radius_cm=0.20)
+    add_text(slide, MX + w60, bar_y + Inches(0.14), w30 - Inches(0.08), Inches(0.30),
+             f"20–30%  結構底塊  {struct_hex}", "Helvetica", 11.5, c["text_primary"], True, PP_ALIGN.CENTER)
 
-    add_rounded_rect(slide, MX + w80 + w15, bar_y, w05, bar_h, c["accent"], radius_cm=0.20)
-    add_text(slide, MX + w80 + w15, bar_y + Inches(0.14), w05, Inches(0.30),
-             "5–10%", "Helvetica", 11, "#0D1520" if dark else "#FFFFFF", True, PP_ALIGN.CENTER)
+    add_rounded_rect(slide, MX + w60 + w30, bar_y, w10, bar_h, c["hero_block"],
+                     border_hex=sw_border, border_width=Pt(0.8), radius_cm=0.20)
+    add_text(slide, MX + w60 + w30, bar_y + Inches(0.14), w10, Inches(0.30),
+             "≤10%", "Helvetica", 11.5, c["hero_block_text"], True, PP_ALIGN.CENTER)
 
-    roles = [("bg", "背景"), ("surface", "卡片")]
-    if "surface_elevated" in c:
-        roles.append(("surface_elevated", "浮起層"))
-    if "surface_tint" in c:
-        roles.append(("surface_tint", "柔底塊"))
-    roles += [
-        ("border", "細線"), ("text_primary", "主字"), ("text_secondary", "次字"),
-        ("primary", "主色"), ("secondary", "輔色"), ("accent", "強調"),
+    # Swatch row: clearly separated Surface/Blocks vs Ink vs Focal
+    roles = [
+        ("bg", "底色"),
+        ("surface", "卡片"),
+        ("surface_elevated" if "surface_elevated" in c else "surface_tint", "次色塊"),
+        ("hero_block", "主角色塊"),
+        ("border", "細線"),
+        ("text_primary", "主文字"),
+        ("text_secondary", "次文字"),
+        ("primary", "主錨點"),
+        ("accent", "高光/焦點"),
     ]
-    sw_y, sw_w, sw_h, sw_gap = Inches(2.96), Inches(1.08), Inches(0.92), Inches(0.135)
+    sw_y, sw_w, sw_h, sw_gap = Inches(3.04), Inches(1.20), Inches(0.92), Inches(0.15)
     for i, (rk, rzh) in enumerate(roles):
         x = MX + i * (sw_w + sw_gap)
         add_rounded_rect(slide, x, sw_y, sw_w, sw_h, c[rk],
@@ -699,20 +932,29 @@ def build_slide_6_palette_guide(prs, t: dict):
         add_text(slide, x, sw_y + sw_h + Inches(0.08), sw_w, Inches(0.55),
                  f"{rzh}\n{c[rk]}", "Helvetica", 10, c["text_primary"], False, PP_ALIGN.CENTER)
 
-    bot_y = Inches(5.05)
-    add_rule(slide, MX, bot_y - Inches(0.20), CONTENT_W, c["border"], Pt(0.75))
-    for j, dhex in enumerate(dp):
-        dx = MX + j * Inches(0.94)
-        add_rounded_rect(slide, dx, bot_y + Inches(0.15), Inches(0.72), Inches(0.72),
+    bot_y = Inches(5.06)
+    add_rule(slide, MX, bot_y - Inches(0.18), CONTENT_W, c["border"], Pt(0.75))
+    chart_swatches = [
+        (dp[0], "圖表主角"),
+        (dp[1], "雙主角對決"),
+        (base_muted, "基準虛線"),
+        (dp[2], "第3組"),
+        (dp[3], "第4組"),
+    ]
+    for j, (dhex, dlbl) in enumerate(chart_swatches):
+        dx = MX + j * Inches(1.12)
+        add_rounded_rect(slide, dx, bot_y + Inches(0.10), Inches(0.76), Inches(0.76),
                          dhex, border_hex=sw_border, border_width=Pt(0.6), radius_cm=0.95)
-        add_text(slide, dx - Inches(0.04), bot_y + Inches(0.94), Inches(0.80), Inches(0.28),
-                 dhex, "Helvetica", 9.5, c["text_muted"], False, PP_ALIGN.CENTER)
+        add_text(slide, dx - Inches(0.10), bot_y + Inches(0.92), Inches(0.96), Inches(0.46),
+                 f"{dlbl}\n{dhex}", "Helvetica", 9.2, c["text_muted"], False, PP_ALIGN.CENTER)
 
-    add_text(slide, Inches(6.85), bot_y + Inches(0.10), Inches(5.8), Inches(0.45),
-             "Palatino Linotype  +  PingFang TC", "Palatino Linotype", 22, c["text_primary"], True)
-    add_text(slide, Inches(6.85), bot_y + Inches(0.66), Inches(5.8), Inches(0.60),
-             f"Helvetica + PingFang TC\n適用：{'、'.join(t['recommended_pages'])}",
-             "Helvetica", 12.5, c["text_muted"], line_spacing=1.35)
+    sibling = t.get("sibling_theme")
+    sib_note = f"同色系深淺呼吸配對：{sibling}" if sibling else "單一母色系鎖定（不跨色系混搭）"
+    add_text(slide, Inches(6.65), bot_y + Inches(0.08), Inches(6.0), Inches(0.42),
+             "Palatino Linotype  +  PingFang TC", "Palatino Linotype", 21, c["text_primary"], True)
+    add_text(slide, Inches(6.65), bot_y + Inches(0.56), Inches(6.0), Inches(0.86),
+             f"{sib_note}\n適用：{'、'.join(t['recommended_pages'][:4])}",
+             "Helvetica", 12.2, c["text_secondary"], line_spacing=1.40)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -736,6 +978,7 @@ def _t06_hud_header(slide, t: dict, hud_tag: str, title: str, page_num: str):
 
 def build_t06_deck(prs, t: dict):
     c = t["colors"]
+    base_muted = t.get("baseline_muted", "#525B68")
 
     # ── Slide 1: SpaceX Dark Mode Focus Cover ──
     s1 = prs.slides.add_slide(prs.slide_layouts[6])
@@ -772,7 +1015,6 @@ def build_t06_deck(prs, t: dict):
     g = Inches(0.22)
     y0 = Inches(1.88)
 
-    # Hero large tile (left, 5.2 x 4.88 in) with subtle depth glow
     hw, hh = Inches(5.25), Inches(4.88)
     add_rounded_rect(s2, MX, y0, hw, hh, c["surface"], border_hex=c["primary"],
                      border_width=Pt(1.0), radius_cm=R_CARD_CM)
@@ -788,7 +1030,6 @@ def build_t06_deck(prs, t: dict):
              "μ = -0.18 eV · 1,000 GCMC loops\n6Cl-HBC plateau = ~110 mAh g⁻¹",
              MONO, 11.5, c["text_secondary"], line_spacing=1.35)
 
-    # Right Bento 2x2 asymmetric tiles
     rx = MX + hw + g
     rw_total = CONTENT_W - hw - g
     top_h = Inches(2.33)
@@ -855,7 +1096,7 @@ def build_t06_deck(prs, t: dict):
         add_text(s3, rx3 + Inches(0.30), y + Inches(1.12), rw3 - Inches(0.60), Inches(0.34),
                  spec, MONO, 11.5, c["text_secondary"])
 
-    # ── Slide 4: Direct-Narrative Dark Chart (No box, no gray bg, hero lit) ──
+    # ── Slide 4: Direct-Narrative Dark Chart (Seamless transparent plot + single hero lit) ──
     s4 = prs.slides.add_slide(prs.slide_layouts[6])
     _t06_hud_header(
         s4, t,
@@ -872,6 +1113,7 @@ def build_t06_deck(prs, t: dict):
 
     cf = s4.shapes.add_chart(XL_CHART_TYPE.LINE, lx, ly, lw, lh, chart_data)
     ch = cf.chart
+    style_transparent_chart(ch, c["border"], c["border"])
     ch.has_legend = True
     ch.legend.position = XL_LEGEND_POSITION.TOP
     ch.legend.include_in_layout = False
@@ -881,8 +1123,8 @@ def build_t06_deck(prs, t: dict):
 
     for s_idx, (col, w, dash) in enumerate([
         (c["primary"], Pt(3.5), None),
-        ("#6B7280", Pt(2.0), None),
-        ("#353B45", Pt(1.4), MSO_LINE_DASH_STYLE.DASH),
+        ("#94A3B8", Pt(2.1), None),
+        (base_muted, Pt(1.4), MSO_LINE_DASH_STYLE.DASH),
     ]):
         ser = ch.plots[0].series[s_idx]
         ser.format.line.color.rgb = hex_to_rgb(col)
@@ -906,10 +1148,11 @@ def build_t06_deck(prs, t: dict):
             ("Recovery", "+1.8%", "+13.3% XY"),
         ],
         t, hero_col_idx=1, row_h=Inches(0.58), font_pt=12.5,
+        hero_tint_hex=c["primary"],
     )
     add_vbar(s4, rx4, ly + Inches(3.25), Inches(1.20), c["primary"], Pt(3.0))
     add_text(s4, rx4 + Inches(0.22), ly + Inches(3.22), rw4 - Inches(0.22), Inches(1.28),
-             "次要曲線壓暗灰，\n只點亮唯一主角數據。",
+             "次要曲線退回冷銀灰，\n只點亮唯一主角數據。",
              SANS, 19, c["text_primary"], True, line_spacing=1.32)
 
     # ── Slide 5: Reusable Hardcore Tech Assets Kit ──
@@ -921,7 +1164,6 @@ def build_t06_deck(prs, t: dict):
         "05",
     )
     ay = Inches(1.92)
-    # Bento copyable tile + subtle glow
     add_feathered_orb(s5, MX + Inches(0.2), ay + Inches(0.1), Inches(2.8), c["primary"], peak_alpha=0.18)
     add_rounded_rect(s5, MX, ay, Inches(3.75), Inches(2.25), c["surface"],
                      border_hex=c["primary"], border_width=Pt(1.0), radius_cm=R_CARD_CM)
@@ -932,7 +1174,6 @@ def build_t06_deck(prs, t: dict):
     add_text(s5, MX + Inches(0.24), ay + Inches(1.62), Inches(3.2), Inches(0.32),
              "Throughput speedup vs. baseline", MONO, 11, c["text_secondary"])
 
-    # Frosted dark card
     add_frosted_glass_card(s5, MX + Inches(4.05), ay, Inches(3.75), Inches(2.25), t, radius_cm=R_CARD_CM)
     add_text(s5, MX + Inches(4.29), ay + Inches(0.24), Inches(3.2), Inches(0.28),
              "FROSTED GLASS MODULE", MONO, 10, c["primary"], True)
@@ -940,7 +1181,6 @@ def build_t06_deck(prs, t: dict):
              "135° 半透明漸層＋1px 微亮邊\n適合疊在 3D 模型或微光暈之上",
              SANS, 14, c["text_secondary"], line_spacing=1.40)
 
-    # SpaceX HUD callout bar
     hx = MX + Inches(8.10)
     add_rule(s5, hx, ay + Inches(0.15), Inches(3.93), c["primary"], Pt(1.5))
     add_text(s5, hx, ay + Inches(0.32), Inches(3.93), Inches(0.28),
@@ -950,7 +1190,6 @@ def build_t06_deck(prs, t: dict):
              MONO, 12.5, c["text_primary"], line_spacing=1.45)
     add_rule(s5, hx, ay + Inches(1.70), Inches(3.93), c["border"], Pt(0.75))
 
-    # Bottom: Editorial dark spec table + feathered orb copyable asset
     by = Inches(4.55)
     add_editorial_table(
         s5, MX, by, Inches(7.1),
@@ -961,6 +1200,7 @@ def build_t06_deck(prs, t: dict):
             ("Memory BW", "3.2 TB/s", "1.6 TB/s"),
         ],
         t, hero_col_idx=1, row_h=Inches(0.56), font_pt=12.5,
+        hero_tint_hex=c["primary"],
     )
     add_feathered_orb(s5, Inches(8.6), by - Inches(0.15), Inches(2.3), c["primary"], peak_alpha=0.22)
     add_text(s5, Inches(8.15), by + Inches(1.85), Inches(4.5), Inches(0.32),
@@ -984,31 +1224,30 @@ def build_t06_deck(prs, t: dict):
     add_rounded_rect(s6, MX + w70, bar_y, w20 - Inches(0.08), bar_h, c["surface"],
                      border_hex=c["border"], border_width=Pt(1.0), radius_cm=0.20)
     add_text(s6, MX + w70, bar_y + Inches(0.14), w20 - Inches(0.08), Inches(0.30),
-             "20%  #14161A", MONO, 11.5, c["text_primary"], True, PP_ALIGN.CENTER)
+             "20%  #14171C", MONO, 11.5, c["text_primary"], True, PP_ALIGN.CENTER)
 
     add_rounded_rect(s6, MX + w70 + w20, bar_y, w10, bar_h, c["primary"], radius_cm=0.20)
     add_text(s6, MX + w70 + w20, bar_y + Inches(0.14), w10, Inches(0.30),
              "10%", MONO, 11.5, "#0B0D10", True, PP_ALIGN.CENTER)
 
-    # 3 single-accent swap options (use ONLY ONE per deck!)
     sy = Inches(3.05)
     add_text(s6, MX, sy, CONTENT_W, Inches(0.28),
-             "SINGLE-ACCENT OPTIONS（整份簡報只挑其中一個高明度亮色，絕不混用）",
+             "SINGLE-ACCENT OPTIONS（整份簡報只挑其中一個高明度亮色，絕不混用成電競風）",
              MONO, 11, c["text_muted"], True)
     swaps = [
         ("#00D2FF", "TECH CYAN  //  科技藍（本範本預設）", "適用：AI / 模擬 / 系統架構 / 計算材料"),
-        ("#76B900", "COMPUTE GREEN  //  NVIDIA 運算綠", "適用：GPU / 效能倍數 / 硬體晶片發表"),
+        ("#76B900", "COMPUTE GREEN  //  運算綠", "適用：GPU / 效能倍數 / 硬體晶片發表"),
         ("#FF5500", "AEROSPACE ORANGE  //  航太推進橘", "適用：熱流 / 機構工程 / 航太與物理突破"),
     ]
     sw_w = Inches(3.82)
-    for idx, (hx, name, use) in enumerate(swaps):
+    for idx, (hx_col, name, use) in enumerate(swaps):
         x = MX + idx * (sw_w + Inches(0.28))
         y = sy + Inches(0.42)
         add_rounded_rect(s6, x, y, sw_w, Inches(1.48), c["surface"],
-                         border_hex=hx if idx == 0 else c["border"], border_width=Pt(1.0), radius_cm=R_CARD_CM)
-        add_rounded_rect(s6, x + Inches(0.24), y + Inches(0.24), Inches(0.55), Inches(0.55), hx, radius_cm=0.18)
+                         border_hex=hx_col if idx == 0 else c["border"], border_width=Pt(1.0), radius_cm=R_CARD_CM)
+        add_rounded_rect(s6, x + Inches(0.24), y + Inches(0.24), Inches(0.55), Inches(0.55), hx_col, radius_cm=0.18)
         add_text(s6, x + Inches(0.95), y + Inches(0.24), sw_w - Inches(1.15), Inches(0.28),
-                 hx, MONO, 15, hx, True)
+                 hx_col, MONO, 15, hx_col, True)
         add_text(s6, x + Inches(0.95), y + Inches(0.56), sw_w - Inches(1.15), Inches(0.28),
                  name, SANS, 11.5, c["text_primary"], True)
         add_text(s6, x + Inches(0.24), y + Inches(1.02), sw_w - Inches(0.48), Inches(0.32),
@@ -1038,12 +1277,12 @@ def main():
         if key == "T06_Hardcore_Tech":
             build_t06_deck(prs, t)
         else:
-            build_slide_1_cover(prs, t)
-            build_slide_2_focal_statement(prs, t)
-            build_slide_3_asymmetric_workflow(prs, t)
-            build_slide_4_data_hero(prs, t)
-            build_slide_5_assets_kit(prs, t)
-            build_slide_6_palette_guide(prs, t)
+            build_slide_1_cover(prs, key, t)
+            build_slide_2_focal_statement(prs, key, t)
+            build_slide_3_asymmetric_workflow(prs, key, t)
+            build_slide_4_data_hero(prs, key, t)
+            build_slide_5_assets_kit(prs, key, t)
+            build_slide_6_palette_guide(prs, key, t)
 
         out_path = OUT_DIR / fname
         prs.save(str(out_path))

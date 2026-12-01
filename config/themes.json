@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.2.0",
-  "status": "candidate",
+  "schema_version": "0.3.0",
+  "status": "calibrated_art_directed",
   "canvas": {
     "aspect_ratio": "16:9",
     "width_in": 13.333,
@@ -20,6 +20,10 @@
       "latin_fallback": ["Helvetica Neue", "Arial"],
       "cjk": "PingFang TC",
       "cjk_fallback": ["Noto Sans TC", "Microsoft JhengHei"]
+    },
+    "monospace": {
+      "latin": "Menlo",
+      "latin_fallback": ["JetBrains Mono", "IBM Plex Mono", "Consolas"]
     }
   },
   "corner_radius_cm": {
@@ -29,15 +33,17 @@
     "rule": "Fixed physical radius per slide (default 0.30 cm for cards/images). When outer frame wraps an inner image with padding P, R_outer = R_inner + P."
   },
   "color_methodology": {
-    "color_space": "OKLCH perceptual calibration + WCAG AA contrast verification",
+    "color_space": "OKLCH perceptual calibration + multi-surface WCAG AA (>=4.5:1) verification",
     "area_proportion": {
-      "structured_slides": "60% neutral base / 30% structural surface & headings / <=10% accent",
-      "high_whitespace_slides": "80% neutral base / 15% structural hierarchy / <=5% accent"
+      "structured_slides": "60% base canvas / 30% neutral or tonal structural blocks & ink / <=10% hero chromatic focus",
+      "high_whitespace_slides": "80% base canvas / 15% structural ink & hairlines / <=5% hero chromatic focus"
     },
-    "craft_rules": [
-      "Tinted Neutrals: never pure #808080 gray or #000000-on-#FFFFFF; tint neutrals toward theme hue (Slate, Stone, Sage).",
-      "Hue Shifting: shift lighter steps slightly warmer and darker steps slightly cooler to prevent muddy ramps.",
-      "Radix 12-Step Semantic Mapping: Steps 1-2 bg/surface, 3-5 tint/elevated, 6-8 border, 9-10 primary/accent, 11-12 secondary/primary text."
+    "art_direction_rules": [
+      "1. Block Colors vs. Ink Colors Separation: Keep airy pastels and warm editorial hues clean as BLOCK FILLS (hero_block / surface_tint) with crisp dark/light ink on top; never muddy a color with black just to use it as small body text.",
+      "2. No Traffic-Light Triads: Never place 3 unrelated chromatic hues at equal weight on one slide. Use tonal depth (same hue family) or ONE intentional warm-cool / light-dark block contrast.",
+      "3. One Color Soul per Deck: Lock 1 master theme per presentation. If mixing dark cover/section slides with light data slides, ONLY pair matched siblings (e.g., T01 <-> T04).",
+      "4. Chart-to-Layout Harmony: Chart Hero series MUST match the slide's hero hue; introduce a 2nd chromatic color ONLY when comparing two equal protagonists; push baselines to muted dashed gray.",
+      "5. Light Slides Stay Crisp: Reserve feathered glow orbs for dark atmospheric slides (T01/T05/T06); light slides (T02/T03/T04) rely on clean paper/mist blocks and hairline borders, never smeared colored blurs."
     ]
   },
   "scientific_palettes": {
@@ -48,9 +54,9 @@
       "muted_baseline": "#9AA5B1"
     },
     "okabe_ito_dark_safe": {
-      "description": "High-OKLCH-lightness priority order (L >= 0.62) for dark backgrounds (#0D1520 / #0C1A24).",
-      "colors": ["#56B4E9", "#E69F00", "#009E73", "#CC79A7", "#F0E442", "#D55E00"],
-      "muted_baseline": "#64788C"
+      "description": "High-OKLCH-lightness priority order (L >= 0.62) for dark backgrounds.",
+      "colors": ["#7EB2DD", "#E69F00", "#88BFC0", "#CC79A7", "#EFE6CC", "#D55E00"],
+      "muted_baseline": "#5E7288"
     },
     "paul_tol_muted": ["#332288", "#88CCEE", "#44AA99", "#117733", "#999933", "#DDCC77", "#CC6677", "#882255", "#AA4499"],
     "continuous_colormaps": {
@@ -61,179 +67,168 @@
   },
   "themes": {
     "T01_Cold_Dark_Tech": {
+      "case_id": "Case_B_Dark",
       "name_zh": "冷冽深色科技風",
-      "name_en": "Cold Dark Tech",
-      "inspiration": "Tailwind Slate / Radix Dark + Okabe-Ito Dark-Safe",
-      "priority": "primary_requested",
-      "recommended_pages": ["封面頁", "章節分隔", "技術架構流程", "HPC/AI 與系統展示", "求職面試核心頁"],
+      "name_en": "Midnight Steel-Ice Tech",
+      "pairing_formula": "同色系深淺光影：午夜深墨藍底 × 煙燻毛玻璃 × 清冽冰川鋼藍（零雜色干擾）",
+      "inspiration": "Pauline Stein Dark Keynote — Midnight Ink + Misty Steel-Ice Tonal Ramp",
+      "sibling_theme": "T04_Engineering_Slate",
+      "recommended_pages": ["科技／AI 簡報封面", "章節過場", "系統與模擬架構", "暗場演講主軸頁", "與 T04 搭配之深色呼吸頁"],
       "colors": {
-        "bg": "#0D1520",
-        "surface": "#152232",
-        "surface_elevated": "#1C2D42",
-        "border": "#2A415D",
-        "text_primary": "#F1F6FA",
-        "text_secondary": "#A9BDD1",
-        "text_muted": "#859DB5",
-        "primary": "#56B4E9",
-        "secondary": "#3DD1C2",
-        "accent": "#F0B45A",
-        "white_figure_plate": "#F4F7FA"
+        "bg": "#0B121C",
+        "surface": "#121E2D",
+        "surface_elevated": "#1A2B40",
+        "hero_block": "#243B56",
+        "hero_block_text": "#F4F7FB",
+        "sub_block": "#162436",
+        "border": "#2B4058",
+        "text_primary": "#F4F7FB",
+        "text_secondary": "#A8BCD2",
+        "text_muted": "#829BB6",
+        "primary": "#7EB2DD",
+        "secondary": "#9BC3E6",
+        "accent": "#C8E1F7",
+        "white_figure_plate": "#EFF3F8"
       },
-      "data_palette": ["#56B4E9", "#E69F00", "#3DD1C2", "#CC79A7", "#F0E442", "#D55E00"],
-      "wcag_verified_on_bg": {
-        "text_primary": 16.85,
-        "text_secondary": 9.51,
-        "text_muted": 6.54,
-        "primary": 7.95,
-        "secondary": 9.69,
-        "accent": 9.94
-      }
+      "data_palette": ["#7EB2DD", "#E6A145", "#5EC4B6", "#CC79A7", "#C8E1F7", "#D55E00"],
+      "baseline_muted": "#55697E"
     },
     "T02_Morandi_Editorial": {
+      "case_id": "Case_A_Editorial",
       "name_zh": "清新文青莫蘭迪風",
-      "name_en": "Fresh Morandi Editorial",
-      "inspiration": "Sanzo Wada / Warm Stone Tinted Neutrals (OKLCH L≈0.50-0.53 matched)",
-      "priority": "primary_requested",
-      "recommended_pages": ["研究動機與敘事", "個人介紹與特質", "概念比較", "研究反思與結語", "人文/設計感主題頁"],
+      "name_en": "Sage & Terracotta Editorial",
+      "pairing_formula": "冷暖色塊互襯：奶油燕麥與清透鼠尾草薄荷色塊 × 溫潤焦糖赤陶主角塊 ＋ 濃縮咖啡深黑字",
+      "inspiration": "Anthropic / Sanzo Wada Editorial — Clean Pastel Sage Mint + Warm Terracotta Block + Crisp Espresso Ink",
+      "sibling_theme": null,
+      "recommended_pages": ["研究動機與故事線", "個人特質與面試自我介紹", "新創／產品概念提案", "跨領域科普分享", "反思與結語"],
       "colors": {
-        "bg": "#F4F1EC",
-        "surface": "#FCFBF8",
-        "surface_tint": "#E8E4DC",
-        "border": "#D4CFC4",
-        "text_primary": "#2D332F",
-        "text_secondary": "#565F58",
-        "text_muted": "#646E66",
-        "primary": "#4F695E",
-        "secondary": "#536A7A",
-        "accent": "#9B563F",
-        "white_figure_plate": "#FCFBF8"
+        "bg": "#F4F1EA",
+        "surface": "#FCFBF7",
+        "surface_tint": "#DCE6E0",
+        "hero_block": "#D28560",
+        "hero_block_text": "#1E1B18",
+        "sub_block": "#E2E1EC",
+        "border": "#C9C4B8",
+        "ink_hairline": "#2B2723",
+        "text_primary": "#1E1B18",
+        "text_secondary": "#49443E",
+        "text_muted": "#5C564F",
+        "primary": "#3D5A52",
+        "secondary": "#4A665E",
+        "accent": "#A14A28",
+        "white_figure_plate": "#FCFBF7"
       },
-      "data_palette": ["#4D748B", "#9B563F", "#4F695E", "#B68945", "#7B6785", "#5F6B73"],
-      "wcag_verified_on_bg": {
-        "text_primary": 11.46,
-        "text_secondary": 5.87,
-        "text_muted": 4.70,
-        "primary": 5.30,
-        "secondary": 5.02,
-        "accent": 4.91
-      }
+      "data_palette": ["#B85630", "#3D665C", "#5B6B82", "#C48B3F", "#846A8A", "#7A746B"],
+      "baseline_muted": "#9C968C"
     },
     "T03_Swiss_Academic": {
+      "case_id": "Case_D_Academic",
       "name_zh": "學術極簡純白風",
-      "name_en": "Swiss Academic",
-      "inspiration": "Swiss Grid + Okabe-Ito Light-Safe Standard",
-      "priority": "light_scientific_core",
-      "recommended_pages": ["論文圖表結果頁", "多圖對比", "公式推導", "附錄數據集", "高資訊密度學術報告"],
+      "name_en": "Swiss Academic Pure",
+      "pairing_formula": "版面退讓法：零補丁純白紙感 × 單一學院深海藍錨點，將鮮明冷暖對決色 100% 留給實驗數據曲線",
+      "inspiration": "Swiss Typographic Grid + Nature Methods Okabe-Ito Dual-Protagonist Data Focus",
+      "sibling_theme": "T01_Cold_Dark_Tech",
+      "recommended_pages": ["碩博口試與研討會主體", "大量白底期刊圖結果頁", "公式與理論推導", "多組機制權衡對照", "明亮會議室投影"],
       "colors": {
         "bg": "#FFFFFF",
         "surface": "#F6F8FA",
-        "surface_tint": "#EBF1F6",
+        "surface_tint": "#EDF1F6",
+        "hero_block": "#163A5F",
+        "hero_block_text": "#FFFFFF",
+        "sub_block": "#EEF3F8",
         "border": "#D0DAE5",
-        "text_primary": "#162333",
-        "text_secondary": "#4A5C70",
-        "text_muted": "#5B6D80",
-        "primary": "#1D4A75",
-        "secondary": "#0072B2",
-        "accent": "#D55E00",
+        "text_primary": "#14202E",
+        "text_secondary": "#445568",
+        "text_muted": "#56687A",
+        "primary": "#163A5F",
+        "secondary": "#00669E",
+        "accent": "#B34116",
         "white_figure_plate": "#FFFFFF"
       },
       "data_palette": ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#CC79A7", "#56B4E9"],
-      "wcag_verified_on_bg": {
-        "text_primary": 15.88,
-        "text_secondary": 6.87,
-        "text_muted": 5.32,
-        "primary": 9.18,
-        "secondary": 5.19,
-        "accent": 3.87
-      }
+      "baseline_muted": "#9AA5B1"
     },
     "T04_Engineering_Slate": {
+      "case_id": "Case_B_Light",
       "name_zh": "工程結構冷灰風",
-      "name_en": "Structured Engineering",
-      "inspiration": "Radix Slate / Cyan 12-Step Semantic Scale",
-      "priority": "engineering_core",
-      "recommended_pages": ["CAE/熱流技術評估", "實驗參數表格", "雙欄優劣分析", "研發面試連結頁"],
+      "name_en": "Ice-Mist & Charcoal Engineering",
+      "pairing_formula": "同色系極限明暗對撞：冰霧灰白底 × 純白資訊卡 × 唯一午夜炭黑重點卡（無生鏽暗濁色）",
+      "inspiration": "Pauline Stein Light Bento — Ice-Mist #EAEEF4 + Crisp White Cards + Deep Charcoal Anchor Block",
+      "sibling_theme": "T01_Cold_Dark_Tech",
+      "recommended_pages": ["CAE／熱流／半導體工程彙報", "系統規格與參數對照", "研發面試技術拆解", "與 T01 搭配之淺底內容頁"],
       "colors": {
-        "bg": "#F1F4F6",
+        "bg": "#EAEEF4",
         "surface": "#FFFFFF",
-        "surface_tint": "#E3E9EE",
-        "border": "#C8D3DC",
-        "text_primary": "#1C2E38",
-        "text_secondary": "#485D69",
-        "text_muted": "#586D78",
-        "primary": "#244C5A",
-        "secondary": "#2F6D75",
-        "accent": "#9A5F16",
+        "surface_tint": "#DCE3EE",
+        "hero_block": "#0E1622",
+        "hero_block_text": "#F4F7FB",
+        "sub_block": "#E1E8F2",
+        "border": "#C6D1DF",
+        "text_primary": "#0F1722",
+        "text_secondary": "#3F4E60",
+        "text_muted": "#526275",
+        "primary": "#244E73",
+        "secondary": "#38678F",
+        "accent": "#1B3F60",
         "white_figure_plate": "#FFFFFF"
       },
-      "data_palette": ["#244C5A", "#D55E00", "#2F6D75", "#0072B2", "#9A5F16", "#7A5195"],
-      "wcag_verified_on_bg": {
-        "text_primary": 12.70,
-        "text_secondary": 6.24,
-        "text_muted": 4.91,
-        "primary": 8.43,
-        "secondary": 5.33,
-        "accent": 4.73
-      }
+      "data_palette": ["#244E73", "#C85220", "#2A8578", "#6B5B95", "#D9822B", "#4F6378"],
+      "baseline_muted": "#94A3B4"
     },
     "T05_Glassmorphic_Teal": {
+      "case_id": "Case_C_Atmospheric",
       "name_zh": "深海毛玻璃風",
-      "name_en": "Glassmorphic Dark Teal",
-      "inspiration": "Editorial Dark Teal + OKLCH Lightness-Matched Cyan Ramp (L≈0.71-0.77)",
-      "priority": "primary_requested",
-      "recommended_pages": ["品牌形象封面", "產品願景與價值主張", "編號步驟流程", "大數字亮點展示", "結尾致謝與 CTA"],
+      "name_en": "Misty Pine-Teal & Champagne",
+      "pairing_formula": "自然暗調微光法：深邃墨松青底 × 冰川薄霧青毛玻璃 × 發光奶油香檳白提亮（取代俗氣正黃）",
+      "inspiration": "BLXR Editorial Luxury — Abyssal Pine-Teal + Misty Seafoam + Luminous Champagne Cream",
+      "sibling_theme": "T03_Swiss_Academic",
+      "recommended_pages": ["前沿能源／電池／材料科學主視覺", "品牌願景開場", "高質感毛玻璃步驟頁", "大型演講廳主題報告"],
       "colors": {
-        "bg": "#0C1A24",
-        "surface": "#132736",
-        "surface_elevated": "#1A3348",
-        "border": "#2B4A5E",
-        "text_primary": "#EDF3F7",
-        "text_secondary": "#A8C4D4",
-        "text_muted": "#7B9AAE",
-        "primary": "#5EC4D4",
-        "secondary": "#5CB0CA",
-        "accent": "#E8C97A",
-        "white_figure_plate": "#F0F4F7"
+        "bg": "#0D1E23",
+        "surface": "#152D34",
+        "surface_elevated": "#1C3A42",
+        "hero_block": "#2B5660",
+        "hero_block_text": "#F4F6F1",
+        "sub_block": "#18333B",
+        "border": "#335963",
+        "text_primary": "#F4F6F1",
+        "text_secondary": "#B2C8C9",
+        "text_muted": "#8FACAF",
+        "primary": "#88BFC0",
+        "secondary": "#A7D0CF",
+        "accent": "#EFE6CC",
+        "white_figure_plate": "#EFF4F4"
       },
-      "data_palette": ["#5EC4D4", "#E8C97A", "#5CB0CA", "#CC79A7", "#009E73", "#E69F00"],
-      "wcag_verified_on_bg": {
-        "text_primary": 15.78,
-        "text_secondary": 9.68,
-        "text_muted": 5.95,
-        "primary": 8.68,
-        "secondary": 7.16,
-        "accent": 10.99
-      }
+      "data_palette": ["#88BFC0", "#EFE6CC", "#E08B6B", "#9AD1B3", "#C5A8D4", "#56B4E9"],
+      "baseline_muted": "#52727A"
     },
     "T06_Hardcore_Tech": {
+      "case_id": "Case_E_Hardcore",
       "name_zh": "硬核科技風",
       "name_en": "Hardcore Tech Keynote",
-      "inspiration": "SpaceX Dark Focus Control + NVIDIA Bento Grid (70/20/10, single electric accent + monospace specs)",
-      "priority": "primary_requested",
-      "recommended_pages": ["硬體/架構發表封面", "Bento Grid 規格與指標總覽", "系統管線架構", "暗底直敘數據圖表", "關鍵效能倍數展示"],
+      "pairing_formula": "消光控場＋單一電光點睛：90% 消光深炭黑灰階 × 10% 唯一高明度電光色（嚴禁三亮色混用）",
+      "inspiration": "SpaceX Dark Focus Control + NVIDIA Asymmetric Bento Grid",
+      "sibling_theme": null,
+      "recommended_pages": ["硬體／晶片／HPC 效能發表", "非等分 Bento Grid 規格總覽", "演算法管線 HUD 架構", "關鍵倍數突破展示"],
       "colors": {
         "bg": "#0B0D10",
-        "surface": "#14161A",
-        "surface_elevated": "#1B1E24",
-        "border": "#2A2E35",
+        "surface": "#14171C",
+        "surface_elevated": "#1C2028",
+        "hero_block": "#16232E",
+        "hero_block_text": "#F5F7FA",
+        "sub_block": "#181C23",
+        "border": "#2A303B",
         "text_primary": "#F5F7FA",
-        "text_secondary": "#A0A8B4",
-        "text_muted": "#7E8794",
+        "text_secondary": "#A2ABB8",
+        "text_muted": "#7F8996",
         "primary": "#00D2FF",
         "secondary": "#E5E7EB",
         "accent": "#00D2FF",
         "alt_accents": ["#00D2FF", "#76B900", "#FF5500"],
         "white_figure_plate": "#F2F5F8"
       },
-      "data_palette": ["#00D2FF", "#76B900", "#FF5500", "#E5E7EB", "#A0A8B4", "#5A6370"],
-      "wcag_verified_on_bg": {
-        "text_primary": 18.13,
-        "text_secondary": 8.11,
-        "text_muted": 5.36,
-        "primary": 10.81,
-        "secondary": 15.72,
-        "accent": 10.81
-      }
+      "data_palette": ["#00D2FF", "#F59E0B", "#E5E7EB", "#38BDF8", "#A2ABB8", "#5A6370"],
+      "baseline_muted": "#525B68"
     }
   }
 }
