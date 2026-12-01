@@ -4,7 +4,7 @@
 
 ## 核心產出：Hub-and-Spoke 模組化 AI Skills（`.agents/skills/`）
 
-專案採用 **共用設計系統（`config/themes.json`）＋ 總導演編排（Hub）＋ 獨立專業 Skills（Spokes）** 架構：
+專案採用 **共用設計系統（`config/themes.json`）＋ 總導演編排（Hub）＋ 獨立專業 Skills（Spokes）**。PPT 和框圖的共用設計判斷集中在[共用視覺規範](docs/VISUAL_FOUNDATIONS.md)。
 
 - ★ **[`.agents/skills/ppt-deck-builder/SKILL.md`](.agents/skills/ppt-deck-builder/SKILL.md)**（**總導演入口**）
   - 做整份簡報時從這裡啟動：以 4 關流水線與「內容 × 視覺搭配矩陣」強制串接敘事、視覺、圖表與流程圖，防止連頁撞版型與內容視覺脫節。
@@ -13,7 +13,7 @@
 2. **[`.agents/skills/ppt-visual-design/SKILL.md`](.agents/skills/ppt-visual-design/SKILL.md)**（簡報視覺品味、色彩系統與質感工藝技能）
    - 定義去 AI 味原則、OKLCH／Radix 12 階／60-30-10 色彩原理、SpaceX × NVIDIA 硬核美學、原生毛玻璃／毛邊／三線表格工藝與 T01–T06 模板。
 3. **[`.agents/skills/diagram-design/SKILL.md`](.agents/skills/diagram-design/SKILL.md)**（流程圖與架構圖技能｜可獨立呼叫）
-   - 頂刊粉彩框圖色票（`diagram_palettes`）、型態 A 四階段分艙管線／型態 B 虛線局部放大架構，內建 Python 引擎同步輸出 `.svg` ＋ 可編修 `.drawio`。
+   - 提供兩張視覺標竿、[設計規範](.agents/skills/diagram-design/references/design-standard.md)與[操作說明](.agents/skills/diagram-design/references/builder.md)。零依賴 Python 引擎可重建分艙管線與局部放大架構，同步輸出 SVG 和可編修的 Draw.io。
 4. **[`.agents/skills/data-visualization/SKILL.md`](.agents/skills/data-visualization/SKILL.md)**（科學繪圖與數據配色技能｜可獨立呼叫）
    - 區分「論文嚴謹模式」與「簡報溝通模式」，內建 Okabe-Ito、Paul Tol、Viridis/Crameri 連續色圖、直接標註與跨頁色碼鎖定規則。
 
