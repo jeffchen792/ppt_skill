@@ -12,7 +12,7 @@
 - 精簡專案目錄：移除空資料夾與過時 HTML/SVG 中間預覽，將所有可挑簡報集中在 `templates/`，設定檔集中在 `config/themes.json`，生成腳本統一為 `scripts/generate_templates.py`。
 - 建立標準模組化 Agent Skills（自動相容 Antigravity 與 Codex，統一引用 `config/themes.json` 共用設計系統）：
   - `.agents/skills/ppt-visual-design/SKILL.md`：以「品味與去 AI 味原則優先」，並完整整合硬核色彩系統（OKLCH 感知均勻校準、60-30-10 與 80-15-5 面積律、Tinted Neutrals 與 Hue Shifting、Radix 12 階語意對位、和田三造／Nippon Colors／Tailwind v4 標竿分工）。
-  - `.agents/skills/ppt-content-storytelling/SKILL.md`：已升級加入「去 AI 官腔黑名單」、非必要資訊徹底省略（Ruthless Omission）、真實因果思考脈絡與 Good vs. Bad 實戰對照。
+  - `.agents/skills/ppt-content-storytelling/SKILL.md`：已精煉重寫為口頭報告 7 條設計鐵律（No Slideuments、地圖／SCQA 敘事與 Wayfinding、Assertion-Evidence 標題、講者錨點減法、3 秒法則、空間鄰近圖表標註、跨頁同色同位＋漸進揭露、正文與 Appendix 分流）及去 AI 官腔對照。
   - `.agents/skills/diagram-design/`（預留擴充區）：已建立 `SKILL.md` 骨架與 `examples/`、`scripts/` 預留目錄，用於流程圖與研究方法架構圖。
   - `.agents/skills/data-visualization/`：已整合 *Nature Methods* 推薦之 **Okabe-Ito**（區分淺底安全序、白底避開 `#F0E442` 黃、深底高亮度序）、**Paul Tol Muted**、以及連續熱圖／Contour 之 **Viridis / Cividis / Fabio Crameri（`Batlow`、`Vik`）** 感知均勻標準（禁用 `Rainbow` / `Jet`），並同步寫入 `config/themes.json`（v0.2.0）。
 - 透過 `.venv/`（`python-pptx 1.0.2`）全面升級 5 份獨立 **6 頁**原生可編輯模板 PPTX（`templates/T01–T05.pptx`）：實裝原生 OOXML **對角半透明毛玻璃卡片（`<a:gradFill>` + 微光細框 + 柔焦陰影）**、**高斯羽化環境柔光球**、**圖片毛邊漸隱遮罩與 `<a:softEdge>` 柔邊色塊**、以及**零垂直線高級編輯風三線比較表（含主角欄微光強調）**，並於每份模板第 5 頁內建「可複製視覺素材庫」方便直接複製貼上使用。
