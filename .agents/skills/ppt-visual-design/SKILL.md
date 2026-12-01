@@ -135,5 +135,6 @@ description: >-
   - 幾何切分與防撞：從 `scripts/layout_engine.py` 匯入 `Rect`、`content_rect`、`VStack`、`estimate_text_height`。
   - 原生視覺元件：從 `scripts/generate_templates.py` 匯入 `add_frosted_glass_card`、`add_feathered_orb`、`add_feathered_edge_mask`、`add_editorial_table`、`add_rounded_rect`、`add_text`、`style_transparent_chart`。
 - **途中按需呼叫專項技能**：需流程圖載入 [diagram-design/SKILL.md](../diagram-design/SKILL.md)；需科學數據圖載入 [data-visualization/SKILL.md](../data-visualization/SKILL.md)。
-- **更新預設範本**：修改 `config/themes.json` 後執行 `.venv/bin/python scripts/generate_templates.py`。
-- **強制自動化 QA**：交付前必跑 `.venv/bin/python scripts/validate_pptx.py <output.pptx>` 確認 **`[PASS]`**（包含零重疊、零文字撐爆、留白率達標與全檔 `a:ea`），並實際轉圖目視檢查。
+- **更新預設範本**：修改 `config/themes.json` 後執行 `.venv/bin/python scripts/generate_templates.py`（自動同步產出同名 `.pptx` 與 `.pdf`）。
+- **同步產出 PDF 預覽檔（必做）**：任何產出的 `.pptx` 交付時，必須同步執行 `.venv/bin/python scripts/export_pdf.py <output.pptx>`（或在程式內 `from export_pdf import export_pptx_to_pdf`）另存同名 `.pdf`，方便使用者直接雙擊預覽。
+- **強制自動化 QA**：交付前必跑 `.venv/bin/python scripts/validate_pptx.py <output.pptx>` 確認 **`[PASS]`**（包含零重疊、零文字撐爆、留白率達標與全檔 `a:ea`），並實際檢視視覺效果。

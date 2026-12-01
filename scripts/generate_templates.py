@@ -16,8 +16,12 @@ import io
 import json
 import math
 import struct
+import sys
 import zlib
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from export_pdf import export_pptx_to_pdf
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
@@ -1264,6 +1268,7 @@ def build_t06_deck(prs, t: dict):
 
 
 def main():
+    export_pdf = "--no-pdf" not in sys.argv
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     data = json.loads(THEMES_PATH.read_text(encoding="utf-8"))
     themes = data["themes"]
@@ -1287,6 +1292,12 @@ def main():
         out_path = OUT_DIR / fname
         prs.save(str(out_path))
         print(f"Saved {out_path.name} ({len(prs.slides)} slides)")
+        if export_pdf:
+            try:
+                pdf_path = export_pptx_to_pdf(out_path)
+                print(f"Exported {pdf_path.name} ({pdf_path.stat().st_size / 1024:.1f} KB)")
+            except Exception as exc:
+                print(f"[WARN] PDF export skipped for {out_path.name}: {exc}", file=sys.stderr)
 
 
 if __name__ == "__main__":

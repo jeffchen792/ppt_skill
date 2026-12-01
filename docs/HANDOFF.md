@@ -24,7 +24,8 @@
   - 於 `config/themes.json` 新增 `layout_grid` 安全區／欄間距／卡片內距／留白率規格，並寫入 `ppt-visual-design` 與 `ppt-deck-builder`。
   - 新增 `scripts/layout_engine.py`（`Rect.split_h / split_v / inset`、`VStack` 自動流式堆疊、中英文雙寬度折行高度估算與 `LayoutOverflowError` 存檔前攔截）。
   - 升級 `scripts/validate_pptx.py` 加入兄弟文字框／表格／圖表重疊碰撞檢查、中英文撐爆文字框與父卡片檢查、以及全頁真實聯集留白率計算（首跑即實抓並修復 `T01–T05` 第 5 頁標題折行溢位，重產後 `T01–T06` 全數 `[PASS]`，最小留白率 `30.6%–41.2%`）。
-- 透過 `.venv/`（`python-pptx 1.0.2`）提供 6 份獨立 **6 頁**原生可編輯模板 PPTX（`templates/T01–T06.pptx`）：涵蓋原生 OOXML 毛玻璃卡片、深底單色羽化柔光球、淺底乾淨建築色塊、透明原生可編輯圖表（與右側三線表主角欄 100% 同色）、同心白底板與第 5 頁「可複製視覺素材庫」。
+- **新增 PPTX 同步轉存 PDF 機制（`scripts/export_pdf.py`）**：透過 macOS 原生 Keynote AppleScript（跨平台自動回退 LibreOffice `soffice`）在生成 `.pptx` 時同步匯出同名 `.pdf`（已整合至 `scripts/generate_templates.py`、`ppt-deck-builder` 與 `ppt-visual-design`），方便直接開啟預覽。
+- 透過 `.venv/`（`python-pptx 1.0.2`）提供 6 份獨立 **6 頁**原生可編輯模板 PPTX 與同名 PDF（`templates/T01–T06.pptx` / `.pdf`）：涵蓋原生 OOXML 毛玻璃卡片、深底單色羽化柔光球、淺底乾淨建築色塊、透明原生可編輯圖表（與右側三線表主角欄 100% 同色）、同心白底板與第 5 頁「可複製視覺素材庫」。
 
 ---
 

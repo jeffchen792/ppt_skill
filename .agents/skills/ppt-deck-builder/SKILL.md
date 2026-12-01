@@ -27,8 +27,8 @@ description: >-
 | --- | --- | --- |
 | **Gate 1｜故事與錨點藍圖** | [ppt-content-storytelling](../ppt-content-storytelling/SKILL.md) | 鎖定聽眾、時間、Take-Home Message，產出「逐頁藍圖表」（結論標題＋講者錨點＋正文／Appendix 分流）。**未過 Gate 1 禁止寫任何 PPTX 程式碼。** |
 | **Gate 2｜全檔定調 × 版型配對** | 本頁下方「Case 選色表」＋「骨架矩陣」 | ① **先鎖定整份簡報唯一的「母色系家族」**（嚴禁逐頁跨冷暖色系亂跳；若需深淺交替呼吸，僅限同家族雙生配對如 `T01 ↔ T04`）；② 為每頁指定視覺骨架，確認**連續兩頁不重複骨架**；③ **同比較組全份鎖定同色同側**。 |
-| **Gate 3｜專項圖元與生成** | 載入 [ppt-visual-design](../ppt-visual-design/SKILL.md) ＋ [config/themes.json](../../../config/themes.json)；匯入 `scripts/layout_engine.py`（`Rect` / `VStack` 防重疊切分）與 `scripts/generate_templates.py` 內建元件函式。途中需流程圖轉入 [diagram-design](../diagram-design/SKILL.md)，需數據圖轉入 [data-visualization](../data-visualization/SKILL.md) | 產出原生可編輯 `.pptx`（以網格與 `VStack` 數學切分保證零碰撞與安全留白；嚴守色塊／墨水色分家、圖表與表格同色、寫入 `a:ea="PingFang TC"` 與 `0.30 cm` 物理圓角）。 |
-| **Gate 4｜自動化＋視覺 QA** | 執行 `.venv/bin/python scripts/validate_pptx.py <output.pptx>` ＋ 視覺檢視 | 腳本必須回傳 **`[PASS]`**（驗證 16:9、零溢位、**零文字/圖表重疊、零文字撐爆父卡片、留白率達標**、全檔 `a:ea`、無禁用官腔與空洞名詞標題），並通過 3 秒掃描測試才交付。 |
+| **Gate 3｜專項圖元與生成** | 載入 [ppt-visual-design](../ppt-visual-design/SKILL.md) ＋ [config/themes.json](../../../config/themes.json)；匯入 `scripts/layout_engine.py`（`Rect` / `VStack` 防重疊切分）、`scripts/generate_templates.py` 內建元件函式與 `scripts/export_pdf.py`。途中需流程圖轉入 [diagram-design](../diagram-design/SKILL.md)，需數據圖轉入 [data-visualization](../data-visualization/SKILL.md) | 產出原生可編輯 `.pptx` 並**同步匯出同名 `.pdf`** 方便快速開啟檢視（以網格與 `VStack` 數學切分保證零碰撞與安全留白；嚴守色塊／墨水色分家、圖表與表格同色、寫入 `a:ea="PingFang TC"` 與 `0.30 cm` 物理圓角）。 |
+| **Gate 4｜自動化＋視覺 QA** | 執行 `.venv/bin/python scripts/validate_pptx.py <output.pptx>` ＋ `.venv/bin/python scripts/export_pdf.py <output.pptx>` ＋ 視覺檢視 | 腳本必須回傳 **`[PASS]`**（驗證 16:9、零溢位、**零文字/圖表重疊、零文字撐爆父卡片、留白率達標**、全檔 `a:ea`、無禁用官腔與空洞名詞標題），並確認同名 `.pdf` 已產出且通過 3 秒掃描測試才交付。 |
 
 ---
 
