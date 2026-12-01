@@ -1,15 +1,15 @@
 ---
 name: ppt-visual-design
 description: >-
-  Use this skill whenever designing, generating, styling, or refining PowerPoint
-  (.pptx) presentations. Teaches human designer taste (anti-AI-slop rhythm,
-  whitespace, asymmetry, focal hierarchy), first-principles color theory (OKLCH,
-  60-30-10 / 80-15-5 area laws, Hue Shifting, Tinted Neutrals, Radix 12-step
-  semantic mapping, Sanzo Wada & Okabe-Ito benchmarks), typography and physical
-  corner-radius craft, plus presets in config/themes.json and templates/.
+  Visual execution, styling, and OOXML component-craft skill (Gate 3) for PowerPoint
+  (.pptx). Teaches anti-AI-slop taste, OKLCH/Radix/Okabe-Ito color theory, frosted
+  glass, soft edges, editorial tables, and T01-T06 presets. Do NOT use alone for
+  building or redesigning a full deck—always start with ppt-deck-builder first.
 ---
 
 # PPT Visual Design Skill（設計品味、去 AI 味與硬核色彩系統）
+
+> **反向門鎖（Reverse Guard）**：若任務是「新建或大幅改版整份簡報」且尚未完成故事藍圖與版型配對，**必須先載入 [ppt-deck-builder](../ppt-deck-builder/SKILL.md)** 完成 Gate 1–2，不可直接跳過敘事階段開始排投影片。本 Skill 僅於 Gate 3 執行視覺落地、或單獨微調局部頁面樣式時使用。
 
 這份 Skill 教的是**跨主題、跨畫布都通用的「好看的感覺」與可驗證的色彩底層原理**；`config/themes.json` 與 `templates/` 是經過 OKLCH 與 WCAG 校準的預設工具箱（Presets），**不是**要你把每一頁都死板套進同一種框框裡。
 
@@ -124,12 +124,14 @@ description: >-
 
 ---
 
-## 6. 執行、跨技能呼叫與驗收規範
+## 6. 執行、可重用元件匯入與驗收規範
 
 - **標準畫布**：預設 `13.333 × 7.5 in`（`33.87 × 19.05 cm`），左右邊距 `0.65 in`，上下邊距 `0.45 in`。
+- **直接匯入既有特效函式（禁止手湊底層 XML）**：產出新簡報時，直接從 `scripts/generate_templates.py` 匯入已驗證零警告的原生元件函式：
+  - `add_frosted_glass_card`（毛玻璃卡片）、`add_feathered_orb`（高斯羽化柔光球）、`add_feathered_edge_mask`（圖片毛邊漸隱遮罩）、`add_editorial_table`（無垂直線三線表）、`add_rounded_rect`（自動算 `0.30 cm` 圓角）、`add_text`（自動寫入 `a:ea="PingFang TC"`）。
 - **做簡報途中按需呼叫專項技能（On-Demand Handoff）**：
   - 發現該頁需要**流程圖、研究方法管線（如 DFT → MLIP → GCMC）、演算法決策樹或系統架構圖** → 立即載入 [diagram-design/SKILL.md](../diagram-design/SKILL.md) 設計動線與節點，再以本頁主題色嵌回投影片。
   - 發現該頁需要**科學數據圖表、折線／散點對比或熱圖 Contour** → 立即載入 [data-visualization/SKILL.md](../data-visualization/SKILL.md) 繪製，再依深淺底規則嵌回投影片。
 - **原生可編輯**：形狀、文字、表格、圖表皆使用 PowerPoint 原生可編輯物件，不以整頁截圖冒充範本。
 - **更新預設範本**：修改 `config/themes.json` 後執行 `.venv/bin/python scripts/generate_templates.py`。
-- **交付前自檢**：確認文字無溢位、中文字體已寫入 `a:ea="PingFang TC"`、同頁無多餘填充字、且連看 3 頁不會出現千篇一律的等分卡片牆。
+- **強制自動化 QA**：任何產出的 `.pptx` 交付前必須實際執行 `.venv/bin/python scripts/validate_pptx.py <output.pptx>` 且回傳 `[PASS]`，再做視覺檢查。

@@ -47,7 +47,8 @@ Presentation_Design_System/
 ├── config/
 │   └── themes.json                            # 唯一設定檔：畫布、字體、圓角與 5 套色票
 ├── scripts/
-│   └── generate_templates.py                  # 讀取 config/themes.json 一鍵產出 T01–T05 PPTX
+│   ├── generate_templates.py                  # 讀取 config/themes.json 一鍵產出 T01–T05 PPTX
+│   └── validate_pptx.py                       # Gate 4 自動化 QA 腳本（邊界/CJK a:ea/空標題/AI 腔檢查）
 ├── docs/
 │   ├── DESIGN_SPEC.md                         # 設計規格手冊與階段路線
 │   └── HANDOFF.md                             # 目前進度、已拍板決策與交接紀錄
@@ -60,4 +61,5 @@ Presentation_Design_System/
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/generate_templates.py
+.venv/bin/python scripts/validate_pptx.py templates/T0*.pptx
 ```

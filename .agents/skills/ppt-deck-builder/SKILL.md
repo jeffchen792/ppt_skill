@@ -14,18 +14,25 @@ description: >-
 
 ---
 
-## 1. 四關強制流水線（Strict Stage Gates）
+## 1. 模式分流（新建 vs. 舊檔改版）
+
+- **新建模式（From Scratch）**：直接進入下方 Gate 1 → Gate 4。
+- **改版模式（Refactor Existing PPTX）**：若使用者提供既有的 `.pptx` 要美化或重排，進入 Gate 1 前**必須先執行素材保護**：解包提取舊檔所有內嵌圖片（`ppt/media/*`）與每頁文字／表格清單，確認所有模擬截圖與實驗照片一張不漏地對應到新藍圖，再重新組裝。
+
+---
+
+## 2. 四關強制流水線（Strict Stage Gates）
 
 | 關卡 | 載入 Skill / 檔案 | 必須產出與過關條件（Gate） |
 | --- | --- | --- |
 | **Gate 1｜故事與錨點藍圖** | [ppt-content-storytelling](../ppt-content-storytelling/SKILL.md) | 鎖定聽眾、時間、Take-Home Message，產出「逐頁藍圖表」（結論標題＋講者錨點＋正文／Appendix 分流）。**未過 Gate 1 禁止寫任何 PPTX 程式碼。** |
 | **Gate 2｜內容 × 視覺配對** | 本頁下方「搭配矩陣」 | 為每頁指定**視覺骨架**與**主題色系**；檢核：① **連續兩頁不重複骨架**；② **同比較組全份鎖定同色同側**；③ 標記需動用圖表或流程圖的頁面。 |
-| **Gate 3｜專項圖元與生成** | 載入 [ppt-visual-design](../ppt-visual-design/SKILL.md) ＋ [config/themes.json](../../../config/themes.json)；逐頁製作中若需流程／架構圖，隨時轉入 [diagram-design](../diagram-design/SKILL.md)；若需數據圖表，隨時轉入 [data-visualization](../data-visualization/SKILL.md) 產出後再嵌回投影片 | 產出原生可編輯 `.pptx`（形狀、表格、圖表皆可編輯；寫入 `a:ea="PingFang TC"`；嚴守 `0.30 cm` 物理圓角與同心白底板）。 |
-| **Gate 4｜雙重 QA 驗收** | 結構腳本檢查 ＋ 視覺檢視 | 確認無文字溢位、無頁碼遮擋、無 AI 官腔空話、每頁通過 **3 秒掃描測試**後才交付。 |
+| **Gate 3｜專項圖元與生成** | 載入 [ppt-visual-design](../ppt-visual-design/SKILL.md) ＋ [config/themes.json](../../../config/themes.json)；直接 `import` `scripts/generate_templates.py` 內建特效函式（毛玻璃／毛邊／三線表）。途中需流程圖轉入 [diagram-design](../diagram-design/SKILL.md)，需數據圖轉入 [data-visualization](../data-visualization/SKILL.md) | 產出原生可編輯 `.pptx`（形狀、表格、圖表皆可編輯；寫入 `a:ea="PingFang TC"`；嚴守 `0.30 cm` 物理圓角與同心白底板）。 |
+| **Gate 4｜自動化＋視覺 QA** | 執行 `.venv/bin/python scripts/validate_pptx.py <output.pptx>` ＋ 視覺檢視 | 腳本必須回傳 **`[PASS]`**（確認 16:9、零溢位、無頁碼遮擋、全檔 `a:ea`、無禁用官腔與空洞名詞標題），並通過 3 秒掃描測試才交付。 |
 
 ---
 
-## 2. 內容 × 視覺搭配矩陣（Content-to-Visual Matrix）
+## 3. 內容 × 視覺搭配矩陣（Content-to-Visual Matrix）
 
 用這張表把 Gate 1 的敘事節點直接映射到最適合的版面與風格，避免「內容歸內容、視覺亂套板」：
 
@@ -42,7 +49,7 @@ description: >-
 
 ---
 
-## 3. 標準中間產物：逐頁藍圖格式（Gate 1 + Gate 2 輸出）
+## 4. 標準中間產物：逐頁藍圖格式（Gate 1 + Gate 2 輸出）
 
 寫程式產 PPTX 前，先列出此表（簡報超過 5 頁時建議先給使用者過目或內部自檢）：
 
