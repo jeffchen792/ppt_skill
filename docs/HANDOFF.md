@@ -10,7 +10,8 @@
 - 完成三份原始素材分析與溝通原則整理（詳見下表）。
 - 拍板畫布（`13.333 × 7.5 in`）、字體（`Palatino Linotype` + `Helvetica` + `PingFang TC`）、圓角規範（`0.30 cm` 同頁固定半徑＋同心公式）與多風格方針。
 - 精簡專案目錄：移除空資料夾與過時 HTML/SVG 中間預覽，將所有可挑簡報集中在 `templates/`，設定檔集中在 `config/themes.json`，生成腳本統一為 `scripts/generate_templates.py`。
-- 建立標準模組化 Agent Skills（自動相容 Antigravity 與 Codex，統一引用 `config/themes.json` 共用設計系統）：
+- 建立 Hub-and-Spoke 模組化 Agent Skills（自動相容 Antigravity 與 Codex，統一引用 `config/themes.json` 共用設計系統）：
+  - `.agents/skills/ppt-deck-builder/SKILL.md`（**總導演入口 Hub**）：以 4 關強制流水線（故事藍圖 → 內容×視覺配對與防連頁撞版檢查 → 專項圖元與生成 → 雙重 QA）及「內容節點 ↔ 視覺骨架 ↔ 主題」搭配矩陣，串接以下 4 個獨立專業 Skill。
   - `.agents/skills/ppt-visual-design/SKILL.md`：以「品味與去 AI 味原則優先」，並完整整合硬核色彩系統（OKLCH 感知均勻校準、60-30-10 與 80-15-5 面積律、Tinted Neutrals 與 Hue Shifting、Radix 12 階語意對位、和田三造／Nippon Colors／Tailwind v4 標竿分工）。
   - `.agents/skills/ppt-content-storytelling/SKILL.md`：已精煉重寫為口頭報告 7 條設計鐵律（No Slideuments、地圖／SCQA 敘事與 Wayfinding、Assertion-Evidence 標題、講者錨點減法、3 秒法則、空間鄰近圖表標註、跨頁同色同位＋漸進揭露、正文與 Appendix 分流）及去 AI 官腔對照。
   - `.agents/skills/diagram-design/`（預留擴充區）：已建立 `SKILL.md` 骨架與 `examples/`、`scripts/` 預留目錄，用於流程圖與研究方法架構圖。

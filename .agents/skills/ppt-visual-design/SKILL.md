@@ -117,6 +117,7 @@ description: >-
 | `T03_Swiss_Academic` | `templates/T03_學術極簡純白風.pptx` | 純白零補丁感＋深海藍＋Okabe-Ito 淺底安全序列，適合高密度白底科學論文圖表頁 |
 | `T04_Engineering_Slate` | `templates/T04_工程結構冷灰風.pptx` | 冷霧灰＋純白卡片＋深機電青，適合 CAE／熱流／參數比較與面試連結 |
 | `T05_Glassmorphic_Teal` | `templates/T05_深海毛玻璃風.pptx` | 深海霧面階梯＋等重雙青藍（`#5EC4D4` / `#5CB0CA`）＋暖金，適合非對稱大標題＋堆疊編號卡片頁 |
+| `T06_Hardcore_Tech` | `templates/T06_硬核科技風.pptx` | SpaceX × NVIDIA 極深黑 `#0B0D10`＋非等分 Bento Grid＋單一電光強調色（`#00D2FF` / `#76B900` / `#FF5500`） |
 | `T06_Hardcore_Tech` | `templates/T06_硬核科技風.pptx` | SpaceX × NVIDIA 硬核炭黑（`#0B0D10` / `#14161A`）＋單一高明度強調色（`#00D2FF` / 可替換 `#76B900`・`#FF5500`）＋Bento Grid 與等寬字體規格 |
 
 另見 `templates/三種風格_簡報樣稿.pptx` 作為進階多頁構圖參考。
