@@ -87,6 +87,28 @@
       "forbidden": ["jet", "rainbow", "hsv"]
     }
   },
+  "diagram_palettes": {
+    "journal_pastel_blocks": {
+      "description": "Top-journal scientific architecture & pipeline diagram palette (Small / Nature / CVPR style): high-lightness pastel fills + crisp same-hue dark strokes + pure ink text.",
+      "canvas_bg": "#FFFFFF",
+      "ink": "#181C22",
+      "ink_muted": "#4F5864",
+      "phase_bar": { "fill": "#C8DDEA", "stroke": "#33475B", "text": "#14202E" },
+      "containers": {
+        "outer_cool": { "fill": "#EEF5FA", "stroke": "#8BA6BF", "dash": "6,4" },
+        "zoom_warm": { "fill": "#FCEEEB", "stroke": "#D68973", "dash": "6,4" },
+        "phase_frame": { "fill": "#FFFFFF", "stroke": "#2E3A47", "dash": "" }
+      },
+      "roles": {
+        "backbone": { "fill": "#DDEBF3", "fill_strong": "#96B2CA", "stroke": "#3B5E7D", "arrow": "#29557A" },
+        "hero_tunable": { "fill": "#F4D5D0", "fill_strong": "#E4A993", "stroke": "#B85C3C", "arrow": "#C85A32" },
+        "feature_mint": { "fill": "#C6F0EC", "fill_strong": "#DFF5DE", "stroke": "#387D73", "arrow": "#2E6E65" },
+        "transform_lilac": { "fill": "#F1CFED", "fill_strong": "#D7E1F1", "stroke": "#7A4F8A", "arrow": "#683F78" },
+        "compute_amber": { "fill": "#FAF0B6", "fill_strong": "#F5E273", "stroke": "#9E8022", "arrow": "#8F7118" },
+        "neutral_white": { "fill": "#FFFFFF", "fill_strong": "#F4F6F8", "stroke": "#2C3540", "arrow": "#2C3540" }
+      }
+    }
+  },
   "themes": {
     "T01_Cold_Dark_Tech": {
       "case_id": "Case_B_Dark",

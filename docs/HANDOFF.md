@@ -14,7 +14,7 @@
   - `.agents/skills/ppt-deck-builder/SKILL.md`（**總導演入口 Hub**）：以 4 關強制流水線（故事藍圖 → 內容×視覺配對與防連頁撞版檢查 → 專項圖元與生成 → 雙重 QA）及「內容節點 ↔ 視覺骨架 ↔ 主題」搭配矩陣，串接以下 4 個獨立專業 Skill。
   - `.agents/skills/ppt-visual-design/SKILL.md`：以「品味與去 AI 味原則優先」，並完整整合硬核色彩系統（OKLCH 感知均勻校準、60-30-10 與 80-15-5 面積律、Tinted Neutrals 與 Hue Shifting、Radix 12 階語意對位、和田三造／Nippon Colors／Tailwind v4 標竿分工）。
   - `.agents/skills/ppt-content-storytelling/SKILL.md`：已精煉重寫為口頭報告 7 條設計鐵律（No Slideuments、地圖／SCQA 敘事與 Wayfinding、Assertion-Evidence 標題、講者錨點減法、3 秒法則、空間鄰近圖表標註、跨頁同色同位＋漸進揭露、正文與 Appendix 分流）及去 AI 官腔對照。
-  - `.agents/skills/diagram-design/`（預留擴充區）：已建立 `SKILL.md` 骨架與 `examples/`、`scripts/` 預留目錄，用於流程圖與研究方法架構圖。
+  - `.agents/skills/diagram-design/`：已升級為頂刊科研框圖技能——收錄使用者指定標竿（`examples/ref_pipeline_4step_materials.jpg`、`ref_architecture_zoomin_dashed.jpg`）、`config/themes.json` 新增 `diagram_palettes.journal_pastel_blocks`（粉彩填底＋同色深邊框＋純黑字，6 種固定語意角色），並實作零依賴 `scripts/diagram_builder.py`（`phase_box` / `dashed_container` / `node` / `trapezoid` / `op_circle` / `ortho_arrow` / `zoom_callout` / `legend_box`），同步輸出 `.svg` 與 Draw.io 可編修 `.drawio`；範例 `demo_pipeline_4step` 與 `demo_zoomin_architecture` 已以 Chrome 實渲染目視檢查。
   - `.agents/skills/data-visualization/`：已整合 *Nature Methods* 推薦之 **Okabe-Ito**（區分淺底安全序、白底避開 `#F0E442` 黃、深底高亮度序）、**Paul Tol Muted**、以及連續熱圖／Contour 之 **Viridis / Cividis / Fabio Crameri（`Batlow`、`Vik`）** 感知均勻標準（禁用 `Rainbow` / `Jet`），並同步寫入 `config/themes.json`（v0.2.0）。
 - 完成 Skill 架構漏洞補強：於 `ppt-visual-design` 加入反向門鎖（禁止繞過 `ppt-deck-builder` 直接做整份簡報）、新增 Gate 4 自動化檢查腳本 `scripts/validate_pptx.py`（已驗證 `T01–T06` 全數 `[PASS]` 且負向測試可攔截違規）、規範直接 `import` `scripts/generate_templates.py` 已驗證 OOXML 函式，並於 `ppt-deck-builder` 補齊「舊檔改版（Refactor Existing PPTX）」之 `ppt/media/*` 圖片抽離保護流程。
 - **完成 v0.3.0 美術指導選色邏輯與 6 套範本全面翻新**：

@@ -13,7 +13,7 @@
 2. **[`.agents/skills/ppt-visual-design/SKILL.md`](.agents/skills/ppt-visual-design/SKILL.md)**（簡報視覺品味、色彩系統與質感工藝技能）
    - 定義去 AI 味原則、OKLCH／Radix 12 階／60-30-10 色彩原理、SpaceX × NVIDIA 硬核美學、原生毛玻璃／毛邊／三線表格工藝與 T01–T06 模板。
 3. **[`.agents/skills/diagram-design/SKILL.md`](.agents/skills/diagram-design/SKILL.md)**（流程圖與架構圖技能｜可獨立呼叫）
-   - 共用 `config/themes.json`，管理單向動線、節點層級、連接線與繪圖工具規範。
+   - 頂刊粉彩框圖色票（`diagram_palettes`）、型態 A 四階段分艙管線／型態 B 虛線局部放大架構，內建 Python 引擎同步輸出 `.svg` ＋ 可編修 `.drawio`。
 4. **[`.agents/skills/data-visualization/SKILL.md`](.agents/skills/data-visualization/SKILL.md)**（科學繪圖與數據配色技能｜可獨立呼叫）
    - 區分「論文嚴謹模式」與「簡報溝通模式」，內建 Okabe-Ito、Paul Tol、Viridis/Crameri 連續色圖、直接標註與跨頁色碼鎖定規則。
 
@@ -30,8 +30,8 @@ Presentation_Design_System/
 │   ├── ppt-visual-design/SKILL.md             #    去 AI 味視覺、OKLCH 色彩、毛玻璃/毛邊/表格工藝
 │   ├── diagram-design/                        #    流程圖與研究方法架構圖技能（可獨立使用）
 │   │   ├── SKILL.md
-│   │   ├── examples/
-│   │   └── scripts/
+│   │   ├── examples/                          #    頂刊參考標竿 ref_*.jpg ＋ 範例圖 demo_*.svg / .drawio
+│   │   └── scripts/diagram_builder.py         #    向量框圖引擎（分艙/虛線放大/正交箭頭/運算符/圖例）
 │   └── data-visualization/                    #    科學繪圖與 Okabe-Ito/Crameri 配色技能（可獨立使用）
 │       ├── SKILL.md
 │       ├── examples/
