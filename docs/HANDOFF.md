@@ -20,6 +20,10 @@
 - **完成 v0.3.0 美術指導選色邏輯與 6 套範本全面翻新**：
   - 根除先前「三色紅綠燈、加黑變泥巴色、淺底髒光球、圖表與表格撞色、逐頁亂換主題」五大痛點；對齊 `references/style_images/` 標竿審美，將色票改為 **5 大情境配對公式**（Case A `T02` 鼠尾草×焦糖赤陶、Case B `T01 ↔ T04` 冰霧鋼鐵藍×午夜炭黑深淺雙生、Case C `T05` 深松青×奶油香檳微光、Case D `T03` 瑞士紙白退讓×圖表雙主角、Case E `T06` 消光炭黑×單一 10% 電光色）。
   - 全部 6 套範本重產完成，經多層底色 WCAG AA 實測全數 `≥ 4.5:1`、`validate_pptx.py` 全數 `[PASS]`（`errors=0, warnings=0`），並以 QuickLook 實渲染檢視封面、步驟頁、數據圖表頁與色票頁。
+- **完成三層幾何防重疊與留白控管系統**：
+  - 於 `config/themes.json` 新增 `layout_grid` 安全區／欄間距／卡片內距／留白率規格，並寫入 `ppt-visual-design` 與 `ppt-deck-builder`。
+  - 新增 `scripts/layout_engine.py`（`Rect.split_h / split_v / inset`、`VStack` 自動流式堆疊、中英文雙寬度折行高度估算與 `LayoutOverflowError` 存檔前攔截）。
+  - 升級 `scripts/validate_pptx.py` 加入兄弟文字框／表格／圖表重疊碰撞檢查、中英文撐爆文字框與父卡片檢查、以及全頁真實聯集留白率計算（首跑即實抓並修復 `T01–T05` 第 5 頁標題折行溢位，重產後 `T01–T06` 全數 `[PASS]`，最小留白率 `30.6%–41.2%`）。
 - 透過 `.venv/`（`python-pptx 1.0.2`）提供 6 份獨立 **6 頁**原生可編輯模板 PPTX（`templates/T01–T06.pptx`）：涵蓋原生 OOXML 毛玻璃卡片、深底單色羽化柔光球、淺底乾淨建築色塊、透明原生可編輯圖表（與右側三線表主角欄 100% 同色）、同心白底板與第 5 頁「可複製視覺素材庫」。
 
 ---

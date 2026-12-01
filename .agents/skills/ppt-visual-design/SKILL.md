@@ -81,7 +81,28 @@ description: >-
 
 ---
 
-## 4. 進階質感素材工藝（毛玻璃、毛邊羽化與高級編輯風表格）
+## 4. 幾何安全區、防重疊與留白控管（Geometric Precision & Anti-Overlap）
+
+**絕對禁止憑感覺手寫裸座標（如亂猜 `Inches(2.76)`）！** 排每頁時強制遵守以下幾何規則並直接使用 [layout_engine.py](../../../scripts/layout_engine.py)：
+
+1. **16:9 畫布安全憲法（`13.333 × 7.500 in`）**
+   - **外圍留白邊距**：左右 `0.65 in`（可用寬度 `12.033 in`）、上 `0.45 in`、內容安全底線 **`6.88 in`**（`6.90–7.50 in` 為頁尾禁區，僅右下角 `y = 7.08 in` 可放頁碼）。
+   - **標題區 vs. 內容區**：標題＋細線止於 `y = 1.49 in`，內容區從 **`y = 1.76 in`** 開始，中間必留 **`≥ 0.27 in`** 呼吸縫隙。
+2. **間距與卡片內距鐵律（Gutters & Padding）**
+   - **元件間距（Gutter）**：相鄰卡片、圖表、表格之間必留 **`0.22–0.32 in`**（禁止貼死或 `< 0.15 in`）。
+   - **卡片內距（Inner Padding）**：文字框距離卡片外緣左右至少 **`0.24–0.30 in`**、上下至少 **`0.20–0.26 in`**；用 `card_rect.inset(0.28, 0.22)` 自動算出內部安全區。
+3. **動態流式堆疊防文字撐爆（Auto-Flow `VStack`）**
+   - `python-pptx` 不會自動回傳換行後高度，中英文混排最容易「字數多一行就撞穿下方文字框或撐爆卡片」。
+   - **正確作法**：從 `scripts/layout_engine.py` 匯入 `content_rect()`、`Rect.split_h()`、`Rect.split_v()` 與 `VStack`：
+     - 用 `split_h([38, 62], gap=0.45)` 或 `split_v([1, 1, 1], gap=0.26)` 切出保證零重疊的區塊；
+     - 卡片內文字一律用 `VStack(card_rect.inset(0.28, 0.22), gap=0.14).place_text(text, font_pt, line_spacing)` 動態估算換行高度並依序往下排——**若高度撐爆卡片，腳本會在存檔前直接拋出 `LayoutOverflowError` 提醒精簡文字或加大卡片**。
+4. **留白空位預算（Whitespace Budget）**
+   - 封面與單一焦點觀點頁：**留白 ≥ 40%–50%**；
+   - 流程、Bento、圖表與表格頁：**留白 ≥ 25%–35%**（`validate_pptx.py` 會計算所有前景元件聯集留白率，`< 24%` 警告、`< 15%` 直接攔截失敗）。
+
+---
+
+## 5. 進階質感素材工藝（毛玻璃、毛邊羽化與高級編輯風表格）
 
 1. **原生毛玻璃卡片（Frosted Glassmorphism）**
    - **四層組合**：後方單色柔和光暈（深底限定）＋ `135°` 對角半透明漸層（`<a:gradFill>` `ang="8100000"`）＋ `1pt` 半透明微光細框 ＋ 柔焦懸浮陰影。
@@ -94,7 +115,7 @@ description: >-
 
 ---
 
-## 5. 六套情境預設工具箱（`config/themes.json` v0.3.0）
+## 6. 六套情境預設工具箱（`config/themes.json` v0.3.0）
 
 | Theme ID | 範本檔 | 配對公式與代表情境 |
 | --- | --- | --- |
@@ -107,10 +128,12 @@ description: >-
 
 ---
 
-## 6. 執行、可重用元件匯入與驗收規範
+## 7. 執行、可重用元件匯入與驗收規範
 
-- **標準畫布**：`13.333 × 7.5 in`（`33.87 × 19.05 cm`），左右邊距 `0.65 in`，上下邊距 `0.45 in`。
-- **直接匯入既有元件函式（禁止手湊底層 XML）**：從 `scripts/generate_templates.py` 匯入 `add_frosted_glass_card`、`add_feathered_orb`、`add_feathered_edge_mask`、`add_editorial_table`、`add_rounded_rect`、`add_text`。
+- **標準畫布**：`13.333 × 7.5 in`（`33.87 × 19.05 cm`），左右邊距 `0.65 in`，上下安全區 `0.45–6.88 in`。
+- **直接匯入幾何排版與特效函式（禁止手湊座標與底層 XML）**：
+  - 幾何切分與防撞：從 `scripts/layout_engine.py` 匯入 `Rect`、`content_rect`、`VStack`、`estimate_text_height`。
+  - 原生視覺元件：從 `scripts/generate_templates.py` 匯入 `add_frosted_glass_card`、`add_feathered_orb`、`add_feathered_edge_mask`、`add_editorial_table`、`add_rounded_rect`、`add_text`、`style_transparent_chart`。
 - **途中按需呼叫專項技能**：需流程圖載入 [diagram-design/SKILL.md](../diagram-design/SKILL.md)；需科學數據圖載入 [data-visualization/SKILL.md](../data-visualization/SKILL.md)。
 - **更新預設範本**：修改 `config/themes.json` 後執行 `.venv/bin/python scripts/generate_templates.py`。
-- **強制自動化 QA**：交付前必跑 `.venv/bin/python scripts/validate_pptx.py <output.pptx>` 確認 **`[PASS]`**，並實際轉圖目視檢查配色乾淨度與版面平衡。
+- **強制自動化 QA**：交付前必跑 `.venv/bin/python scripts/validate_pptx.py <output.pptx>` 確認 **`[PASS]`**（包含零重疊、零文字撐爆、留白率達標與全檔 `a:ea`），並實際轉圖目視檢查。

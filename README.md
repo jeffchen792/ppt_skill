@@ -47,8 +47,9 @@ Presentation_Design_System/
 ├── config/
 │   └── themes.json                            # 唯一設定檔（v0.3.0）：6 套情境色票、色塊/文字分工與深淺配對
 ├── scripts/
+│   ├── layout_engine.py                       # 幾何排版引擎（Rect 切分、VStack 流式防重疊、留白率與中英字高估算）
 │   ├── generate_templates.py                  # 讀取 config/themes.json 一鍵產出 T01–T06 PPTX
-│   └── validate_pptx.py                       # Gate 4 自動化 QA 腳本（邊界/CJK a:ea/空標題/AI 腔檢查）
+│   └── validate_pptx.py                       # Gate 4 自動化 QA（邊界/重疊碰撞/文字撐爆卡片/留白率/CJK a:ea/AI 腔）
 ├── docs/
 │   ├── DESIGN_SPEC.md                         # 設計規格手冊與階段路線
 │   └── HANDOFF.md                             # 目前進度、已拍板決策與交接紀錄

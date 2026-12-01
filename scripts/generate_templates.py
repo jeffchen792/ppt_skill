@@ -844,9 +844,9 @@ def build_slide_5_assets_kit(prs, key: str, t: dict):
 
     # Right Column: Editorial Comparison Table + Direct Annotation Leader
     rx, rw = Inches(6.72), Inches(5.96)
-    add_text(slide, rx, Inches(1.98), rw, Inches(0.34),
-             "高級編輯風三線表（主角欄與圖表同色 · 零垂直線）",
-             "Palatino Linotype", 17.5, c["text_primary"], True)
+    add_text(slide, rx, Inches(1.98), rw, Inches(0.36),
+             "編輯風三線表（主角欄與圖表同色 · 零垂直線）",
+             "Palatino Linotype", 16.0, c["text_primary"], True)
 
     kit_rows = [
         ("比較項目", "方案 A（主角）", "方案 B", "基準組"),

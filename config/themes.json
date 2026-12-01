@@ -8,6 +8,28 @@
     "width_cm": 33.87,
     "height_cm": 19.05
   },
+  "layout_grid": {
+    "margin_x_in": 0.65,
+    "margin_top_in": 0.45,
+    "header_bottom_in": 1.49,
+    "content_top_in": 1.76,
+    "safe_bottom_in": 6.88,
+    "footer_zone_y_in": 7.08,
+    "gutter_min_in": 0.22,
+    "gutter_default_in": 0.28,
+    "card_padding_x_in": 0.26,
+    "card_padding_y_in": 0.22,
+    "whitespace_target_pct": {
+      "cover_or_focal_min": 40,
+      "structured_or_data_min": 25
+    },
+    "standard_splits": {
+      "asymmetric_38_62": [38, 62],
+      "data_hero_60_36": [60, 36],
+      "bento_hero_44_56": [44, 56]
+    },
+    "rule": "Never guess raw coordinates. Import Rect, content_rect, VStack, and estimate_text_height from scripts/layout_engine.py to split zones and stack text dynamically without overlap or overflow."
+  },
   "typography": {
     "title": {
       "latin": "Palatino Linotype",
