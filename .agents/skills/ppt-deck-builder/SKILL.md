@@ -20,7 +20,7 @@ description: >-
 | --- | --- | --- |
 | **Gate 1｜故事與錨點藍圖** | [ppt-content-storytelling](../ppt-content-storytelling/SKILL.md) | 鎖定聽眾、時間、Take-Home Message，產出「逐頁藍圖表」（結論標題＋講者錨點＋正文／Appendix 分流）。**未過 Gate 1 禁止寫任何 PPTX 程式碼。** |
 | **Gate 2｜內容 × 視覺配對** | 本頁下方「搭配矩陣」 | 為每頁指定**視覺骨架**與**主題色系**；檢核：① **連續兩頁不重複骨架**；② **同比較組全份鎖定同色同側**；③ 標記需動用圖表或流程圖的頁面。 |
-| **Gate 3｜專項圖元與生成** | 按需載入 [diagram-design](../diagram-design/SKILL.md) / [data-visualization](../data-visualization/SKILL.md)，再載入 [ppt-visual-design](../ppt-visual-design/SKILL.md) ＋ [config/themes.json](../../../config/themes.json) | 產出原生可編輯 `.pptx`（形狀、表格、圖表皆可編輯；寫入 `a:ea="PingFang TC"`；嚴守 `0.30 cm` 物理圓角與同心白底板）。 |
+| **Gate 3｜專項圖元與生成** | 載入 [ppt-visual-design](../ppt-visual-design/SKILL.md) ＋ [config/themes.json](../../../config/themes.json)；逐頁製作中若需流程／架構圖，隨時轉入 [diagram-design](../diagram-design/SKILL.md)；若需數據圖表，隨時轉入 [data-visualization](../data-visualization/SKILL.md) 產出後再嵌回投影片 | 產出原生可編輯 `.pptx`（形狀、表格、圖表皆可編輯；寫入 `a:ea="PingFang TC"`；嚴守 `0.30 cm` 物理圓角與同心白底板）。 |
 | **Gate 4｜雙重 QA 驗收** | 結構腳本檢查 ＋ 視覺檢視 | 確認無文字溢位、無頁碼遮擋、無 AI 官腔空話、每頁通過 **3 秒掃描測試**後才交付。 |
 
 ---

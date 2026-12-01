@@ -124,9 +124,12 @@ description: >-
 
 ---
 
-## 6. 執行與驗收規範
+## 6. 執行、跨技能呼叫與驗收規範
 
 - **標準畫布**：預設 `13.333 × 7.5 in`（`33.87 × 19.05 cm`），左右邊距 `0.65 in`，上下邊距 `0.45 in`。
+- **做簡報途中按需呼叫專項技能（On-Demand Handoff）**：
+  - 發現該頁需要**流程圖、研究方法管線（如 DFT → MLIP → GCMC）、演算法決策樹或系統架構圖** → 立即載入 [diagram-design/SKILL.md](../diagram-design/SKILL.md) 設計動線與節點，再以本頁主題色嵌回投影片。
+  - 發現該頁需要**科學數據圖表、折線／散點對比或熱圖 Contour** → 立即載入 [data-visualization/SKILL.md](../data-visualization/SKILL.md) 繪製，再依深淺底規則嵌回投影片。
 - **原生可編輯**：形狀、文字、表格、圖表皆使用 PowerPoint 原生可編輯物件，不以整頁截圖冒充範本。
 - **更新預設範本**：修改 `config/themes.json` 後執行 `.venv/bin/python scripts/generate_templates.py`。
 - **交付前自檢**：確認文字無溢位、中文字體已寫入 `a:ea="PingFang TC"`、同頁無多餘填充字、且連看 3 頁不會出現千篇一律的等分卡片牆。
