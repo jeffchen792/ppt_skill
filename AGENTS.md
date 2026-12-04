@@ -1,27 +1,16 @@
 # 專案協作約定（AGENTS.md）
 
-## 專案核心架構（Hub-and-Spoke 模組化 Skills）
+## 技能入口（`.agents/skills/`）
 
-本儲存庫採用 **共用設計系統（`config/themes.json`）＋ Hub-and-Spoke 模組化 Agent Skills（`.agents/skills/`）**，並搭配模板庫（`templates/`）：
+1. **整份簡報（主入口）**：`.agents/skills/ppt-design/SKILL.md`（內容篩選、個人品味、T01–T06 選色、跨 Skill 優先序與 3 步工作流）
+2. **科學數據繪圖**：`.agents/skills/data-visualization/SKILL.md`（獨立論文／簡報圖表與 `plot_template.py`）
+3. **流程與架構框圖**：`.agents/skills/diagram-design/SKILL.md`（SVG + Draw.io 向量框圖與 `diagram_builder.py`）
 
-- **總導演入口（Hub）**：
-  - **`.agents/skills/ppt-deck-builder/SKILL.md`**：製作或改版**整份簡報**時優先載入，透過 4 關流水線與「內容 × 視覺搭配矩陣」串接下方四個獨立專業 Skill。
-- **獨立專業 Skills（Spokes，可組合亦可單獨呼叫）**：
-  1. **簡報內容與敘事**：`.agents/skills/ppt-content-storytelling/SKILL.md`
-  2. **簡報視覺與質感工藝**：`.agents/skills/ppt-visual-design/SKILL.md`
-  3. **流程圖與架構圖**：`.agents/skills/diagram-design/SKILL.md`
-  4. **數據圖表與科學繪圖**：`.agents/skills/data-visualization/SKILL.md`
+## 核心協作原則
 
-## 開始工作
-
-1. 先閱讀 `README.md`、`docs/HANDOFF.md`；製作整份簡報從 `.agents/skills/ppt-deck-builder/SKILL.md` 啟動，單獨畫圖或流程圖直接呼叫對應專業 Skill。
-2. 以使用者目前的明確要求為準；`references/source/原始構想.txt` 僅作背景參考。
-3. 跨 Agent 接手一律使用共通檔案與相對路徑，不假設特定工具的私有記憶或外掛。
-
-## 設計與執行原則
-
-- **單一真相來源**：色彩、字體、畫布與圓角參數統一維護在 `config/themes.json`，修改後重跑 `scripts/generate_templates.py` 更新 `templates/`。
-- **先藍圖後生成（Gatekeeping）**：未依 `ppt-deck-builder` 完成「結論標題＋講者錨點＋內容視覺配對藍圖（且確認無連頁重複骨架）」前，不直接開始寫 PPTX 生成程式。
-- **優先原生可編輯**：PPTX 內的形狀、表格、圖表與文字框皆須為 PowerPoint 原生可編輯物件（明確寫入中文字體 `a:ea="PingFang TC"`），不以整頁截圖冒充範本。
-- **唯讀素材**：`references/source/` 保持唯讀，新增或測試一律使用副本。
-- **驗證後才宣稱完成**：修改腳本或 PPTX 後須檢查結構與視覺渲染，並同步更新 `docs/HANDOFF.md`。
+- **單一真相來源**：色票、字體、圓角與 `min_rule_pt` 統一維護在 `config/themes.json`；修改後執行 `.venv/bin/python scripts/generate_templates.py` 同步更新 `templates/`。
+- **先藍圖後寫程式**：製作或改版簡報前，必先完成 1 頁藍圖（母色系、結論標題、口說錨點、無連頁重複骨架）。
+- **原生可編輯優先**：用 `scripts/layout_engine.py` 與 `scripts/pptx_helpers.py` 產出原生形狀、表格、XY 圖表與連接箭頭（必寫 `a:ea="PingFang TC"`）；講稿預設寫入 `<deck>.notes.md`。
+- **素材保護與唯讀**：`references/source/` 保持唯讀；舊檔改版先完整保留 `ppt/media/*` 圖片與既有圖表色碼。
+- **驗證後才宣稱完成**：交付前必跑 `scripts/validate_pptx.py`（`[PASS]`）與 `scripts/export_pdf.py --pngs`，並完成零歷史視覺審查。
+- **以現行檔案與使用者指令為準**：跨 Agent 接手一律使用相對路徑；`references/source/原始構想.txt` 僅作背景參考。

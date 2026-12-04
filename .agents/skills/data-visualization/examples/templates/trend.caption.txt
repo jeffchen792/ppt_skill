@@ -1,0 +1,1 @@
+Points: raw observations. Lines: centered 5-sample means.

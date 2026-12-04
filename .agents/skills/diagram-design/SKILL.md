@@ -1,15 +1,46 @@
 ---
 name: diagram-design
-description: Design, revise, or generate scientific flowcharts, research pipelines, model architectures, and technical block diagrams for papers or slides. Use for editable draw.io source and vector SVG, including staged workflows and dashed magnified callouts. For plots of numerical data, use the data-visualization skill.
+description: >-
+  Scientific flowcharts, research pipelines, and architecture block diagrams.
+  Uses DiagramCanvas (diagram_builder.py) for editable Draw.io + vector SVG in
+  standalone papers, and bridges cleanly to native PPTX shapes when embedded in
+  slides.
 ---
 
-# 科研框圖設計
+# Diagram Design Skill（科研流程圖與架構框圖）
 
-先讀[共用視覺規範](../../../docs/VISUAL_FOUNDATIONS.md)，把 PPT 與框圖共用的資訊層級、留白、碰撞例外、角色配色與對比用在圖稿上。
+先從素材盤點主流程、分支條件、回饋路徑與原始命名／單位，再依用途選模式；嵌入簡報時遵守 [`ppt-design`](../ppt-design/SKILL.md) 配色優先序。
 
-1. 先從使用者素材列出主流程、分支條件、回饋方向與待確認關係。保留原始模組名稱、符號、單位與數據來源。示範用標籤或數據須明確標記。
-2. 選版型。資料或訊號依序轉換時，用 **分艙管線**；一個模組需要交代內部機制時，用 **主幹＋局部放大**。先讀[設計規範](references/design-standard.md)中對應章節及兩張標竿。
-3. 用 [Python 引擎](scripts/diagram_builder.py)建立共用幾何。角色色票由專案的 `config/themes.json` 提供。依[操作與匯出說明](references/builder.md)輸出 SVG 與可編輯 Draw.io；對 PowerPoint 原生可編輯的要求，使用簡報技能的原生形狀與連接線。
-4. 先用引擎檢查前景節點重疊、主線穿框與文字色票，再按期刊欄寬或投影片比例檢視。沿箭頭走一遍並檢查標籤、單位、字型、圖例及裁切。交付可編輯檔前，另查 Draw.io 的運算符、虛線、圖例與標籤是否保留。
+## 1. 兩張視覺標竿與兩種核心骨架
 
-論文優先保留可驗證的關係和必要圖說。簡報可先放主路徑，再用下一頁放大一個模組。需要同一流程的兩種版本時，沿用方向、命名、配色與標號。
+| 標竿圖 | 骨架類型 | 構圖要點 |
+| --- | --- | --- |
+| [`examples/ref_pipeline_4step_materials.jpg`](examples/ref_pipeline_4step_materials.jpg) | **Horizontal Pipeline（分艙管線）** | 有編號分艙＋同高同色底部階段條；跨艙僅用主箭頭，艙內展開輸入→轉換→輸出細節。 |
+| [`examples/ref_architecture_zoomin_dashed.jpg`](examples/ref_architecture_zoomin_dashed.jpg) | **Closed-Loop / Zoom-in（回饋／局部放大）** | 正交箭頭標明分支條件（如 `Pass / Fail`）、回饋線繞行主幹外；雙虛線僅代表局部放大（無箭頭），角落附圖例。 |
+
+## 2. 雙模式配色橋接規則
+
+- **獨立論文／期刊模式**：白底套用 `config/themes.json` → `diagram_palettes.journal_pastel_blocks`（角色：`backbone`、`hero_tunable`、`feature_mint`、`transform_lilac`、`compute_amber`、`neutral_white`），輸出可編輯 SVG + Draw.io。
+- **嵌入簡報模式（PPT Bridge）**：優先改用 `scripts/pptx_helpers.py` 的原生形狀與 **`add_connector_arrow`**，採簡報單色系主幹＋1–2 個重點角色；若須保留多類科研粉彩圖置於深底簡報，必加同心 `white_figure_plate` 底板。
+
+## 3. 最小 `DiagramCanvas` 範例（零依賴 Python 標準庫）
+
+完整方法（`dashed_container`、`trapezoid`、`op_circle`、`block_arrow`、`zoom_callout`、`legend_box`）見 `scripts/diagram_builder.py` docstring 與 `examples/demo_*.svg`：
+
+```python
+from pathlib import Path
+from diagram_builder import DiagramCanvas  # 路徑：.agents/skills/diagram-design/scripts/
+
+d = DiagramCanvas(640, 240)
+d.title_banner(32, 31, "Reference data and model fit")
+d.phase_box(32, 62, 576, 145, "Step 1 · Model calibration")
+d.node(56, 92, 206, 60, "參考資料", "Energy & force labels", role="backbone")
+d.node(378, 92, 206, 60, "模型擬合", role="hero_tunable")
+d.ortho_arrow([(262, 122), (378, 122)], label="Training set")
+d.save(Path("output/calibration"), "Calibration")  # 自動驗重疊/穿框/對比並產出 .svg + .drawio
+```
+
+```bash
+python3 .agents/skills/diagram-design/scripts/diagram_builder.py --out-dir /tmp/diagram-review
+```
+交付前按實際欄寬或投影片比例檢視文字長度、箭頭交叉與 Draw.io 可編輯元素。
